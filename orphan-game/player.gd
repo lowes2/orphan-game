@@ -1,0 +1,289 @@
+extends CharacterBody3D
+
+
+#region MOVEMENT VARIABLES
+
+## The settings for the character's movement and feel.
+@export_category("Character")
+## The speed that the character moves at without crouching or sprinting.
+@export var base_speed : float = 5.0
+## The speed that the character moves at when sprinting.
+@export var sprint_speed : float = 7.0
+
+@export var crouch_speed : float = 1.0
+
+#acceleration is used for motion smoothing
+@export var acceleration : float = 10.0
+@export var jump_velocity : float = 4.5
+@export var weight : float = 0.5
+
+@export var mouse_sensitivity : float = 0.1
+
+@export var immobile : bool = false
+#endregion
+
+#region BODY NODES
+
+@export_group("Nodes")
+
+@export var HEAD : Node3D
+@export var CAMERA : Camera3D
+@export var HEADBOB_ANIMATION : AnimationPlayer
+@export var JUMP_ANIMATION : AnimationPlayer
+@export var CROUCH_ANIMATION : AnimationPlayer
+@export var COLLISION_MESH : CollisionShape3D
+
+#endregion
+
+
+
+#region Feature Settings Export Group
+
+@export_group("Feature Settings")
+@export var jumping_enabled : bool = true
+@export var motion_smoothing : bool = true
+@export var sprint_enabled : bool = true
+@export var crouch_enabled : bool = true
+@export var dynamic_fov : bool = true
+@export var view_bobbing : bool = true
+@export var jump_animation : bool = true
+@export var pausing_enabled : bool = true
+@export var gravity_enabled : bool = true
+
+#endregion
+
+#region Member Variable Initialization
+
+# These are variables used in this script that don't need to be exposed in the editor.
+var speed : float = base_speed
+var isUpsideDown = false
+var current_speed : float = 0.0
+# States: normal, crouching, sprinting
+var state : String = "normal"
+var low_ceiling : bool = false # This is for when the ceiling is too low and the player needs to crouch.
+var was_on_floor : bool = true # Was the player on the floor last frame (for landing animation)
+
+
+# Get the gravity from the project settings to be synced with RigidBody nodes
+var gravity = 9.8
+
+# Stores mouse input for rotating the camera in the physics process
+var mouseInput : Vector2 = Vector2(0,0)
+
+#endregion
+
+
+@export var air_acceleration : float = 4.0
+@export var air_max_speed : float = 6.0
+@export var air_control : float = 0.3
+
+#region SFX Sounds
+@export_group("SFX")
+
+@export var step1 : AudioStreamMP3
+@export var step2 : AudioStreamMP3
+#endregion
+
+
+#region Main Control Flow
+
+
+func _ready():
+	#It is safe to comment this line if your game doesn't start with the mouse captured
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+	# If the controller is rotated in a certain direction for game design purposes, redirect this rotation into the head.
+	HEAD.rotation.y = rotation.y
+	rotation.y = 0
+
+	initialize_animations()
+	enter_normal_state()
+
+
+
+func _physics_process(delta): # Most things happen here.
+	HEAD.rotation.x = clamp(HEAD.rotation.x, -90, 90)
+
+	# Gravity
+	velocity.y -= gravity * delta
+
+	handle_jumping()
+
+	var input_dir = Vector2.ZERO
+
+	input_dir = Input.get_vector("left", "right", "forward", "backward")
+	handle_movement(delta, input_dir)
+	
+	handle_head_rotation()
+	
+	low_ceiling = $CrouchCeilingDetection.is_colliding()
+	
+	handle_state(input_dir)
+	
+	if dynamic_fov: # This may be changed to an AnimationPlayer
+		update_camera_fov()
+
+	if view_bobbing:
+		play_headbob_animation(input_dir)
+
+	if jump_animation:
+		play_jump_animation()
+
+
+
+	was_on_floor = is_on_floor() # This must always be at the end of physics_process
+
+#endregion
+
+
+
+
+
+
+
+#region Input Handling
+
+func handle_jumping():
+	if jumping_enabled:
+		if Input.is_action_just_pressed("jump") and is_on_floor() and not low_ceiling:
+				if jump_animation:
+					JUMP_ANIMATION.play("jump", 0.25)
+				velocity.y += jump_velocity
+				
+
+
+func handle_movement(delta, input_dir):
+	var direction = input_dir.rotated(-HEAD.rotation.y)
+	direction = Vector3(direction.x, 0, direction.y)
+	
+
+	if motion_smoothing:
+		velocity.x = lerp(velocity.x, direction.x * speed, acceleration * delta)
+		velocity.z = lerp(velocity.z, direction.z * speed, acceleration * delta)
+	else:
+		velocity.x = direction.x * speed
+		velocity.z = direction.z * speed
+	move_and_slide()
+	
+	
+func handle_head_rotation():
+	HEAD.rotation_degrees.y -= mouseInput.x * mouse_sensitivity
+	HEAD.rotation_degrees.x -= mouseInput.y * mouse_sensitivity
+		
+	mouseInput = Vector2(0,0)
+
+
+#endregion
+
+#region State Handling
+func handle_state(moving):
+	if sprint_enabled:
+		if Input.is_action_pressed("sprint") and state != "crouching":
+			if moving:
+				if state != "sprinting":
+					enter_sprint_state()
+				else:
+					if state == "sprinting":
+						enter_normal_state()
+			elif state == "sprinting":
+				enter_normal_state()
+			
+	#enable slide soon please
+	if crouch_enabled:
+		if Input.is_action_pressed("slide") and state != "sprinting":
+			if state != "crouching":
+				enter_crouch_state()
+		elif state == "crouching" and !$CrouchCeilingDetection.is_colliding():
+			enter_normal_state()
+		
+							
+# Any enter state function should only be called once when you want to enter that state, not every frame.
+func enter_normal_state():
+	#print("entering normal state")
+	var prev_state = state
+	if prev_state == "crouching":
+		CROUCH_ANIMATION.play_backwards("crouch")
+	state = "normal"
+	speed = base_speed
+
+func enter_crouch_state():
+	#print("entering crouch state")
+	state = "crouching"
+	speed = crouch_speed
+	CROUCH_ANIMATION.play("crouch")
+
+func enter_sprint_state():
+	#print("entering sprint state")
+	var prev_state = state
+	if prev_state == "crouching":
+		CROUCH_ANIMATION.play_backwards("crouch")
+	state = "sprinting"
+	speed = sprint_speed
+
+#endregion
+
+#region Animation Handling
+
+func initialize_animations():
+	# Reset the camera position
+	# If you want to change the default head height, change these animations.
+	HEADBOB_ANIMATION.play("RESET")
+	JUMP_ANIMATION.play("RESET")
+	CROUCH_ANIMATION.play("RESET")
+
+func play_headbob_animation(moving):
+	if moving and is_on_floor():
+		var use_headbob_animation : String
+		match state:
+			"normal","crouching":
+				use_headbob_animation = "walk"
+			"sprinting":
+				use_headbob_animation = "sprint"
+
+		var was_playing : bool = false
+		if HEADBOB_ANIMATION.current_animation == use_headbob_animation:
+			was_playing = true
+
+		HEADBOB_ANIMATION.play(use_headbob_animation, 0.25, 2.0)
+		HEADBOB_ANIMATION.speed_scale = (current_speed / base_speed)
+		if !was_playing:
+			HEADBOB_ANIMATION.seek(float(randi() % 2)) # Randomize the initial headbob direction
+			# Let me explain that piece of code because it looks like it does the opposite of what it actually does.
+			# The headbob animation has two starting positions. One is at 0 and the other is at 1.
+			# randi() % 2 returns either 0 or 1, and so the animation randomly starts at one of the starting positions.
+			# This code is extremely performant but it makes no sense.
+
+	else:
+		if HEADBOB_ANIMATION.current_animation == "sprint" or HEADBOB_ANIMATION.current_animation == "walk":
+			HEADBOB_ANIMATION.speed_scale = 1
+			HEADBOB_ANIMATION.play("RESET", 1)
+
+func play_jump_animation():
+	if !was_on_floor and is_on_floor(): # The player just landed
+		var facing_direction : Vector3 = CAMERA.get_global_transform().basis.x
+		var facing_direction_2D : Vector2 = Vector2(facing_direction.x, facing_direction.z).normalized()
+		var velocity_2D : Vector2 = Vector2(velocity.x, velocity.z).normalized()
+
+		# Compares velocity direction against the camera direction (via dot product) to determine which landing animation to play.
+		var side_landed : int = round(velocity_2D.dot(facing_direction_2D))
+
+		if side_landed > 0:
+			JUMP_ANIMATION.play("land_right", 0.25)
+		elif side_landed < 0:
+			JUMP_ANIMATION.play("land_left", 0.25)
+		else:
+			JUMP_ANIMATION.play("land_center", 0.25)
+
+#endregion
+
+
+#region Misc Functions
+
+
+func update_camera_fov():
+	if state == "sprinting":
+		CAMERA.fov = lerp(CAMERA.fov, 85.0, 0.3)
+	else:
+		CAMERA.fov = lerp(CAMERA.fov, 75.0, 0.3)
+
+#endregion

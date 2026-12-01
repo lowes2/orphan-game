@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bel0o73e0v7yn"]
+
+[ext_resource type="Script" uid="uid://bwam0jsaeo1ju" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_onrkg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i3pqv"]
+
+[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "COLLISION_MESH")]
+script = ExtResource("1_4flbx")
+HEAD = NodePath("Head")
+CAMERA = NodePath("Head/Camera3D")
+COLLISION_MESH = NodePath("CollisionShape3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1982454960]
+mesh = SubResource("CapsuleMesh_onrkg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=72291438]
+shape = SubResource("CapsuleShape3D_i3pqv")
+
+[node name="Head" type="Node3D" parent="." unique_id=1913236407]
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1447931148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52589965, -0.54312783)
+
+[node name="animation_holder" type="Node3D" parent="." unique_id=1487009564]
+
+[node name="CrouchAnimation" type="AnimationPlayer" parent="animation_holder" unique_id=1168553447]
+root_node = NodePath("../..")
+
+[node name="HeadBobAnimation" type="AnimationPlayer" parent="animation_holder" unique_id=151507113]
+root_node = NodePath("../..")
+
+[node name="JumpAnimation" type="AnimationPlayer" parent="animation_holder" unique_id=666670403]
+root_node = NodePath("../..")
+
+[node name="SlideAnimation" type="AnimationPlayer" parent="animation_holder" unique_id=293700911]
+root_node = NodePath("../..")
