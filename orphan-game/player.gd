@@ -11,11 +11,14 @@ extends CharacterBody3D
 @export var sprint_speed : float = 7.0
 
 @export var crouch_speed : float = 1.0
-
+@export var slide_speed : float = 15.0
 #acceleration is used for motion smoothing
 @export var acceleration : float = 10.0
 @export var jump_velocity : float = 4.5
 @export var weight : float = 0.5
+@export var slide_friction: float = 8.0
+@export var slide_min_speed: float = 2.0
+var slide_velocity: Vector3 = Vector3.ZERO
 
 @export var mouse_sensitivity : float = 0.1
 
@@ -56,7 +59,6 @@ extends CharacterBody3D
 
 # These are variables used in this script that don't need to be exposed in the editor.
 var speed : float = base_speed
-var isUpsideDown = false
 var current_speed : float = 0.0
 # States: normal, crouching, sprinting
 var state : String = "normal"
@@ -65,8 +67,7 @@ var was_on_floor : bool = true # Was the player on the floor last frame (for lan
 
 
 # Get the gravity from the project settings to be synced with RigidBody nodes
-var gravity = 9.8
-
+var gravity = 14
 # Stores mouse input for rotating the camera in the physics process
 var mouseInput : Vector2 = Vector2(0,0)
 
@@ -104,8 +105,13 @@ func _ready():
 func _physics_process(delta): # Most things happen here.
 
 	# Gravity
-	velocity.y -= gravity * delta
-
+	if not is_on_floor():
+		if velocity.y > 0:
+			velocity.y -= gravity * delta
+		else:
+			velocity.y -= gravity * 1.5 * delta
+	else:
+		velocity.y = 0.0
 	handle_jumping()
 
 	var input_dir = Vector2.ZERO
@@ -159,13 +165,27 @@ func handle_movement(delta, input_dir):
 	var direction = input_dir.rotated(-HEAD.rotation.y)
 	direction = Vector3(direction.x, 0, direction.y)
 	
-
-	if motion_smoothing:
+	#normal grounded movement
+	
+	if state == "sliding":
+		slide_velocity = slide_velocity.move_toward(Vector3.ZERO, slide_friction * delta)
+		velocity.x = slide_velocity.x
+		velocity.z = slide_velocity.z
+	
+	elif is_on_floor():
 		velocity.x = lerp(velocity.x, direction.x * speed, acceleration * delta)
 		velocity.z = lerp(velocity.z, direction.z * speed, acceleration * delta)
+	#air momentum (will probably need tweaking)
 	else:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
+		var horizontal_velocity = Vector3(velocity.x, 0, velocity.z)
+		
+		if direction != Vector3.ZERO:
+			var target_velocity = direction * air_max_speed
+			horizontal_velocity = lerp(horizontal_velocity, target_velocity, air_acceleration * air_control * delta)
+			
+		velocity.x = horizontal_velocity.x
+		velocity.z = horizontal_velocity.z
+		
 	move_and_slide()
 	
 	
@@ -180,43 +200,70 @@ func handle_head_rotation():
 
 #region State Handling
 func handle_state(moving):
-	if sprint_enabled:
-		if Input.is_action_pressed("sprint") and state != "crouching":
-			if moving:
-				if state != "sprinting":
-					enter_sprint_state()
-				else:
-					if state == "sprinting":
-						enter_normal_state()
-			elif state == "sprinting":
+	if state == "sliding":
+		if not Input.is_action_pressed("slide") or not is_on_floor() or slide_velocity.length() < slide_min_speed:
+			if low_ceiling:
+				state = "crouching"
+				speed = crouch_speed
+			else:
 				enter_normal_state()
-			
-	#enable slide soon please
-	if crouch_enabled:
-		if Input.is_action_pressed("slide") and state != "sprinting":
-			if state != "crouching":
-				enter_crouch_state()
-		elif state == "crouching" and !$CrouchCeilingDetection.is_colliding():
+		return
+
+	if Input.is_action_just_pressed("slide"):
+		if state == "sprinting" and is_on_floor():
+			enter_slide_state()
+			return
+		elif state == "normal":
+			enter_crouch_state()
+			return
+	
+	if state == "crouching":
+		if not Input.is_action_pressed("slide") and not low_ceiling:
 			enter_normal_state()
-		
-							
+	
+	if sprint_enabled and state != "crouching":
+		if Input.is_action_pressed("sprint") and moving.length() > 0.1:
+			if state != "sprinting":
+				enter_sprint_state()
+		elif state == "sprinting":
+			enter_normal_state()
+	
+
+
 # Any enter state function should only be called once when you want to enter that state, not every frame.
 func enter_normal_state():
 	#print("entering normal state")
 	var prev_state = state
-	if prev_state == "crouching":
+	if prev_state == "crouching" or prev_state == "sliding":
 		CROUCH_ANIMATION.play_backwards("crouch")
 	state = "normal"
 	speed = base_speed
 
 func enter_crouch_state():
-	#print("entering crouch state")
+	print("entering crouch state")
 	state = "crouching"
 	speed = crouch_speed
 	CROUCH_ANIMATION.play("crouch")
 
+func enter_slide_state():
+	print("entering slide state")
+	var slide_direction : Vector3
+	
+	state = "sliding"
+
+	var horizontal_velocity = Vector3(velocity.x, 0, velocity.z)
+	if horizontal_velocity.length() > 0.1:
+		slide_direction = horizontal_velocity.normalized()
+	else:
+		slide_direction = -HEAD.global_transform.basis.z
+		slide_direction.y = 0
+		slide_direction = slide_direction.normalized()
+	var current_slide_speed = max(horizontal_velocity.length(), slide_speed)
+	slide_velocity = slide_direction * current_slide_speed
+	CROUCH_ANIMATION.play("crouch")
+	
 func enter_sprint_state():
-	#print("entering sprint state")
+	print("entering sprint state")
 	var prev_state = state
 	if prev_state == "crouching":
 		CROUCH_ANIMATION.play_backwards("crouch")
@@ -261,16 +308,16 @@ func play_jump_animation():
 		var facing_direction : Vector3 = CAMERA.get_global_transform().basis.x
 		var facing_direction_2D : Vector2 = Vector2(facing_direction.x, facing_direction.z).normalized()
 		var velocity_2D : Vector2 = Vector2(velocity.x, velocity.z).normalized()
-
+		$sound_player/jump.play()
 		# Compares velocity direction against the camera direction (via dot product) to determine which landing animation to play.
 		var side_landed : int = round(velocity_2D.dot(facing_direction_2D))
-
-		if side_landed > 0:
-			JUMP_ANIMATION.play("land_right", 0.25)
-		elif side_landed < 0:
-			JUMP_ANIMATION.play("land_left", 0.25)
-		else:
-			JUMP_ANIMATION.play("land_center", 0.25)
+#
+		#if side_landed > 0:
+			#JUMP_ANIMATION.play("land_right", 0.25)
+		#elif side_landed < 0:
+			#JUMP_ANIMATION.play("land_left", 0.25)
+		#else:
+			#JUMP_ANIMATION.play("land_center", 0.25)
 
 #endregion
 
@@ -281,6 +328,8 @@ func play_jump_animation():
 func update_camera_fov():
 	if state == "sprinting":
 		CAMERA.fov = lerp(CAMERA.fov, 85.0, 0.3)
+	elif state == "sliding":
+		CAMERA.fov = lerp(CAMERA.fov, 115.0, 0.3)
 	else:
 		CAMERA.fov = lerp(CAMERA.fov, 75.0, 0.3)
 

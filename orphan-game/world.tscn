@@ -2,8 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://se10s0pnbpt4" path="res://360_F_970207528_tOcM0QnGlOVcDAksacKYXZq95XzeoH1M.jpg" id="1_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://bel0o73e0v7yn" path="res://player.tscn" id="1_fj7yv"]
-[ext_resource type="PackedScene" uid="uid://8isa7426wsj5" path="res://main.tscn" id="2_tlwt5"]
-[ext_resource type="Script" uid="uid://bcffxqmythuqm" path="res://poop.gd" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://bbpr6pcstw0nh" path="res://platform.tscn" id="3_tlwt5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aqk2v"]
 sky_top_color = Color(0.6485144, 0.20964466, 0.11315557, 1)
@@ -20,8 +19,18 @@ background_mode = 2
 background_energy_multiplier = 0.85
 sky = SubResource("Sky_tlwt5")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_aqk2v"]
-size = Vector3(1, 1.894043, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_tlwt5"]
+
+[sub_resource type="MeshLibrary" id="MeshLibrary_aqk2v"]
+item/0/name = "Platform"
+item/0/mesh = SubResource("BoxMesh_tlwt5")
+item/0/mesh_transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0)
+item/0/mesh_cast_shadow = 1
+item/0/shapes = []
+item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/navigation_layers = 1
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_036b0"]
 
 [node name="Node3D" type="Node3D" unique_id=1490186490]
 
@@ -31,14 +40,12 @@ environment = SubResource("Environment_aqk2v")
 [node name="Node3D2" parent="." unique_id=737175518 instance=ExtResource("1_fj7yv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.072575, 0)
 
-[node name="Node3D" parent="." unique_id=1887379523 instance=ExtResource("2_tlwt5")]
+[node name="GridMap" type="GridMap" parent="." unique_id=446459469]
+mesh_library = SubResource("MeshLibrary_aqk2v")
+physics_material = SubResource("PhysicsMaterial_036b0")
+data = {
+"cells": PackedInt32Array(65535, 65528, 0, 65535, 65530, 0, 65535, 65524, 0, 65531, 65526, 0)
+}
 
-[node name="Area3D" type="Area3D" parent="." unique_id=376586855]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5669118, 1.1674557, 0)
-script = ExtResource("3_tlwt5")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=591176885]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22031868, 0.034790516, -0.19466662)
-shape = SubResource("BoxShape3D_aqk2v")
-
-[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
+[node name="Node3D" parent="." unique_id=1887379523 instance=ExtResource("3_tlwt5")]
+gravity_scale = 0.0
