@@ -1,7 +1,9 @@
 [gd_scene format=4 uid="uid://bel0o73e0v7yn"]
 
 [ext_resource type="Script" uid="uid://bwam0jsaeo1ju" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://cej7j66fhnme4" path="res://Night/Assets/image_2026-12-01_213412404.png" id="2_2hs0m"]
 [ext_resource type="Animation" uid="uid://e4tqxkrvqpc8" path="res://Animations/sprint.res" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://ce54ksqs8hfhw" path="res://Night/Assets/image_2026-12-01_213755138.png" id="3_1jxqw"]
 [ext_resource type="AudioStream" uid="uid://587xjp0hybnj" path="res://Night/Sounds/eaglaxle-generic-footstep-3-530777.mp3" id="3_2hs0m"]
 [ext_resource type="Animation" uid="uid://dbbhh0wnrjlm0" path="res://Animations/walk.res" id="3_hqtel"]
 [ext_resource type="AudioStream" uid="uid://nu2e7n3w6lwc" path="res://Night/Sounds/freesound_community-land2-43790.mp3" id="5_sweqy"]
@@ -44,6 +46,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/Camera3D/Sprite3D2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_4flbx"]
 resource_name = "crouch"
@@ -71,6 +85,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, -0.3120277, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head/Camera3D/Sprite3D2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_onrkg"]
@@ -106,6 +132,14 @@ _data = {
 &"RESET": SubResource("Animation_i3pqv"),
 &"sprint": ExtResource("3_hqtel"),
 &"walk": ExtResource("2_i3pqv")
+}
+
+[sub_resource type="Animation" id="Animation_1jxqw"]
+resource_name = "hand_running"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dw050"]
+_data = {
+&"hand_running": SubResource("Animation_1jxqw")
 }
 
 [sub_resource type="Animation" id="Animation_sweqy"]
@@ -184,6 +218,15 @@ shape = SubResource("CapsuleShape3D_i3pqv")
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1447931148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37655365, -0.52181053)
 
+[node name="Sprite3D" type="Sprite3D" parent="Head/Camera3D" unique_id=2100511217]
+transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, 0.64410645, -0.55912447, -0.8851004)
+texture = ExtResource("2_2hs0m")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Head/Camera3D" unique_id=158927419]
+transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, -0.14091226, 0.42519817, -0.60782856)
+visible = false
+texture = ExtResource("3_1jxqw")
+
 [node name="sound_player" type="Node3D" parent="." unique_id=15029179]
 
 [node name="walk" type="AudioStreamPlayer3D" parent="sound_player" unique_id=517637033]
@@ -206,6 +249,9 @@ libraries/ = SubResource("AnimationLibrary_onrkg")
 [node name="HeadBobAnimation" type="AnimationPlayer" parent="animation_holder" unique_id=151507113]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_sweqy")
+
+[node name="HandAnimation" type="AnimationPlayer" parent="animation_holder" unique_id=1123571377]
+libraries/ = SubResource("AnimationLibrary_dw050")
 
 [node name="JumpAnimation" type="AnimationPlayer" parent="animation_holder" unique_id=666670403]
 root_node = NodePath("../..")

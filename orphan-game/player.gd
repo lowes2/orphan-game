@@ -236,6 +236,7 @@ func enter_normal_state():
 	var prev_state = state
 	if prev_state == "crouching" or prev_state == "sliding":
 		CROUCH_ANIMATION.play_backwards("crouch")
+		CROUCH_ANIMATION.play("RESET")
 	state = "normal"
 	speed = base_speed
 
