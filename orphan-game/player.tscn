@@ -1,15 +1,126 @@
 [gd_scene format=3 uid="uid://bel0o73e0v7yn"]
 
 [ext_resource type="Script" uid="uid://bwam0jsaeo1ju" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Animation" uid="uid://e4tqxkrvqpc8" path="res://Animations/sprint.res" id="2_i3pqv"]
+[ext_resource type="Animation" uid="uid://dbbhh0wnrjlm0" path="res://Animations/walk.res" id="3_hqtel"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_onrkg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i3pqv"]
 
-[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "COLLISION_MESH")]
+[sub_resource type="Animation" id="Animation_hqtel"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:shape:height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4flbx"]
+resource_name = "crouch"
+length = 0.23333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:shape:height")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2.0, 1.5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.3120277, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_onrkg"]
+_data = {
+&"RESET": SubResource("Animation_hqtel"),
+&"crouch": SubResource("Animation_4flbx")
+}
+
+[sub_resource type="Animation" id="Animation_i3pqv"]
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.37655365, -0.52181053)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sweqy"]
+_data = {
+&"RESET": SubResource("Animation_i3pqv"),
+&"sprint": ExtResource("3_hqtel"),
+&"walk": ExtResource("2_i3pqv")
+}
+
+[sub_resource type="Animation" id="Animation_sweqy"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_2hs0m"]
+resource_name = "jump"
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.23333333, 1, 0.022373257, 0, 0, 0.99974966, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1jxqw"]
+_data = {
+&"RESET": SubResource("Animation_sweqy"),
+&"jump": SubResource("Animation_2hs0m")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_i3pqv"]
+
+[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH")]
 script = ExtResource("1_4flbx")
 HEAD = NodePath("Head")
 CAMERA = NodePath("Head/Camera3D")
+HEADBOB_ANIMATION = NodePath("animation_holder/HeadBobAnimation")
+JUMP_ANIMATION = NodePath("animation_holder/JumpAnimation")
+CROUCH_ANIMATION = NodePath("animation_holder/CrouchAnimation")
 COLLISION_MESH = NodePath("CollisionShape3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1982454960]
@@ -21,18 +132,25 @@ shape = SubResource("CapsuleShape3D_i3pqv")
 [node name="Head" type="Node3D" parent="." unique_id=1913236407]
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1447931148]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52589965, -0.54312783)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37655365, -0.52181053)
 
 [node name="animation_holder" type="Node3D" parent="." unique_id=1487009564]
 
 [node name="CrouchAnimation" type="AnimationPlayer" parent="animation_holder" unique_id=1168553447]
 root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_onrkg")
 
 [node name="HeadBobAnimation" type="AnimationPlayer" parent="animation_holder" unique_id=151507113]
 root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_sweqy")
 
 [node name="JumpAnimation" type="AnimationPlayer" parent="animation_holder" unique_id=666670403]
 root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_1jxqw")
 
 [node name="SlideAnimation" type="AnimationPlayer" parent="animation_holder" unique_id=293700911]
 root_node = NodePath("../..")
+
+[node name="CrouchCeilingDetection" type="ShapeCast3D" parent="." unique_id=1304871077]
+shape = SubResource("SphereShape3D_i3pqv")
+target_position = Vector3(0, 0.5, 0)

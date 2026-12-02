@@ -1,13 +1,32 @@
 [gd_scene format=3 uid="uid://ds6oh8e24xkh"]
 
+[ext_resource type="Texture2D" uid="uid://se10s0pnbpt4" path="res://360_F_970207528_tOcM0QnGlOVcDAksacKYXZq95XzeoH1M.jpg" id="1_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://bel0o73e0v7yn" path="res://player.tscn" id="1_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://8isa7426wsj5" path="res://main.tscn" id="2_tlwt5"]
 [ext_resource type="Script" uid="uid://bcffxqmythuqm" path="res://poop.gd" id="3_tlwt5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aqk2v"]
+sky_top_color = Color(0.6485144, 0.20964466, 0.11315557, 1)
+sky_horizon_color = Color(0.42984474, 0.52046245, 0.57859933, 1)
+sky_cover = ExtResource("1_aqk2v")
+sky_cover_modulate = Color(0.61339027, 0.61339027, 0.61339027, 1)
+sun_curve = 0.09896318
+
+[sub_resource type="Sky" id="Sky_tlwt5"]
+sky_material = SubResource("ProceduralSkyMaterial_aqk2v")
+
+[sub_resource type="Environment" id="Environment_aqk2v"]
+background_mode = 2
+background_energy_multiplier = 0.85
+sky = SubResource("Sky_tlwt5")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aqk2v"]
 size = Vector3(1, 1.894043, 1)
 
 [node name="Node3D" type="Node3D" unique_id=1490186490]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=971424904]
+environment = SubResource("Environment_aqk2v")
 
 [node name="Node3D2" parent="." unique_id=737175518 instance=ExtResource("1_fj7yv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.072575, 0)

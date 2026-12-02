@@ -102,7 +102,6 @@ func _ready():
 
 
 func _physics_process(delta): # Most things happen here.
-	HEAD.rotation.x = clamp(HEAD.rotation.x, -90, 90)
 
 	# Gravity
 	velocity.y -= gravity * delta
@@ -142,6 +141,10 @@ func _physics_process(delta): # Most things happen here.
 
 
 #region Input Handling
+
+func _input(event):
+	if event is InputEventMouseMotion:
+		mouseInput += event.relative
 
 func handle_jumping():
 	if jumping_enabled:
@@ -233,19 +236,14 @@ func initialize_animations():
 
 func play_headbob_animation(moving):
 	if moving and is_on_floor():
-		var use_headbob_animation : String
-		match state:
-			"normal","crouching":
-				use_headbob_animation = "walk"
-			"sprinting":
-				use_headbob_animation = "sprint"
-
+		var use_headbob_animation = "walk"
 		var was_playing : bool = false
 		if HEADBOB_ANIMATION.current_animation == use_headbob_animation:
 			was_playing = true
 
 		HEADBOB_ANIMATION.play(use_headbob_animation, 0.25, 2.0)
-		HEADBOB_ANIMATION.speed_scale = (current_speed / base_speed)
+		HEADBOB_ANIMATION.speed_scale = (speed / base_speed)
+		
 		if !was_playing:
 			HEADBOB_ANIMATION.seek(float(randi() % 2)) # Randomize the initial headbob direction
 			# Let me explain that piece of code because it looks like it does the opposite of what it actually does.
