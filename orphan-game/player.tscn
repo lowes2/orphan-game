@@ -49,7 +49,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Head/Camera3D/Sprite3D2:visible")
+tracks/2/path = NodePath("Head/Camera3D/CanvasLayer/Sprite3D2:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -89,7 +89,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Head/Camera3D/Sprite3D2:visible")
+tracks/2/path = NodePath("Head/Camera3D/CanvasLayer/Sprite3D2:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -194,18 +194,34 @@ _data = {
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_i3pqv"]
 
-[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH")]
+[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("health_bar", "HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH") groups=["player"]]
 script = ExtResource("1_4flbx")
+health_bar = NodePath("health_bar/Label")
 slide_speed = 25.0
 jump_velocity = 8.0
-slide_friction = 3.0
-slide_min_speed = 0.5
+slide_friction = 1.0
+slide_min_speed = 0.0
 HEAD = NodePath("Head")
 CAMERA = NodePath("Head/Camera3D")
 HEADBOB_ANIMATION = NodePath("animation_holder/HeadBobAnimation")
 JUMP_ANIMATION = NodePath("animation_holder/JumpAnimation")
 CROUCH_ANIMATION = NodePath("animation_holder/CrouchAnimation")
 COLLISION_MESH = NodePath("CollisionShape3D")
+
+[node name="health_bar" type="Control" parent="." unique_id=1126640194]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 48.0
+offset_top = 393.0
+offset_right = 309.0
+offset_bottom = 619.0
+
+[node name="Label" type="Label" parent="health_bar" unique_id=1654967827]
+layout_mode = 0
+offset_right = 109.0
+offset_bottom = 49.0
+text = "HEALTH
+100 / 100"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1982454960]
 mesh = SubResource("CapsuleMesh_onrkg")
@@ -218,14 +234,16 @@ shape = SubResource("CapsuleShape3D_i3pqv")
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1447931148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37655365, -0.52181053)
 
-[node name="Sprite3D" type="Sprite3D" parent="Head/Camera3D" unique_id=2100511217]
-transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, 0.64410645, -0.55912447, -0.8851004)
-texture = ExtResource("2_2hs0m")
+[node name="CanvasLayer" type="CanvasLayer" parent="Head/Camera3D" unique_id=1634789152]
 
-[node name="Sprite3D2" type="Sprite3D" parent="Head/Camera3D" unique_id=158927419]
-transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, -0.14091226, 0.42519817, -0.60782856)
+[node name="Sprite3D2" type="Sprite3D" parent="Head/Camera3D/CanvasLayer" unique_id=158927419]
+transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, -0.14091223, 0.8017518, -1.1296391)
 visible = false
 texture = ExtResource("3_1jxqw")
+
+[node name="Sprite3D" type="Sprite3D" parent="Head/Camera3D/CanvasLayer" unique_id=2100511217]
+transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, 0.64410645, -0.18257082, -1.4069109)
+texture = ExtResource("2_2hs0m")
 
 [node name="sound_player" type="Node3D" parent="." unique_id=15029179]
 
@@ -234,7 +252,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2198923, 0.3014145, -0.225
 stream = SubResource("AudioStreamPlaylist_1jxqw")
 
 [node name="jump" type="AudioStreamPlayer3D" parent="sound_player" unique_id=1880214622]
-volume_db = -15.0
+volume_db = -50.0
 
 [node name="crouch" type="AudioStreamPlayer3D" parent="sound_player" unique_id=1555248979]
 

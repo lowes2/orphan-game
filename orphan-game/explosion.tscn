@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://vyks2owo2t5h"]
+
+[ext_resource type="Script" uid="uid://cm8hw0jb0nhfg" path="res://explosion.gd" id="1_q7epf"]
+
+[sub_resource type="Curve" id="Curve_7rj46"]
+_data = [Vector2(0.3310811, 0), 0.0, 0.0, 0, 0, Vector2(0.945946, 0.9662922), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_q7epf"]
+curve = SubResource("Curve_7rj46")
+
+[sub_resource type="Gradient" id="Gradient_vxas0"]
+offsets = PackedFloat32Array(0.46721312, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j4sxf"]
+gradient = SubResource("Gradient_vxas0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7rj46"]
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 1, 0)
+spread = 83.118
+initial_velocity_min = 5.0
+initial_velocity_max = 15.0
+damping_min = 0.53800005
+damping_max = 4.301
+scale_min = 0.01
+scale_max = 0.5
+scale_over_velocity_max = 301.07
+color_ramp = SubResource("GradientTexture1D_j4sxf")
+alpha_curve = SubResource("CurveTexture_q7epf")
+anim_speed_max = 1.63
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7rj46"]
+transparency = 1
+albedo_color = Color(0.3453588, 0.23850814, 0.11638334, 1)
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_q7epf"]
+material = SubResource("StandardMaterial3D_7rj46")
+
+[node name="root" type="Node3D" unique_id=1337991303 node_paths=PackedStringArray("dirt")]
+script = ExtResource("1_q7epf")
+dirt = NodePath("dirt_spray")
+
+[node name="dirt_spray" type="GPUParticles3D" parent="." unique_id=1162911184]
+emitting = false
+amount = 32
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_7rj46")
+draw_pass_1 = SubResource("SphereMesh_q7epf")
+
+[connection signal="finished" from="dirt_spray" to="." method="_on_dirt_spray_finished"]

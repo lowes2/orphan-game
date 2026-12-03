@@ -1,6 +1,16 @@
 extends CharacterBody3D
 
 
+#region HEALTH / DAMAGE
+@export_category("HEALTH")
+@export var max_health : int = 100
+@export var current_health : int = 100
+@export var health_bar : Label
+var knockback_velocity = Vector3.ZERO
+@export var knockback_decay = 12.0
+#endregion
+
+
 #region MOVEMENT VARIABLES
 
 ## The settings for the character's movement and feel.
@@ -67,16 +77,15 @@ var was_on_floor : bool = true # Was the player on the floor last frame (for lan
 
 
 # Get the gravity from the project settings to be synced with RigidBody nodes
-var gravity = 14
+var gravity = 18
 # Stores mouse input for rotating the camera in the physics process
 var mouseInput : Vector2 = Vector2(0,0)
 
 #endregion
 
 
-@export var air_acceleration : float = 4.0
+@export var air_acceleration : float = 30
 @export var air_max_speed : float = 6.0
-@export var air_control : float = 0.3
 
 #region SFX Sounds
 @export_group("SFX")
@@ -103,7 +112,12 @@ func _ready():
 
 
 func _physics_process(delta): # Most things happen here.
-
+	HEAD.rotation_degrees.x = clampf(HEAD.rotation_degrees.x, -89.0, 89.0)
+	if state == "mantling" or state == "vaulting":
+		handle_head_rotation()
+		was_on_floor = false
+		return
+		
 	# Gravity
 	if not is_on_floor():
 		if velocity.y > 0:
@@ -117,6 +131,10 @@ func _physics_process(delta): # Most things happen here.
 	var input_dir = Vector2.ZERO
 
 	input_dir = Input.get_vector("left", "right", "forward", "backward")
+	#if mantle_enabled and try_ledge_action(input_dir):
+		#return
+		#
+		
 	handle_movement(delta, input_dir)
 	
 	handle_head_rotation()
@@ -140,11 +158,69 @@ func _physics_process(delta): # Most things happen here.
 
 #endregion
 
+#region evil mantling code (lord help me)
 
-
-
-
-
+#
+#
+#func cast_ray(from: Vector3, to: Vector3) -> Dictionary:
+	#var q = PhysicsRayQueryParameters3D.create(from, to)
+	#q.exclude = [get_rid()]
+	#return get_world_3d().direct_space_state.intersect_ray(q)
+#
+##foreword: a raycast returns a dictionary so that's why you'll see me accationally returning dictionaries
+#
+#func find_ledge() -> Dictionary:
+	#var forward = -HEAD.global_transform.basis.z
+	#forward.y = 0.0
+	#if forward.length() < 0.01:
+		#return {}
+	#forward = forward.normalized()
+	#var feet = COLLISION_MESH.global_position.y - (COLLISION_MESH.shape as CapsuleShape3D).height * 0.5
+	#
+	##step 1: check if there is a wall above the step height
+	#var low = Vector3(global_position.x, feet + mantle_min_height, global_position.z)
+	##shoot a ray from our starting location to the wall i think
+	#var wall = cast_ray(low, low + forward * mantle_reach)
+	#
+	#if wall.is_empty() or absf(wall.normal.y) > 0.3:
+		#return {}
+	#
+	##step 2: find the top surface we're vaulting over 
+	#var probe = wall.position + forward * 0.3
+	#var top = cast_ray(Vector3(probe.x, feet + mantle_max_height + 0.1, probe.z), Vector3(probe.x, feet, probe.z))
+	#if top.is_empty() or top.normal.y <0.7:
+		#return {}
+	#var height = top.position.y - feet
+	#if height < mantle_min_height or height > mantle_max_height:
+		#return {}
+	#
+	##step 3: is there enough room on el head to jump over
+	#var head_check = cast_ray(top.position + Vector3.UP * 0.05, top.position + Vector3.UP * STAND_HEIGHT)
+	#if not head_check.is_empty():
+		#return{}
+	#
+	#return {"top": top.position, "forward": forward, "height": height}
+#
+#func find_vault_landing(ledge: Dictionary) -> Dictionary:
+	#var top = ledge.top
+	#var forward = ledge.forward
+	#
+	#var path_from = top + Vector3.UP * 1.0
+	#
+	##if there's something in the way, return
+	#if not cast_ray(path_from, path_from + forward * vault_clear_distance).is_empty():
+		#return {}
+	#
+	#var landing = top + forward * vault_clear_distance
+	#var ground = cast_ray(landing + Vector3.UP * .5, landing + Vector3.DOWN * 2.5)
+	##return an empty dictionary if there's no ground or the ground is too steep (unsafe)
+	##otherwise, return the ground we found
+	#return {} if ground.is_empty() or ground.normal.y < 0.7 else ground
+#
+#func try_ledge_action(input_dir: Vector3) -> bool:
+	#return false
+	
+#endregion
 
 #region Input Handling
 
@@ -157,35 +233,37 @@ func handle_jumping():
 		if Input.is_action_just_pressed("jump") and is_on_floor() and not low_ceiling:
 				if jump_animation:
 					JUMP_ANIMATION.play("jump", 0.25)
-				velocity.y += jump_velocity
+				velocity.y = jump_velocity
+				if state == "sliding":
+					velocity += slide_velocity.normalized() * 1.5
 				
 
 
 func handle_movement(delta, input_dir):
-	var direction = input_dir.rotated(-HEAD.rotation.y)
-	direction = Vector3(direction.x, 0, direction.y)
-	
+	var direction = Vector3(input_dir.x, 0, input_dir.y).rotated(Vector3.UP, HEAD.rotation.y)
+	var horizontal = Vector3(velocity.x, 0, velocity.z)
 	#normal grounded movement
 	
 	if state == "sliding":
 		slide_velocity = slide_velocity.move_toward(Vector3.ZERO, slide_friction * delta)
-		velocity.x = slide_velocity.x
-		velocity.z = slide_velocity.z
+		horizontal = slide_velocity
 	
 	elif is_on_floor():
-		velocity.x = lerp(velocity.x, direction.x * speed, acceleration * delta)
-		velocity.z = lerp(velocity.z, direction.z * speed, acceleration * delta)
+		var target = direction * speed
+		var time = 1.0 - exp(-acceleration * delta)
+		horizontal = horizontal.lerp(target, time)
+
 	#air momentum (will probably need tweaking)
 	else:
-		var horizontal_velocity = Vector3(velocity.x, 0, velocity.z)
-		
-		if direction != Vector3.ZERO:
-			var target_velocity = direction * air_max_speed
-			horizontal_velocity = lerp(horizontal_velocity, target_velocity, air_acceleration * air_control * delta)
-			
-		velocity.x = horizontal_velocity.x
-		velocity.z = horizontal_velocity.z
-		
+		if direction:
+			var along = horizontal.dot(direction)
+			var add = clampf(air_max_speed - along, 0.0, air_acceleration * delta)
+			horizontal += direction * add
+	
+	knockback_velocity = knockback_velocity.move_toward(Vector3.ZERO, knockback_decay * delta)
+	
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
 	move_and_slide()
 	
 	
@@ -322,6 +400,24 @@ func play_jump_animation():
 
 #endregion
 
+#region Health
+
+func apply_knockback(horizontal: Vector3, upward: float = 0.0):
+	knockback_velocity = horizontal
+	if upward > 0.0:
+		velocity.y = upward
+
+func take_damage(damage: float):
+	print("taking damage!")
+	current_health -= damage
+	health_bar.set_text(str("HEALTH \n", current_health, "/", max_health))
+	if current_health <= 0:
+		die()
+	
+
+func die():
+	print("dead")
+#endregion
 
 #region Misc Functions
 

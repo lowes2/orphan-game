@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b1jsus5tqsc4k"]
+
+[ext_resource type="Script" uid="uid://dugjfuc06bsu5" path="res://landmine.gd" id="1_hgamg"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hgamg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d8nng"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1crrs"]
+material = SubResource("StandardMaterial3D_d8nng")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hgamg"]
+height = 1.1350403
+radius = 1.3930664
+
+[node name="Node3D" type="Area3D" unique_id=1974643259]
+script = ExtResource("1_hgamg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1400895188]
+transform = Transform3D(1, 0, 0, 0, 0.2120598, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_hgamg")
+
+[node name="light" type="MeshInstance3D" parent="MeshInstance3D" unique_id=2135573953]
+transform = Transform3D(0.3919332, 0, 0, 0, 0.3919332, 0, 0, 0, 0.3919332, 0, 1.1433959, 0)
+mesh = SubResource("CylinderMesh_1crrs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1256367885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15400696, 0)
+shape = SubResource("CylinderShape3D_hgamg")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1503132026]
+light_color = Color(1, 0, 0, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 3.0
+omni_range = 1.6660026
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
