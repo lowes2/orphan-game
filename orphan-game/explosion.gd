@@ -9,7 +9,7 @@ extends Node3D
 
 func _ready():
 	dirt.emitting = true
-	#explosion.emitting = true
+	explosion.emitting = true
 
 
 func _on_dirt_spray_finished() -> void:
