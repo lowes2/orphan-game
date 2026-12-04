@@ -119,13 +119,7 @@ func _physics_process(delta): # Most things happen here.
 		return
 		
 	# Gravity
-	if not is_on_floor():
-		if velocity.y > 0:
-			velocity.y -= gravity * delta
-		else:
-			velocity.y -= gravity * 1.5 * delta
-	else:
-		velocity.y = 0.0
+	
 	handle_jumping()
 
 	var input_dir = Vector2.ZERO
@@ -136,6 +130,14 @@ func _physics_process(delta): # Most things happen here.
 		#
 		
 	handle_movement(delta, input_dir)
+	
+	if not is_on_floor():
+		if velocity.y > 0:
+			velocity.y -= gravity * delta
+		else:
+			velocity.y -= gravity * 1.5 * delta
+	else:
+		velocity.y = 0.0
 	
 	handle_head_rotation()
 	
@@ -241,7 +243,7 @@ func handle_jumping():
 
 func handle_movement(delta, input_dir):
 	var direction = Vector3(input_dir.x, 0, input_dir.y).rotated(Vector3.UP, HEAD.rotation.y)
-	var horizontal = Vector3(velocity.x, 0, velocity.z)
+	var horizontal = Vector3(velocity.x, 0, velocity.z) - knockback_velocity
 	#normal grounded movement
 	
 	if state == "sliding":
@@ -262,8 +264,9 @@ func handle_movement(delta, input_dir):
 	
 	knockback_velocity = knockback_velocity.move_toward(Vector3.ZERO, knockback_decay * delta)
 	
-	velocity.x = horizontal.x
-	velocity.z = horizontal.z
+	velocity.x = horizontal.x + knockback_velocity.x
+	velocity.z = horizontal.z + knockback_velocity.z
+	
 	move_and_slide()
 	
 	
@@ -402,9 +405,13 @@ func play_jump_animation():
 
 #region Health
 
-func apply_knockback(horizontal: Vector3, upward: float = 0.0):
+func apply_knockback(horizontal: Vector3, upward: float):
 	knockback_velocity = horizontal
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
+	slide_velocity = Vector3.ZERO
 	if upward > 0.0:
+		print("applying knockback")
 		velocity.y = upward
 
 func take_damage(damage: float):
