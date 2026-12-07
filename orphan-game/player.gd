@@ -1,15 +1,12 @@
 extends CharacterBody3D
 
-
 #region HEALTH / DAMAGE
 @export_category("HEALTH")
 @export var max_health : int = 100
 @export var current_health : int = 100
-@export var health_bar : Label
 var knockback_velocity = Vector3.ZERO
 @export var knockback_decay = 12.0
 #endregion
-
 
 #region MOVEMENT VARIABLES
 
@@ -48,8 +45,6 @@ var slide_velocity: Vector3 = Vector3.ZERO
 
 #endregion
 
-
-
 #region Feature Settings Export Group
 
 @export_group("Feature Settings")
@@ -75,6 +70,7 @@ var state : String = "normal"
 var low_ceiling : bool = false # This is for when the ceiling is too low and the player needs to crouch.
 var was_on_floor : bool = true # Was the player on the floor last frame (for landing animation)
 
+signal health_changed(current: int, maximum:int)
 
 # Get the gravity from the project settings to be synced with RigidBody nodes
 var gravity = 18
@@ -101,15 +97,11 @@ var mouseInput : Vector2 = Vector2(0,0)
 func _ready():
 	#It is safe to comment this line if your game doesn't start with the mouse captured
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
 	# If the controller is rotated in a certain direction for game design purposes, redirect this rotation into the head.
 	HEAD.rotation.y = rotation.y
 	rotation.y = 0
-
 	initialize_animations()
 	enter_normal_state()
-
-
 
 func _physics_process(delta): # Most things happen here.
 	HEAD.rotation_degrees.x = clampf(HEAD.rotation_degrees.x, -89.0, 89.0)
@@ -422,7 +414,7 @@ func apply_knockback(horizontal: Vector3, upward: float):
 func take_damage(damage: float):
 	print("taking damage!")
 	current_health -= damage
-	health_bar.set_text(str("HEALTH \n", current_health, "/", max_health))
+	health_changed.emit(current_health, max_health)
 	if current_health <= 0:
 		die()
 	
