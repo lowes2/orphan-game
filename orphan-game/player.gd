@@ -29,7 +29,7 @@ var knockback_velocity = Vector3.ZERO
 @export var slide_friction: float = 8.0
 @export var slide_min_speed: float = 2.0
 var slide_velocity: Vector3 = Vector3.ZERO
-
+@export var max_speed_limit: float = 12.0 #SPEEEEEEDDDDD (change this to change bhop speed) CHANGE THIS TO CHANGE BHOP SPEED THIS IS ALSO LIKE THE GLOBAL SPEED CAP SO CHANGE THIS TO CHANGE MAX SPRINT SPEED TOO
 @export var mouse_sensitivity : float = 0.1
 
 @export var immobile : bool = false
@@ -264,6 +264,11 @@ func handle_movement(delta, input_dir):
 	
 	knockback_velocity = knockback_velocity.move_toward(Vector3.ZERO, knockback_decay * delta)
 	
+	var final_horizontal = Vector3(horizontal.x + knockback_velocity.x, 0, horizontal.z + knockback_velocity.z)
+	
+	if final_horizontal.length() > max_speed_limit:
+		final_horizontal = final_horizontal.normalized() * max_speed_limit
+	
 	velocity.x = horizontal.x + knockback_velocity.x
 	velocity.z = horizontal.z + knockback_velocity.z
 	
@@ -313,7 +318,7 @@ func handle_state(moving):
 
 # Any enter state function should only be called once when you want to enter that state, not every frame.
 func enter_normal_state():
-	#print("entering normal state")
+	print("entering normal state")
 	var prev_state = state
 	if prev_state == "crouching" or prev_state == "sliding":
 		CROUCH_ANIMATION.play_backwards("crouch")
@@ -340,7 +345,7 @@ func enter_slide_state():
 		slide_direction = -HEAD.global_transform.basis.z
 		slide_direction.y = 0
 		slide_direction = slide_direction.normalized()
-	var current_slide_speed = max(horizontal_velocity.length(), slide_speed)
+	var current_slide_speed = clamp(max(horizontal_velocity.length(), slide_speed), slide_speed, max_speed_limit)
 	slide_velocity = slide_direction * current_slide_speed
 	CROUCH_ANIMATION.play("crouch")
 	
