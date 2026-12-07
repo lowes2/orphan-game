@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://se10s0pnbpt4" path="res://360_F_970207528_tOcM0QnGlOVcDAksacKYXZq95XzeoH1M.jpg" id="1_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://bel0o73e0v7yn" path="res://player.tscn" id="1_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://b1jsus5tqsc4k" path="res://landmine.tscn" id="1_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://75ybk5akxa2x" path="res://hud.tscn" id="4_aqk2v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aqk2v"]
 sky_top_color = Color(0.6485144, 0.20964466, 0.11315557, 1)
@@ -119,3 +120,5 @@ mesh = SubResource("BoxMesh_aqk2v")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D6" unique_id=703999401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.037750244, -0.15148926, -0.005935669)
 shape = SubResource("BoxShape3D_036b0")
+
+[node name="HUD" parent="." unique_id=698643167 instance=ExtResource("4_aqk2v")]

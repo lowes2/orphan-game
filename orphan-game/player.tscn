@@ -216,13 +216,6 @@ offset_top = 393.0
 offset_right = 309.0
 offset_bottom = 619.0
 
-[node name="Label" type="Label" parent="health_bar" unique_id=1654967827]
-layout_mode = 0
-offset_right = 109.0
-offset_bottom = 49.0
-text = "HEALTH
-100 / 100"
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1982454960]
 mesh = SubResource("CapsuleMesh_onrkg")
 
