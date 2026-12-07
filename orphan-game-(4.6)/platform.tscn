@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bbpr6pcstw0nh"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7dm0k"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+size = Vector3(15, 1, 60)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
+size = Vector3(14.6698, 1, 63.635895)
+
+[node name="Node3D" type="RigidBody3D" unique_id=1887379523]
+physics_material_override = SubResource("PhysicsMaterial_7dm0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1084849854]
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=827465228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15203857, 0, -0.27989197)
+shape = SubResource("BoxShape3D_0xm2m")
