@@ -194,9 +194,8 @@ _data = {
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_i3pqv"]
 
-[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("health_bar", "HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH") groups=["player"]]
+[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH") groups=["player"]]
 script = ExtResource("1_4flbx")
-health_bar = NodePath("health_bar/Label")
 slide_speed = 25.0
 jump_velocity = 8.0
 slide_friction = 1.0

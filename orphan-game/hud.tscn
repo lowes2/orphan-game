@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://d2jd7plo8isy8" path="res://health_bar.gd" id="1_64ctp"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37p78"]
+bg_color = Color(0.3110364, 0.6992646, 0.31415102, 1)
+
 [node name="HUD" type="CanvasLayer" unique_id=698643167]
 script = ExtResource("1_64ctp")
 
@@ -23,3 +26,16 @@ show_percentage = false
 [node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1449039773]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="StaminaBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=653305996]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 12)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_37p78")
+show_percentage = false
+
+[node name="StaminaLabel" type="Label" parent="." unique_id=2085012419]
+unique_name_in_owner = true
+offset_top = 100.0
+offset_right = 250.0
+offset_bottom = 123.0

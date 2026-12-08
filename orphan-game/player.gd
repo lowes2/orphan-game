@@ -8,6 +8,21 @@ var knockback_velocity = Vector3.ZERO
 @export var knockback_decay = 12.0
 #endregion
 
+#region STAMINA
+@export_category("STAMINA")
+@export var max_stamina : float=100.0
+@export var stamina_drain : float= 25.0
+@export var stamina_regen : float=10.0
+@export var regen_delay : float=2.0
+@export var min_stamina_to_sprint : float = 15.0
+@export var stamina_recover_threshold: float = 20.0
+
+var current_stamina : float
+var regen_timer : float=0.0
+var exhausted : bool = false
+signal stamina_changed(current:float, maximum:float)
+#endregion
+
 #region MOVEMENT VARIABLES
 
 ## The settings for the character's movement and feel.
@@ -102,6 +117,7 @@ func _ready():
 	rotation.y = 0
 	initialize_animations()
 	enter_normal_state()
+	current_stamina=max_stamina
 
 func _physics_process(delta): # Most things happen here.
 	HEAD.rotation_degrees.x = clampf(HEAD.rotation_degrees.x, -89.0, 89.0)
@@ -136,6 +152,7 @@ func _physics_process(delta): # Most things happen here.
 	low_ceiling = $CrouchCeilingDetection.is_colliding()
 	
 	handle_state(input_dir)
+	handle_stamina(delta)
 	
 	if dynamic_fov: # This may be changed to an AnimationPlayer
 		update_camera_fov()
@@ -221,6 +238,8 @@ func _physics_process(delta): # Most things happen here.
 func _input(event):
 	if event is InputEventMouseMotion:
 		mouseInput += event.relative
+	if Input.is_action_just_pressed("interact"):
+		heal(25)
 
 func handle_jumping():
 	if jumping_enabled:
@@ -300,10 +319,11 @@ func handle_state(moving):
 			enter_normal_state()
 	
 	if sprint_enabled and state != "crouching":
-		if Input.is_action_pressed("sprint") and moving.length() > 0.1:
-			if state != "sprinting":
+		var wants_sprint =  Input.is_action_pressed("sprint") and moving.length() > 0.1
+		if wants_sprint and state != "sprinting":
+			if not exhausted and current_stamina>min_stamina_to_sprint:
 				enter_sprint_state()
-		elif state == "sprinting":
+		elif not wants_sprint and state == "sprinting":
 			enter_normal_state()
 	
 
@@ -348,6 +368,25 @@ func enter_sprint_state():
 		CROUCH_ANIMATION.play_backwards("crouch")
 	state = "sprinting"
 	speed = sprint_speed
+	
+func handle_stamina(delta: float) -> void:
+	var before= current_stamina
+	if state=="sprinting":
+		current_stamina -= stamina_drain*delta
+		regen_timer=regen_delay
+		if current_stamina<=0.0:
+			current_stamina=0.0
+			exhausted = true
+			enter_normal_state()
+	else:
+		if regen_timer>0.0:
+			regen_timer -= delta
+		else:
+			current_stamina=min(current_stamina+stamina_regen*delta, max_stamina)
+		if exhausted and current_stamina>=stamina_recover_threshold:
+			exhausted = false
+	if not is_equal_approx(before, current_stamina):
+		stamina_changed.emit(current_stamina, max_stamina)
 
 #endregion
 
@@ -413,11 +452,16 @@ func apply_knockback(horizontal: Vector3, upward: float):
 
 func take_damage(damage: float):
 	print("taking damage!")
-	current_health -= damage
+	current_health = max(current_health - int(damage), 0)
 	health_changed.emit(current_health, max_health)
 	if current_health <= 0:
 		die()
-	
+
+func heal(amount:float):
+	if current_health<=0:
+		return
+	current_health=max(current_health+int(amount), 100)
+	health_changed.emit(current_health, max_health)
 
 func die():
 	print("dead")
