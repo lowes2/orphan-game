@@ -60,6 +60,7 @@ environment = SubResource("Environment_aqk2v")
 
 [node name="player" parent="." unique_id=737175518 instance=ExtResource("1_fj7yv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.072575, 0)
+slide_speed = 10.0
 
 [node name="orphan" parent="." unique_id=592597391 node_paths=PackedStringArray("player") instance=ExtResource("5_orph1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.996407, 1.9073486e-06, 1.2013168)

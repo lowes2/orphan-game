@@ -36,7 +36,7 @@ signal stamina_changed(current:float, maximum:float)
 ## The speed that the character moves at without crouching or sprinting.
 @export var base_speed : float = 5.0
 ## The speed that the character moves at when sprinting.
-@export var sprint_speed : float = 7.0
+@export var sprint_speed : float = 10.0
 
 @export var crouch_speed : float = 1.0
 @export var slide_speed : float = 15.0
@@ -47,8 +47,11 @@ signal stamina_changed(current:float, maximum:float)
 @export var slide_friction: float = 8.0
 @export var slide_min_speed: float = 2.0
 var slide_velocity: Vector3 = Vector3.ZERO
-@export var max_speed_limit: float = 12.0 #SPEEEEEEDDDDD (change this to change bhop speed) CHANGE THIS TO CHANGE BHOP SPEED THIS IS ALSO LIKE THE GLOBAL SPEED CAP SO CHANGE THIS TO CHANGE MAX SPRINT SPEED TOO
+@export var max_speed_limit: float = 24.0 #SPEEEEEEDDDDD (change this to change bhop speed) CHANGE THIS TO CHANGE BHOP SPEED THIS IS ALSO LIKE THE GLOBAL SPEED CAP SO CHANGE THIS TO CHANGE MAX SPRINT SPEED TOO
 @export var mouse_sensitivity : float = 0.1
+
+@export var air_acceleration : float = 30
+@export var air_max_speed : float = 6.0
 
 @export var immobile : bool = false
 #endregion
@@ -75,6 +78,7 @@ var can_grab = false
 var orphan : Node3D
 @export var POPUP : Label
 #endregion
+
 #region Feature Settings Export Group
 
 @export_group("Feature Settings")
@@ -109,10 +113,6 @@ var mouseInput : Vector2 = Vector2(0,0)
 
 #endregion
 
-
-@export var air_acceleration : float = 30
-@export var air_max_speed : float = 6.0
-
 #region SFX Sounds
 @export_group("SFX")
 
@@ -120,10 +120,7 @@ var mouseInput : Vector2 = Vector2(0,0)
 @export var step2 : AudioStreamMP3
 #endregion
 
-
 #region Main Control Flow
-
-
 func _ready():
 	#It is safe to comment this line if your game doesn't start with the mouse captured
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -257,9 +254,6 @@ func _input(event):
 	if Input.is_action_just_pressed("interact"):
 		heal(25)
 
-
-
-
 func handle_grab():
 	if Input.is_action_just_pressed("interact") and can_grab:
 		print("trying to pick up an orphan")
@@ -331,26 +325,26 @@ func handle_head_rotation():
 
 #region State Handling
 func handle_state(moving):
+	# Crouching / Fail Sprint
 	if state == "sliding":
 		if not Input.is_action_pressed("slide") or not is_on_floor() or slide_velocity.length() < slide_min_speed:
 			if low_ceiling:
-				state = "crouching"
-				speed = crouch_speed
+				enter_crouch_state()
 			else:
 				enter_normal_state()
 		return
-
-	if Input.is_action_just_pressed("slide"):
-		if state == "sprinting" and is_on_floor():
-			enter_slide_state()
-			return
-		elif state == "normal":
-			enter_crouch_state()
-			return
-	
+		
 	if state == "crouching":
 		if not Input.is_action_pressed("slide") and not low_ceiling:
 			enter_normal_state()
+	else:
+		if Input.is_action_just_pressed("slide"):
+			if Vector3(velocity.x, 0, velocity.y).length() > 1.0 and is_on_floor():
+				enter_slide_state()
+				return
+			else:
+				enter_crouch_state()
+				return
 	
 	if sprint_enabled and state != "crouching":
 		var wants_sprint =  Input.is_action_pressed("sprint") and moving.length() > 0.1
@@ -359,8 +353,6 @@ func handle_state(moving):
 				enter_sprint_state()
 		elif not wants_sprint and state == "sprinting":
 			enter_normal_state()
-	
-
 
 # Any enter state function should only be called once when you want to enter that state, not every frame.
 func enter_normal_state():
@@ -380,17 +372,20 @@ func enter_crouch_state():
 
 func enter_slide_state():
 	print("entering slide state")
-	var slide_direction : Vector3
 	
 	state = "sliding"
-
+	
 	var horizontal_velocity = Vector3(velocity.x, 0, velocity.z)
+	var slide_direction : Vector3
+	
+	# Get the direction the plaer is trying to slide in
 	if horizontal_velocity.length() > 0.1:
 		slide_direction = horizontal_velocity.normalized()
 	else:
 		slide_direction = -HEAD.global_transform.basis.z
 		slide_direction.y = 0
 		slide_direction = slide_direction.normalized()
+	
 	var current_slide_speed = clamp(max(horizontal_velocity.length(), slide_speed), slide_speed, max_speed_limit)
 	slide_velocity = slide_direction * current_slide_speed
 	CROUCH_ANIMATION.play("crouch")
@@ -474,7 +469,6 @@ func play_jump_animation():
 #endregion
 
 #region Health
-
 func apply_knockback(horizontal: Vector3, upward: float):
 	knockback_velocity = horizontal
 	velocity.x = horizontal.x
@@ -526,7 +520,7 @@ func update_camera_fov():
 
 #endregion
 
-
+#region Orphan Grabbing
 func _on_grab_body_entered(body: Node3D) -> void:
 	if (body.is_in_group("orphan")):
 		POPUP.set_text("Press E to pick up this orphan.")
@@ -539,3 +533,5 @@ func _on_grab_body_exited(body: Node3D) -> void:
 	if (body.is_in_group("orphan")):
 		orphan = null
 		can_grab = false
+
+#endregion
