@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bel0o73e0v7yn"]
 
 [ext_resource type="Script" uid="uid://bwam0jsaeo1ju" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://75ybk5akxa2x" path="res://hud.tscn" id="2_b26j0"]
 [ext_resource type="Texture2D" uid="uid://dwmwwbe7v54ey" path="res://Night/Assets/hand_draft_good.png" id="2_dw050"]
 [ext_resource type="Animation" uid="uid://e4tqxkrvqpc8" path="res://Animations/sprint.res" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://ce54ksqs8hfhw" path="res://Night/Assets/image_2026-12-01_213755138.png" id="3_1jxqw"]
@@ -225,9 +226,8 @@ _data = {
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_i3pqv"]
 
-[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("health_bar", "HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH", "HAND", "POPUP") groups=["player"]]
+[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH", "HAND", "POPUP") groups=["player"]]
 script = ExtResource("1_4flbx")
-health_bar = NodePath("health_bar/Label")
 slide_speed = 25.0
 jump_velocity = 8.0
 slide_friction = 1.0
@@ -240,6 +240,8 @@ CROUCH_ANIMATION = NodePath("animation_holder/CrouchAnimation")
 COLLISION_MESH = NodePath("CollisionShape3D")
 HAND = NodePath("Head/Camera3D/hand")
 POPUP = NodePath("Head/Camera3D/Label")
+
+[node name="HUD" parent="." unique_id=698643167 instance=ExtResource("2_b26j0")]
 
 [node name="health_bar" type="Control" parent="." unique_id=1126640194]
 layout_mode = 3

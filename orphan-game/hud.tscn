@@ -6,8 +6,8 @@
 script = ExtResource("1_64ctp")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=184093825]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 489.0
+offset_bottom = 265.0
 mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=514607661]

@@ -3,11 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://se10s0pnbpt4" path="res://360_F_970207528_tOcM0QnGlOVcDAksacKYXZq95XzeoH1M.jpg" id="1_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://bel0o73e0v7yn" path="res://player.tscn" id="1_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://b1jsus5tqsc4k" path="res://landmine.tscn" id="1_tlwt5"]
-<<<<<<< Updated upstream
-[ext_resource type="PackedScene" uid="uid://75ybk5akxa2x" path="res://hud.tscn" id="4_aqk2v"]
-=======
 [ext_resource type="PackedScene" uid="uid://c735ano08tsrj" path="res://orphan.tscn" id="4_aqk2v"]
->>>>>>> Stashed changes
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aqk2v"]
 sky_top_color = Color(0.6485144, 0.20964466, 0.11315557, 1)
@@ -61,7 +57,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.06143, 0, 0)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=971424904]
 environment = SubResource("Environment_aqk2v")
 
-[node name="Node3D2" parent="." unique_id=737175518 instance=ExtResource("1_fj7yv")]
+[node name="player" parent="." unique_id=737175518 instance=ExtResource("1_fj7yv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.072575, 0)
 
 [node name="orphan" parent="." unique_id=592597391 instance=ExtResource("4_aqk2v")]
@@ -128,4 +124,5 @@ mesh = SubResource("BoxMesh_aqk2v")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.037750244, -0.15148926, -0.005935669)
 shape = SubResource("BoxShape3D_036b0")
 
-[node name="HUD" parent="." unique_id=698643167 instance=ExtResource("4_aqk2v")]
+[node name="HUD" parent="." unique_id=698643167 node_paths=PackedStringArray("player") instance=ExtResource("4_aqk2v")]
+player = NodePath("../player")

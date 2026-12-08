@@ -46,8 +46,6 @@ var slide_velocity: Vector3 = Vector3.ZERO
 
 #endregion
 
-<<<<<<< Updated upstream
-=======
 #region ORPHAN INFORMATION
 
 var max_orphans = 1
@@ -56,9 +54,6 @@ var can_grab = false
 var orphan : Node3D
 @export var POPUP : Label
 #endregion
-
-
->>>>>>> Stashed changes
 #region Feature Settings Export Group
 
 @export_group("Feature Settings")
