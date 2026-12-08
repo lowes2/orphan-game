@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b1jsus5tqsc4k"]
 
-[ext_resource type="Script" uid="uid://dugjfuc06bsu5" path="res://landmine.gd" id="1_hgamg"]
+[ext_resource type="Script" uid="uid://dugjfuc06bsu5" path="res://godot/landmine.gd" id="1_hgamg"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hgamg"]
 

@@ -22,4 +22,3 @@ func _on_body_entered(body: Node3D) -> void:
 	explosion.global_position = global_position
 	get_tree().current_scene.add_child(explosion)
 	queue_free()
-		
