@@ -23,7 +23,6 @@ func _on_stamina_changed(current:float, maximum: float) -> void:
 		stamina_label.text = "Stamina running low!"
 	else:
 		stamina_label.text=""
-	
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

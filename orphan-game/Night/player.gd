@@ -469,7 +469,6 @@ func die():
 
 #region Misc Functions
 
-
 func update_camera_fov():
 	if state == "sprinting":
 		CAMERA.fov = lerp(CAMERA.fov, 85.0, 0.3)

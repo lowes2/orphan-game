@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cos4yobwvwnny"
-path.s3tc="res://.godot/imported/images (1).jpg-ccf3886228ce07daa7aba61b5515ff9d.s3tc.ctex"
+uid="uid://se10s0pnbpt4"
+path.s3tc="res://.godot/imported/bg.jpg-be0bbb7afea23fe3e63b8f540e0adfdd.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://images (1).jpg"
-dest_files=["res://.godot/imported/images (1).jpg-ccf3886228ce07daa7aba61b5515ff9d.s3tc.ctex"]
+source_file="res://bg.jpg"
+dest_files=["res://.godot/imported/bg.jpg-be0bbb7afea23fe3e63b8f540e0adfdd.s3tc.ctex"]
 
 [params]
 
