@@ -42,9 +42,23 @@ var slide_velocity: Vector3 = Vector3.ZERO
 @export var JUMP_ANIMATION : AnimationPlayer
 @export var CROUCH_ANIMATION : AnimationPlayer
 @export var COLLISION_MESH : CollisionShape3D
+@export var HAND : AnimatedSprite3D
 
 #endregion
 
+<<<<<<< Updated upstream
+=======
+#region ORPHAN INFORMATION
+
+var max_orphans = 1
+var current_orphans = 0
+var can_grab = false
+var orphan : Node3D
+@export var POPUP : Label
+#endregion
+
+
+>>>>>>> Stashed changes
 #region Feature Settings Export Group
 
 @export_group("Feature Settings")
@@ -105,6 +119,7 @@ func _ready():
 
 func _physics_process(delta): # Most things happen here.
 	HEAD.rotation_degrees.x = clampf(HEAD.rotation_degrees.x, -89.0, 89.0)
+	handle_grab()
 	if state == "mantling" or state == "vaulting":
 		handle_head_rotation()
 		was_on_floor = false
@@ -221,6 +236,24 @@ func _physics_process(delta): # Most things happen here.
 func _input(event):
 	if event is InputEventMouseMotion:
 		mouseInput += event.relative
+
+
+
+
+func handle_grab():
+	if Input.is_action_just_pressed("interact") and can_grab:
+		print("trying to pick up an orphan")
+		if current_orphans < max_orphans:
+			orphan.fucking_die()
+			HAND.play("holding_orphan")
+			print("i are did it")
+			current_orphans += 1
+			
+		else:
+			print("max orphan capacity reached!")
+		
+		
+		
 
 func handle_jumping():
 	if jumping_enabled:
@@ -435,3 +468,17 @@ func update_camera_fov():
 		CAMERA.fov = lerp(CAMERA.fov, 75.0, 0.3)
 
 #endregion
+
+
+func _on_grab_body_entered(body: Node3D) -> void:
+	if (body.is_in_group("orphan")):
+		POPUP.set_text("Press E to pick up this orphan.")
+		orphan = body
+		print("can pick up an orphan")
+		can_grab = true
+
+
+func _on_grab_body_exited(body: Node3D) -> void:
+	if (body.is_in_group("orphan")):
+		orphan = null
+		can_grab = false
