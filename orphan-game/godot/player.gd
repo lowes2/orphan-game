@@ -44,7 +44,7 @@ signal stamina_changed(current:float, maximum:float)
 @export var acceleration : float = 10.0
 @export var jump_velocity : float = 4.5
 @export var weight : float = 0.5
-@export var slide_friction: float = 8.0
+@export var slide_friction: float = 0.0
 @export var slide_min_speed: float = 2.0
 var slide_velocity: Vector3 = Vector3.ZERO
 @export var max_speed_limit: float = 24.0 #SPEEEEEEDDDDD (change this to change bhop speed) CHANGE THIS TO CHANGE BHOP SPEED THIS IS ALSO LIKE THE GLOBAL SPEED CAP SO CHANGE THIS TO CHANGE MAX SPRINT SPEED TOO
@@ -283,6 +283,7 @@ func handle_jumping():
 func handle_movement(delta, input_dir):
 	var direction = Vector3(input_dir.x, 0, input_dir.y).rotated(Vector3.UP, HEAD.rotation.y)
 	var horizontal = Vector3(velocity.x, 0, velocity.z) - knockback_velocity
+		
 	#normal grounded movement
 	
 	if state == "sliding":
