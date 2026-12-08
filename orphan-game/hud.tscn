@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bpjuv5rsddwv4"]
+
+[ext_resource type="Script" uid="uid://dscrw5l0ldewx" path="res://health_bar.gd" id="1_64ctp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_640wx"]
+bg_color = Color(0.40784314, 0.40784314, 0.40784314, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37p78"]
+bg_color = Color(2.0214916e-06, 0.9041138, 0.38701746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rftc2"]
+bg_color = Color(0.2592936, 0.25929376, 0.25929365, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xsix"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64ctp"]
+bg_color = Color(0.2051174, 0.20511746, 0.20511737, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="Gradient" id="Gradient_37p78"]
+colors = PackedColorArray(1, 0.64705884, 0, 1, 1, 0.09411765, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_esrar"]
+gradient = SubResource("Gradient_37p78")
+fill_from = Vector2(0.2929293, 0.060606062)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y4fyk"]
+texture = SubResource("GradientTexture2D_esrar")
+
+[sub_resource type="QuadMesh" id="QuadMesh_a2258"]
+
+[sub_resource type="MeshTexture" id="MeshTexture_8sq4i"]
+mesh = SubResource("QuadMesh_a2258")
+image_size = Vector2(128, 128)
+
+[sub_resource type="Gradient" id="Gradient_64ctp"]
+colors = PackedColorArray(1, 0.3647059, 0.03137255, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_64ctp"]
+gradient = SubResource("Gradient_64ctp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_37p78"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1.905, 10.415, 1)
+angle_min = 1.0728835e-05
+angle_max = 154.80002
+inherit_velocity_ratio = 0.059
+spread = 45.23
+initial_velocity_max = 53.76
+gravity = Vector3(0, 98, 0)
+scale_min = 0.01
+scale_max = 0.049999997
+scale_over_velocity_max = 53.76
+color_ramp = SubResource("GradientTexture1D_64ctp")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.18999997
+
+[node name="HUD" type="CanvasLayer" unique_id=698643167 node_paths=PackedStringArray("catchup", "sus_particle", "sus_bar")]
+script = ExtResource("1_64ctp")
+catchup = NodePath("MarginContainer/VBoxContainer/HealthBar/CatchupBar")
+sus_particle = NodePath("MarginContainer/VBoxContainer/SuspicionBar/GPUParticles2D")
+sus_bar = NodePath("MarginContainer/VBoxContainer/SuspicionBar")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=184093825]
+offset_left = 12.0
+offset_top = 24.0
+offset_right = 510.0
+offset_bottom = 311.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=514607661]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=817632562]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_640wx")
+theme_override_styles/fill = SubResource("StyleBoxFlat_37p78")
+value = 50.0
+show_percentage = false
+
+[node name="CatchupBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/HealthBar" unique_id=595966171]
+z_index = -1
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 10.0
+scale = Vector2(0.99877405, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_rftc2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1xsix")
+value = 75.0
+show_percentage = false
+
+[node name="SuspicionBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=1350818439]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_64ctp")
+theme_override_styles/fill = SubResource("StyleBoxTexture_y4fyk")
+show_percentage = false
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="MarginContainer/VBoxContainer/SuspicionBar" unique_id=2082828004]
+position = Vector2(503, 11)
+amount = 16
+texture = SubResource("MeshTexture_8sq4i")
+visibility_rect = Rect2(-100, -100, 30, 30)
+process_material = SubResource("ParticleProcessMaterial_37p78")
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1449039773]
+unique_name_in_owner = true
+layout_mode = 2

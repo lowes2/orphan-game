@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bel0o73e0v7yn"]
 
-[ext_resource type="Script" uid="uid://bwam0jsaeo1ju" path="res://Night/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bwam0jsaeo1ju" path="res://godot/player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://dwmwwbe7v54ey" path="res://Night/Assets/hand_draft_good.png" id="2_dw050"]
 [ext_resource type="Animation" uid="uid://e4tqxkrvqpc8" path="res://Animations/sprint.res" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://ce54ksqs8hfhw" path="res://Night/Assets/image_2026-12-01_213755138.png" id="3_1jxqw"]

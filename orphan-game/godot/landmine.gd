@@ -9,7 +9,7 @@ func _on_body_entered(body: Node3D) -> void:
 	if not body.is_in_group("player"):
 		return
 	body.take_damage(damage)
-	
+	body.increase_suspicion(penalty)
 	var direction = body.global_position - global_position
 	direction.y = 0.0
 	if direction.length() < 0.01:

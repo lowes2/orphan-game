@@ -4,8 +4,14 @@ extends CharacterBody3D
 @export_category("HEALTH")
 @export var max_health : int = 100
 @export var current_health : int = 100
+signal health_changed(current: int, maximum:int)
+
 var knockback_velocity = Vector3.ZERO
 @export var knockback_decay = 12.0
+
+@export var max_suspicion : int = 100
+var current_suspicion = 0
+signal sus_changed(current: int, maximum: int)
 #endregion
 
 #region STAMINA
@@ -94,7 +100,7 @@ var state : String = "normal"
 var low_ceiling : bool = false # This is for when the ceiling is too low and the player needs to crouch.
 var was_on_floor : bool = true # Was the player on the floor last frame (for landing animation)
 
-signal health_changed(current: int, maximum:int)
+
 
 # Get the gravity from the project settings to be synced with RigidBody nodes
 var gravity = 18
@@ -490,6 +496,19 @@ func heal(amount:float):
 		return
 	current_health=max(current_health+int(amount), 100)
 	health_changed.emit(current_health, max_health)
+
+#trigger all the negative parts of suspicion, reset suspicion meter
+func penalize():
+	current_suspicion = 0
+
+func increase_suspicion(penalty: int):
+	current_suspicion += penalty
+	print("sus")
+	sus_changed.emit(current_suspicion, max_suspicion)
+	print("emitted signal")
+	if current_suspicion >= max_suspicion:
+		penalize()
+
 
 func die():
 	print("dead")
