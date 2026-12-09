@@ -1,41 +1,46 @@
 [gd_scene format=3 uid="uid://c735ano08tsrj"]
 
 [ext_resource type="Script" uid="uid://4upc5v4sgkh5" path="res://godot/orphan.gd" id="1_2scb4"]
-[ext_resource type="Texture2D" uid="uid://db5unb76hwp37" path="res://Night/Assets/orphan_sad.png" id="2_2scb4"]
-[ext_resource type="AudioStream" uid="uid://ctn2a1t6nmwns" path="res://Night/Assets/orphan_squeak.mp3" id="3_f5wmr"]
+[ext_resource type="Texture2D" uid="uid://cnd4ej35856pk" path="res://Night/Assets/sad_orphan.png" id="2_kvbjy"]
+[ext_resource type="AudioStream" uid="uid://ctn2a1t6nmwns" path="res://Night/Sounds/orphan_squeak.mp3" id="3_f5wmr"]
+[ext_resource type="AudioStream" uid="uid://clj6b55m5ruj8" path="res://Night/Sounds/disappear-scream.mp3" id="4_2t8sl"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7l05k"]
-radius = 0.9316406
-height = 2.2348633
+radius = 0.828125
+height = 2.1983643
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_f5wmr"]
-atlas = ExtResource("2_2scb4")
+[sub_resource type="AtlasTexture" id="AtlasTexture_2t8sl"]
+atlas = ExtResource("2_kvbjy")
 region = Rect2(0, 0, 2048, 2048)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wf45b"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_f5wmr")
+"texture": SubResource("AtlasTexture_2t8sl")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
-[node name="orphan" type="CharacterBody3D" unique_id=592597391 groups=["orphan"]]
+[node name="orphan" type="CharacterBody3D" unique_id=592597391 groups=["orphan", "trappable"]]
 script = ExtResource("1_2scb4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=864605912]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11743164, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8513794, 0)
 shape = SubResource("CapsuleShape3D_7l05k")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=368730428]
-transform = Transform3D(0.18335676, 0, 0, 0, 0.18335676, 0, 0, 0, 0.18335676, 0.11157042, 0.019273818, 0)
+transform = Transform3D(0.18335676, 0, 0, 0, 0.18335676, 0, 0, 0, 0.18335676, 0.111661255, 0.7434579, 0.00087976456)
 billboard = 2
 sprite_frames = SubResource("SpriteFrames_wf45b")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=758520262]
 stream = ExtResource("3_f5wmr")
 
+[node name="exploded" type="AudioStreamPlayer3D" parent="." unique_id=503995409]
+stream = ExtResource("4_2t8sl")
+
 [connection signal="finished" from="AudioStreamPlayer3D" to="." method="_on_audio_stream_player_3d_finished"]
+[connection signal="finished" from="exploded" to="." method="_on_exploded_finished"]

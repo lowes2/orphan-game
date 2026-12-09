@@ -38,7 +38,9 @@ func _on_stamina_changed(current:float, maximum: float) -> void:
 		stamina_label.text=""
 
 func _on_sus_changed(current: float, maximum: int) -> void:
+	#store the desired suspicion value, the bar will slowly get to this spot
 	actual_sus = current
+	#move the particle effect to the end of the bar
 	sus_particle.amount = current / 2
 	sus_bar.max_value = maximum
 	
@@ -51,6 +53,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	#make the bars catch up to their actual values. it's slightly different for the suspicion bar b/c it goes down instead of up
+	#butr because louis was smart we use lerp so it goes value 1 to 2 anyways
 	if not catchup.value == health_bar.value:
 		catchup.value = lerp(catchup.value, health_bar.value, delta * drain_speed)
 	if sus_bar.value != actual_sus:

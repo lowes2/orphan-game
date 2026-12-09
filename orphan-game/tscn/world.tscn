@@ -55,6 +55,18 @@ size = Vector3(5.2456665, 5.471924, 5.1894226)
 [node name="Node3D" parent="." unique_id=1974643259 instance=ExtResource("1_tlwt5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.06143, 0, 0)
 
+[node name="Node3D2" parent="." unique_id=35520293 instance=ExtResource("1_tlwt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.06143, 0, 3.9594412)
+
+[node name="Node3D3" parent="." unique_id=320279632 instance=ExtResource("1_tlwt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.870545, 0, 1.4003658)
+
+[node name="Node3D4" parent="." unique_id=906607448 instance=ExtResource("1_tlwt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.686862, -4.7683716e-07, 4.427023)
+
+[node name="Node3D5" parent="." unique_id=699069513 instance=ExtResource("1_tlwt5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.24258, -4.7683716e-07, -0.5610595)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=971424904]
 environment = SubResource("Environment_aqk2v")
 

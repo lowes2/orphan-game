@@ -6,17 +6,23 @@ extends Area3D
 @export var knockback_up = 8
 
 func _on_body_entered(body: Node3D) -> void:
-	if not body.is_in_group("player"):
+	#traps should trigger on certain items
+	if not body.is_in_group("trappable"):
 		return
-	body.take_damage(damage)
-	body.increase_suspicion(penalty)
-	var direction = body.global_position - global_position
-	direction.y = 0.0
-	if direction.length() < 0.01:
-		direction = Vector3.BACK
-	direction = direction.normalized()
+		
+	if body.is_in_group("player"):
+		body.take_damage(damage)
+		body.take_damage(damage)
+		var direction = body.global_position - global_position
+		direction.y = 0.0
+		if direction.length() < 0.01:
+			direction = Vector3.BACK
+		direction = direction.normalized()
 	
-	body.apply_knockback(direction * knockback_strength, knockback_up)
+		body.apply_knockback(direction * knockback_strength, knockback_up)
+
+	if body.is_in_group("orphan"):
+		body.explode()
 	
 	var explosion = Explosion.create()
 	explosion.global_position = global_position
