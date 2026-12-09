@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://c5l2vth761fiq"]
-
-[node name="Node3D" type="Node3D" unique_id=310264544]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1851636387]
