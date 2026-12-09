@@ -1,36 +1,45 @@
 [gd_scene format=4 uid="uid://bel0o73e0v7yn"]
 
 [ext_resource type="Script" uid="uid://bwam0jsaeo1ju" path="res://godot/player.gd" id="1_4flbx"]
-[ext_resource type="Texture2D" uid="uid://dwmwwbe7v54ey" path="res://Night/Assets/hand_draft_good.png" id="2_dw050"]
 [ext_resource type="Animation" uid="uid://e4tqxkrvqpc8" path="res://Animations/sprint.res" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://cn5opm4gia3c2" path="res://Night/Assets/holding_orphan.png" id="2_kai0q"]
 [ext_resource type="Texture2D" uid="uid://ce54ksqs8hfhw" path="res://Night/Assets/image_2026-12-01_213755138.png" id="3_1jxqw"]
 [ext_resource type="AudioStream" uid="uid://587xjp0hybnj" path="res://Night/Sounds/eaglaxle-generic-footstep-3-530777.mp3" id="3_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://bbt55d5r803tb" path="res://Night/Assets/hand_idle.png" id="3_dw050"]
 [ext_resource type="Animation" uid="uid://dbbhh0wnrjlm0" path="res://Animations/walk.res" id="3_hqtel"]
+[ext_resource type="Texture2D" uid="uid://c2ml50rdp10xi" path="res://Night/Assets/throw.png" id="4_kai0q"]
 [ext_resource type="AudioStream" uid="uid://nu2e7n3w6lwc" path="res://Night/Sounds/freesound_community-land2-43790.mp3" id="5_sweqy"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_onrkg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i3pqv"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wf45b"]
+radius = 0.4907837
+height = 0.9815674
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_wf45b"]
 radius = 1.1176711
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
-atlas = ExtResource("2_dw050")
-region = Rect2(0, 0, 2048, 2048)
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhqjh"]
+atlas = ExtResource("2_kai0q")
+region = Rect2(0, 256, 2048, 1792)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
 atlas = ExtResource("3_dw050")
+region = Rect2(0, 0, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxvsy"]
+atlas = ExtResource("4_kai0q")
 region = Rect2(0, 0, 2048, 2048)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2hs0m"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_b26j0")
+"texture": SubResource("AtlasTexture_nhqjh")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"holding_orphan",
 "speed": 5.0
 }, {
@@ -41,6 +50,14 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxvsy")
+}],
+"loop": 0,
+"name": &"throwing_orphan",
+"speed": 0.5
 }]
 
 [sub_resource type="AudioStreamMP3" id="AudioStreamMP3_hqtel"]
@@ -56,34 +73,58 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("CollisionShape3D:shape:height")
+tracks/0/path = NodePath("Head:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [2.0]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Head:position")
+tracks/1/path = NodePath("Head/Camera3D/Sprite3D2:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
+"update": 1,
+"values": [false]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Head/Camera3D/Sprite3D2:visible")
+tracks/2/path = NodePath("non_crouch:shape")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CapsuleShape3D_i3pqv")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("crouch:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("non_crouch:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -96,38 +137,50 @@ length = 0.23333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("CollisionShape3D:shape:height")
+tracks/0/path = NodePath("Head:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0.033333335, 0.23333333),
 "transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [2.0, 1.5]
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.3120277, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Head:position")
+tracks/1/path = NodePath("Head/Camera3D/Sprite3D2:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.033333335, 0.23333333),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.3120277, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Head/Camera3D/Sprite3D2:visible")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0.033333335, 0.26666668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("crouch:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("non_crouch:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_onrkg"]
@@ -225,7 +278,7 @@ _data = {
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_i3pqv"]
 
-[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH", "HAND", "POPUP") groups=["player"]]
+[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH", "HAND", "POPUP") groups=["player", "trappable"]]
 script = ExtResource("1_4flbx")
 slide_speed = 25.0
 jump_velocity = 8.0
@@ -236,15 +289,21 @@ CAMERA = NodePath("Head/Camera3D")
 HEADBOB_ANIMATION = NodePath("animation_holder/HeadBobAnimation")
 JUMP_ANIMATION = NodePath("animation_holder/JumpAnimation")
 CROUCH_ANIMATION = NodePath("animation_holder/CrouchAnimation")
-COLLISION_MESH = NodePath("CollisionShape3D")
+COLLISION_MESH = NodePath("non_crouch")
 HAND = NodePath("Head/Camera3D/hand")
 POPUP = NodePath("Head/Camera3D/Label")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1982454960]
 mesh = SubResource("CapsuleMesh_onrkg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=72291438]
+[node name="non_crouch" type="CollisionShape3D" parent="." unique_id=72291438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00747627, 0)
 shape = SubResource("CapsuleShape3D_i3pqv")
+
+[node name="crouch" type="CollisionShape3D" parent="." unique_id=561652125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5092163, 0)
+shape = SubResource("CapsuleShape3D_wf45b")
+disabled = true
 
 [node name="Head" type="Node3D" parent="." unique_id=1913236407]
 
@@ -258,7 +317,7 @@ shape = SubResource("SphereShape3D_wf45b")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37655365, -0.52181053)
 
 [node name="hand" type="AnimatedSprite3D" parent="Head/Camera3D" unique_id=816797906]
-transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, 1.6953745, 0.12935472, -2.6366725)
+transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, 1.6953745, -1.3044858, -2.6366725)
 no_depth_test = true
 sprite_frames = SubResource("SpriteFrames_2hs0m")
 animation = &"idle"
@@ -315,3 +374,4 @@ target_position = Vector3(0, 0.5, 0)
 
 [connection signal="body_entered" from="Head/grab" to="." method="_on_grab_body_entered"]
 [connection signal="body_exited" from="Head/grab" to="." method="_on_grab_body_exited"]
+[connection signal="animation_finished" from="Head/Camera3D/hand" to="." method="_on_hand_animation_finished"]

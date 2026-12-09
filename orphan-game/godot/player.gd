@@ -272,6 +272,7 @@ func _input(event):
 
 func handle_throw():
 	if Input.is_action_just_pressed("throw") and holding:
+		HAND.play("throwing_orphan")
 		#get the item packed scene
 		var item = ITEM_REGISTRY.get(held_item_index).instantiate()
 		
@@ -285,7 +286,6 @@ func handle_throw():
 		item.velocity = launch
 		
 		#reset animations and variables
-		HAND.play("idle")
 		held_item_index = ""
 		item_to_grab = null
 		current_orphans -= 1
@@ -563,7 +563,7 @@ func update_camera_fov():
 #region Orphan Grabbing
 func _on_grab_body_entered(body: Node3D) -> void:
 	if (body.is_in_group("orphan")):
-		POPUP.set_text("Press E to pick up this orphan.")
+		POPUP.set_text("Press E to pick up this orphan.")	
 		item_to_grab = body
 		print("can pick up an orphan")
 		can_grab = true

@@ -8,11 +8,12 @@ extends Area3D
 func _on_body_entered(body: Node3D) -> void:
 	#traps should trigger on certain items
 	if not body.is_in_group("trappable"):
+		print("cucked")
 		return
 		
 	if body.is_in_group("player"):
 		body.take_damage(damage)
-		body.take_damage(damage)
+		body.increase_suspicion(penalty)
 		var direction = body.global_position - global_position
 		direction.y = 0.0
 		if direction.length() < 0.01:

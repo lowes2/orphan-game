@@ -40,7 +40,7 @@ func _on_stamina_changed(current:float, maximum: float) -> void:
 func _on_sus_changed(current: float, maximum: int) -> void:
 	#store the desired suspicion value, the bar will slowly get to this spot
 	actual_sus = current
-	#move the particle effect to the end of the bar
+	#the idea is that as suspicion increases, the particle intensity will increase as well
 	sus_particle.amount = current / 2
 	sus_bar.max_value = maximum
 	
