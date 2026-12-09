@@ -6,12 +6,21 @@ extends CanvasLayer
 @export var drain_speed = 2.0
 @onready var stamina_bar: ProgressBar = %StaminaBar
 @onready var stamina_label: Label = %StaminaLabel
+@export var sus_particle : GPUParticles2D
+@export var sus_bar : ProgressBar
+var actual_sus : float
+var default_loc : Vector2
+var max_loc : Vector2
+
 
 func connect_to_player(player) -> void:
+	default_loc = sus_particle.global_position
 	player.health_changed.connect(_on_health_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
+	player.sus_changed.connect(_on_sus_changed)
 	_on_health_changed(player.current_health, player.max_health)
-
+	
+	_on_sus_changed(player.current_suspicion, player.max_suspicion)
 	_on_stamina_changed(player.current_stamina, player.max_stamina)
 
 func _on_health_changed(current: int, maximum: int) -> void:
@@ -28,6 +37,13 @@ func _on_stamina_changed(current:float, maximum: float) -> void:
 	else:
 		stamina_label.text=""
 
+func _on_sus_changed(current: float, maximum: int) -> void:
+	actual_sus = current
+	sus_particle.amount = current / 2
+	sus_bar.max_value = maximum
+	
+	
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	connect_to_player(get_tree().get_first_node_in_group("player"))
@@ -37,4 +53,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not catchup.value == health_bar.value:
 		catchup.value = lerp(catchup.value, health_bar.value, delta * drain_speed)
-		 
+	if sus_bar.value != actual_sus:
+		
+		sus_bar.value = lerp(sus_bar.value, actual_sus, delta * drain_speed)
+		sus_particle.global_position = default_loc + Vector2(sus_bar.size.x * (sus_bar.value/sus_bar.max_value), 0)
+		
