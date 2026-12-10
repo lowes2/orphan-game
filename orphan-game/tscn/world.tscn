@@ -108,6 +108,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.996407, 1.9073486e-06, -4.
 [node name="orphan2" parent="." unique_id=639787856 instance=ExtResource("5_orph1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.45171, 1.9073486e-06, 0.73275805)
 
+[node name="orphan2" parent="." unique_id=649425386 node_paths=PackedStringArray("player") instance=ExtResource("5_orph1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 1.201)
+player = NodePath("../player")
+
 [node name="GridMap" type="GridMap" parent="." unique_id=446459469]
 mesh_library = SubResource("MeshLibrary_aqk2v")
 physics_material = SubResource("PhysicsMaterial_036b0")

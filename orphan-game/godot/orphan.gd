@@ -1,6 +1,5 @@
-extends CharacterBody3D
+extends Item
 
-@export var index : String = "orphan"
 #level of bounciness and wall bounciness
 @export var cakedness = .6
 @export var wall_cakedness = 0.5
@@ -38,6 +37,7 @@ func _physics_process(delta: float):
 			velocity = velocity.bounce(normal) * cakedness
 	else:
 		velocity = velocity.bounce(normal) * wall_cakedness
+
 func explode():
 	$exploded.play()
 	$CollisionShape3D.disabled = true
@@ -47,11 +47,14 @@ func fucking_die():
 	$AudioStreamPlayer3D.play()
 	$CollisionShape3D.disabled = true
 	$AnimatedSprite3D.visible = false
-	return index
+	return item_name
 
 func _on_audio_stream_player_3d_finished() -> void:
 	queue_free()
 
-
+func _ready():
+	item_name = "orphan"
+	super()
+	
 func _on_exploded_finished() -> void:
 	queue_free()

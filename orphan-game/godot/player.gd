@@ -83,15 +83,8 @@ var slide_time: float = 0.0
 
 var max_orphans = 1
 var current_orphans = 0
-var can_interact = false
-#contains all items with a packed scene corresponding to them
-const ITEM_REGISTRY := {
-	"orphan": preload("res://tscn/orphan.tscn"),
-	"pills": preload("res://tscn/pills.tscn"),
-}
+var can_grab = false
 
-@export var interact_ray : RayCast3D
-signal interact_changed(active : bool)
 #the actual node we want to grab (so we can instantiate it)
 var interactable : Node3D
 #the index of the node we grabbed (so we can find the scene to instantiate
@@ -102,6 +95,11 @@ var held_item_index : String
 var holding = false
 #tells the player if they can throw it or not
 @export var POPUP : Label
+
+@export var max_items := 3
+var inventory : Array[String] = []
+var selected := 0
+var nearby_items : Array[Item] = []
 #endregion
 
 #region Feature Settings Export Group
@@ -212,9 +210,42 @@ func _physics_process(delta): # Most things happen here.
 #region Input Handling
 
 func _input(event):
-	if event is InputEventMouseMotion:
-		mouseInput += event.relative
+	if event.is_action_pressed("next_item") and not inventory.is_empty():
+		selected = wrapi(selected + 1, 0, inventory.size())
+		print("holding: ", inventory[selected])
 
+func handle_throw():
+	if Input.is_action_just_pressed("throw"):
+		HAND.play("throwing_orphan")
+		release_item(throw_force)
+	elif Input.is_action_just_pressed("drop"):
+		release_item(0.0)
+	
+func handle_grab():
+	if not Input.is_action_just_pressed("interact") or nearby_items.is_empty():
+		return
+	if inventory.size() >= max_items:
+		print("inventory fulL!")
+		return
+	var item = nearby_items.pop_back()
+	inventory.append(item.pick_up())
+	selected = inventory.size() - 1
+	HAND.play("holding_orphan")
+	
+func release_item(launch_speed: float):
+	if inventory.is_empty():
+		return
+	var item_name = inventory.pop_at(selected)
+	selected = clampi(selected, 0, max(inventory.size()-1, 0))
+	
+	var dir = -HEAD.global_transform.basis.z
+	var item = ItemDB.spawn(item_name, HEAD.global_position+ dir*2.0)
+	if launch_speed > 0:
+		item.velocity = dir*launch_speed + Vector3.UP*throw_upward + velocity
+	else:
+		item.velocity = Vector3.ZERO
+	
+		
 func handle_jumping():
 	if jumping_enabled:
 		if Input.is_action_just_pressed("jump") and is_on_floor() and not low_ceiling:
@@ -491,79 +522,15 @@ func update_camera_fov():
 #endregion
 
 #region Orphan Grabbing
+func _on_grab_body_entered(body: Node3D) -> void:
+	if (body is Item):
+		nearby_items.append(body)
+		POPUP.set_text("Press E to pick up " + body.item_name)
 
 
+func _on_grab_body_exited(body: Node3D) -> void:
+	nearby_items.erase(body)
+	if nearby_items.is_empty():
+		POPUP.set_text("")
 
-func handle_throw():
-	if Input.is_action_just_pressed("throw") and holding:
-		HAND.play("throwing")
-		#get the item packed scene
-		var item = ITEM_REGISTRY.get(held_item_index).instantiate()
-		
-		#find where the camera is pointing and add the child to the SCENE (not the actual node)
-		var dir = -HEAD.global_transform.basis.z
-		get_tree().current_scene.add_child(item)
-		#push it's original position from the player to be about 2m away
-		item.global_position = HEAD.global_position + (-HEAD.global_transform.basis.z * 2.0)
-		#set it's launch velocity with a stronger upwards force
-		var launch = dir * throw_force + Vector3.UP * throw_upward + velocity
-		item.velocity = launch
-		
-		#reset animations and variables
-		held_item_index = ""
-		HAND.play("idle")
-		current_orphans -= 1
-		holding = false
-		
-		
-#the crosshair is supposed to change but im too tired to implement rn lol
-func handle_grab():
-	#signal (idk why this is hear but it works so whatever
-	interact_changed.emit(false)
-	
-	#quit out early if the ray doesn't exist or we didn't press the el button
-	if not Input.is_action_just_pressed("interact"):
-		return
-	if not interact_ray.is_colliding():
-		return
-	#interactable should now be set to a node that we found
-	#we know we have one because we quit out before if we didn't see a ray
-	interactable = interact_ray.get_collider()
-	if not is_instance_valid(interactable):
-		return
-	interact_changed.emit(true)
-	
-	#stop here if we hit a door, because doors have different interact properties
-	#than normal pickupable items
-	if interactable.is_in_group("door"):
-		print("trying to open de dore")
-		interactable.interact()
-		interactable = null
-		return 
-	
-	#if we're not holding anything, then we're good to grab the item
-	if not holding:
-		#held_item_index is the name of the item
-		held_item_index = interactable.fucking_die()
-		holding = true
-		#animations for the hand are already named the exact same as the 
-		#actual item so we can just reuse the string (pretty cool right)
-		HAND.play(held_item_index)
-
-	
-	
-	
-	
-	
-
-func use_item():
-	if (interactable.is_in_group("item")):
-		holding = false
-		#the use() function takes in the player as a parameter
-		#this is because it needs to call methods on the player but it has no
-		#way of accessing the player's methods so we ned to pass it in
-		interactable.use(self)
-		HAND.play("idle")
-		#interactable is set to null wheever we pass something in
-		interactable = null
 #endregion
