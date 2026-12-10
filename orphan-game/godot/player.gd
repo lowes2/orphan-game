@@ -213,6 +213,8 @@ func _physics_process(delta): # Most things happen here.
 #region Input Handling
 
 func _input(event):
+	if event is InputEventMouseMotion:
+		mouseInput += event.relative
 	if event.is_action_pressed("next_item") and not inventory.is_empty():
 		selected = wrapi(selected + 1, 0, inventory.size())
 		print("holding: ", inventory[selected])
