@@ -11,6 +11,8 @@ extends CharacterBody3D
 @export var stop_speed = 1.5
 
 
+
+
 #this code is repeated for every single interactable item
 func _physics_process(delta: float):
 	
