@@ -84,13 +84,14 @@ fill_from = Vector2(0.2929293, 0.060606062)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y4fyk"]
 texture = SubResource("GradientTexture2D_esrar")
 
-[node name="HUD" type="CanvasLayer" unique_id=698643167 node_paths=PackedStringArray("catchup", "sus_particle", "sus_bar", "crosshair", "crosshair_active")]
+[node name="HUD" type="CanvasLayer" unique_id=698643167 node_paths=PackedStringArray("catchup", "sus_particle", "sus_bar", "crosshair", "crosshair_active", "money_counter")]
 script = ExtResource("1_64ctp")
 catchup = NodePath("MarginContainer/VBoxContainer/HealthBar/CatchupBar")
 sus_particle = NodePath("MarginContainer/VBoxContainer/GPUParticles2D")
 sus_bar = NodePath("MarginContainer/VBoxContainer/SuspicionBar")
 crosshair = NodePath("CenterContainer/default")
 crosshair_active = NodePath("CenterContainer/can_interact")
+money_counter = NodePath("MarginContainer2/MoneyLabel")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=184093825]
 offset_left = 12.0
@@ -170,3 +171,14 @@ texture = ExtResource("2_pipsf")
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("3_58nsf")
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=274568163]
+offset_left = 987.0
+offset_top = 22.0
+offset_right = 1127.0
+offset_bottom = 114.0
+
+[node name="MoneyLabel" type="Label" parent="MarginContainer2" unique_id=1202555608]
+layout_mode = 2
+text = "$0 Secured"
+horizontal_alignment = 1

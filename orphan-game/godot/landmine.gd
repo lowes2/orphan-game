@@ -20,6 +20,6 @@ func _on_body_entered(body: Node3D) -> void:
 
 	if body.is_in_group("orphan"):
 		body.explode()
-	
+	#particle class my beloved :heart:
 	Particle.create(self, "explosion")
 	queue_free()

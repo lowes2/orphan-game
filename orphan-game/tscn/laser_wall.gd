@@ -34,7 +34,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	
 	body.queue_free()
 	
-#obvious function but it iterates through all the lasers
+#obvious function (duh) but it iterates through all the lasers
 func disable_lasers():
 	collider.disabled = true
 	active = false

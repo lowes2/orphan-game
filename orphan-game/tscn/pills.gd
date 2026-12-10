@@ -10,7 +10,7 @@ extends CharacterBody3D
 @export var frick_deez_nuts = 15.0
 @export var stop_speed = 1.5
 @export var health_replenished = 15
-
+var value = 15
 
 ## MAHIR CAN WE MAKE THIS A SUPERCLASS OR SM 
 

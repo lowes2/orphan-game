@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://bwam0jsaeo1ju" path="res://godot/player.gd" id="1_4flbx"]
 [ext_resource type="Animation" uid="uid://e4tqxkrvqpc8" path="res://Animations/sprint.res" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://cn5opm4gia3c2" path="res://Night/Assets/holding_orphan.png" id="2_kai0q"]
+[ext_resource type="Texture2D" uid="uid://bc84ileasp71u" path="res://Night/Assets/hand_fixed.png" id="2_wxvsy"]
 [ext_resource type="Texture2D" uid="uid://ce54ksqs8hfhw" path="res://Night/Assets/image_2026-12-01_213755138.png" id="3_1jxqw"]
 [ext_resource type="AudioStream" uid="uid://587xjp0hybnj" path="res://Night/Sounds/eaglaxle-generic-footstep-3-530777.mp3" id="3_2hs0m"]
-[ext_resource type="Texture2D" uid="uid://bbt55d5r803tb" path="res://Night/Assets/hand_idle.png" id="3_dw050"]
 [ext_resource type="Animation" uid="uid://dbbhh0wnrjlm0" path="res://Animations/walk.res" id="3_hqtel"]
-[ext_resource type="Texture2D" uid="uid://ysnc0w4yrqjk" path="res://Night/Assets/PH_pilsl.jpg" id="3_wxvsy"]
 [ext_resource type="Texture2D" uid="uid://c2ml50rdp10xi" path="res://Night/Assets/throw.png" id="4_kai0q"]
+[ext_resource type="Texture2D" uid="uid://batuanmnwyhts" path="res://Night/Assets/hold_pills_correct.png" id="4_wxvsy"]
 [ext_resource type="AudioStream" uid="uid://nu2e7n3w6lwc" path="res://Night/Sounds/freesound_community-land2-43790.mp3" id="5_sweqy"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_onrkg"]
@@ -19,8 +19,8 @@
 radius = 0.4907837
 height = 0.9815674
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
-atlas = ExtResource("3_dw050")
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3r7j"]
+atlas = ExtResource("2_wxvsy")
 region = Rect2(0, 0, 2048, 2048)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nhqjh"]
@@ -28,8 +28,8 @@ atlas = ExtResource("2_kai0q")
 region = Rect2(0, 256, 2048, 1792)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_udxxx"]
-atlas = ExtResource("3_wxvsy")
-region = Rect2(0, 0, 500, 500)
+atlas = ExtResource("4_wxvsy")
+region = Rect2(0, 0, 2048, 2048)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wxvsy"]
 atlas = ExtResource("4_kai0q")
@@ -39,7 +39,7 @@ region = Rect2(0, 0, 2048, 2048)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_n7ghd")
+"texture": SubResource("AtlasTexture_t3r7j")
 }],
 "loop": 1,
 "name": &"idle",
@@ -334,7 +334,7 @@ transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, 1.6953745, 
 no_depth_test = true
 render_priority = 1
 sprite_frames = SubResource("SpriteFrames_2hs0m")
-animation = &"throwing"
+animation = &"idle"
 
 [node name="Sprite3D2" type="Sprite3D" parent="Head/Camera3D" unique_id=158927419]
 transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, -0.14091223, 0.42519814, -0.6078286)
