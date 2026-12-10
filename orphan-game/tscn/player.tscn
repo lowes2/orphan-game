@@ -293,7 +293,6 @@ script = ExtResource("1_4flbx")
 current_health = 1
 slide_speed = 25.0
 jump_velocity = 8.0
-slide_friction = 1.0
 slide_min_speed = 0.0
 HEAD = NodePath("Head")
 CAMERA = NodePath("Head/Camera3D")

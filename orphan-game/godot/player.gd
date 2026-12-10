@@ -80,14 +80,14 @@ var slide_time: float = 0.0
 var can_deposite = false
 @export var throw_force : float = 5.0
 @export var throw_upward : float = 3.0
-
+signal interact_changed()
 signal money_changed(amount: int, final: int, item_sold: String)
 var money = 0
 var extracted_orphans = 0
 var max_orphans = 1
 var current_orphans = 0
 var can_grab = false
-
+@export var interact_ray : RayCast3D
 #the actual node we want to grab (so we can instantiate it)
 var interactable : Node3D
 #the index of the node we grabbed (so we can find the scene to instantiate
@@ -575,79 +575,6 @@ func _on_grab_body_exited(body: Node3D) -> void:
 	if nearby_items.is_empty():
 		POPUP.set_text("")
 
-<<<<<<< Updated upstream
-=======
-func handle_throw():
-	if Input.is_action_just_pressed("throw") and holding:
-		HAND.play("throwing")
-		#get the item packed scene
-		var item = ITEM_REGISTRY.get(held_item_index).instantiate()
-		
-		#find where the camera is pointing and add the child to the SCENE (not the actual node)
-		var dir = -HEAD.global_transform.basis.z
-		get_tree().current_scene.add_child(item)
-		#push it's original position from the player to be about 2m away
-		item.global_position = HEAD.global_position + (-HEAD.global_transform.basis.z * 2.0)
-		#set it's launch velocity with a stronger upwards force
-		var launch = dir * throw_force + Vector3.UP * throw_upward + velocity
-		item.velocity = launch
-		
-		#reset animations and variables
-		held_item_index = ""
-		HAND.play("idle")
-		current_orphans -= 1
-		holding = false
-		
-		
-#the crosshair is supposed to change but im too tired to implement rn lol
-func handle_grab():
-	#signal (idk why this is hear but it works so whatever
-	interact_changed.emit(false)
-	
-	#quit out early if the ray doesn't exist or we didn't press the el button
-	if not Input.is_action_just_pressed("interact"):
-		return
-	if not interact_ray.is_colliding():
-		return
-	#interactable should now be set to a node that we found
-	#we know we have one because we quit out before if we didn't see a ray
-	interactable = interact_ray.get_collider()
-	if not is_instance_valid(interactable):
-		return
-	interact_changed.emit(true)
-	
-	#stop here if we hit a door, because doors have different interact properties
-	#than normal pickupable items
-	if interactable.is_in_group("door"):
-		print("trying to open de dore")
-		interactable.interact()
-		interactable = null
-		return 
-	print("found an object not a door")
-	
-	
-	#if we're holding sm then we're gonna deposit the item
-	if interactable.is_in_group("deposit") and holding:
-		print("attempting to deposit")
-		var item = ITEM_REGISTRY.get(held_item_index).instantiate()
-		money += item.value
-		money_changed.emit(item.value, money, held_item_index)
-		held_item_index = ""
-		HAND.play("idle")
-		current_orphans -=1
-		holding = false
-		return
-	
-	
-	#if we're not holding anything, then we're good to grab the item
-	if not holding:
-		#held_item_index is the name of the item
-		held_item_index = interactable.fucking_die()
-		holding = true
-		#animations for the hand are already named the exact same as the 
-		#actual item so we can just reuse the string (pretty cool right)
-		HAND.play(held_item_index)
-		return
 
 
 func use_item():
@@ -660,5 +587,4 @@ func use_item():
 		HAND.play("idle")
 		#interactable is set to null wheever we pass something in
 		interactable = null
->>>>>>> Stashed changes
 #endregion
