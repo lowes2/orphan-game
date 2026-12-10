@@ -10,6 +10,7 @@ extends CanvasLayer
 @export var sus_bar : ProgressBar
 @export var crosshair : TextureRect
 @export var crosshair_active : TextureRect
+@export var money_counter : Label
 var actual_sus : float
 var default_loc : Vector2
 var max_loc : Vector2
@@ -21,6 +22,7 @@ func connect_to_player(player) -> void:
 	player.stamina_changed.connect(_on_stamina_changed)
 	player.sus_changed.connect(_on_sus_changed)
 	player.interact_changed.connect(_on_interact_changed)
+	player.money_changed.connect(_on_money_changed)
 	_on_health_changed(player.current_health, player.max_health)
 	
 	_on_sus_changed(player.current_suspicion, player.max_suspicion)
@@ -30,7 +32,10 @@ func _on_health_changed(current: int, maximum: int) -> void:
 	health_bar.max_value = maximum
 	health_bar.value = current
 	status_label.text = "HEALTH\n %d / %d" % [current, maximum]
-	
+
+
+func _on_money_changed(amount: int, max: int, item_secured: String):
+	money_counter.set_text(str("$", max, " secured") + str("\n +", amount, " (",item_secured,")")) 
 
 func _on_interact_changed(active:bool) -> void:
 	if active:
