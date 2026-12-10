@@ -14,18 +14,12 @@ func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		body.take_damage(damage)
 		body.increase_suspicion(penalty)
-		var direction = body.global_position - global_position
-		direction.y = 0.0
-		if direction.length() < 0.01:
-			direction = Vector3.BACK
-		direction = direction.normalized()
+		
 	
-		body.apply_knockback(direction * knockback_strength, knockback_up)
+		body.apply_knockback(self, knockback_strength, knockback_up)
 
 	if body.is_in_group("orphan"):
 		body.explode()
 	
-	var explosion = Explosion.create()
-	explosion.global_position = global_position
-	get_tree().current_scene.add_child(explosion)
+	Particle.create(self, "explosion")
 	queue_free()

@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://587xjp0hybnj" path="res://Night/Sounds/eaglaxle-generic-footstep-3-530777.mp3" id="3_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://bbt55d5r803tb" path="res://Night/Assets/hand_idle.png" id="3_dw050"]
 [ext_resource type="Animation" uid="uid://dbbhh0wnrjlm0" path="res://Animations/walk.res" id="3_hqtel"]
+[ext_resource type="Texture2D" uid="uid://ysnc0w4yrqjk" path="res://Night/Assets/PH_pilsl.jpg" id="3_wxvsy"]
 [ext_resource type="Texture2D" uid="uid://c2ml50rdp10xi" path="res://Night/Assets/throw.png" id="4_kai0q"]
 [ext_resource type="AudioStream" uid="uid://nu2e7n3w6lwc" path="res://Night/Sounds/freesound_community-land2-43790.mp3" id="5_sweqy"]
 
@@ -18,16 +19,17 @@
 radius = 0.4907837
 height = 0.9815674
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_wf45b"]
-radius = 1.1176711
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
+atlas = ExtResource("3_dw050")
+region = Rect2(0, 0, 2048, 2048)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nhqjh"]
 atlas = ExtResource("2_kai0q")
 region = Rect2(0, 256, 2048, 1792)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
-atlas = ExtResource("3_dw050")
-region = Rect2(0, 0, 2048, 2048)
+[sub_resource type="AtlasTexture" id="AtlasTexture_udxxx"]
+atlas = ExtResource("3_wxvsy")
+region = Rect2(0, 0, 500, 500)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wxvsy"]
 atlas = ExtResource("4_kai0q")
@@ -35,14 +37,6 @@ region = Rect2(0, 0, 2048, 2048)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2hs0m"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nhqjh")
-}],
-"loop": 0,
-"name": &"holding_orphan",
-"speed": 5.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_n7ghd")
@@ -53,10 +47,26 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_nhqjh")
+}],
+"loop": 0,
+"name": &"orphan",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udxxx")
+}],
+"loop": 1,
+"name": &"pills",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_wxvsy")
 }],
 "loop": 0,
-"name": &"throwing_orphan",
+"name": &"throwing",
 "speed": 0.5
 }]
 
@@ -278,8 +288,9 @@ _data = {
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_i3pqv"]
 
-[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH", "HAND", "POPUP") groups=["player", "trappable"]]
+[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH", "HAND", "interact_ray", "POPUP") groups=["player", "trappable"]]
 script = ExtResource("1_4flbx")
+current_health = 1
 slide_speed = 25.0
 jump_velocity = 8.0
 slide_friction = 1.0
@@ -291,6 +302,7 @@ JUMP_ANIMATION = NodePath("animation_holder/JumpAnimation")
 CROUCH_ANIMATION = NodePath("animation_holder/CrouchAnimation")
 COLLISION_MESH = NodePath("non_crouch")
 HAND = NodePath("Head/Camera3D/hand")
+interact_ray = NodePath("Head/grab_collider")
 POPUP = NodePath("Head/Camera3D/Label")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1982454960]
@@ -307,11 +319,12 @@ disabled = true
 
 [node name="Head" type="Node3D" parent="." unique_id=1913236407]
 
-[node name="grab" type="Area3D" parent="Head" unique_id=794044451]
+[node name="grab_collider" type="RayCast3D" parent="Head" unique_id=1840284759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35711646, 0)
+target_position = Vector3(0, 0, -3)
+collision_mask = 14
 
-[node name="GrabShape3D" type="CollisionShape3D" parent="Head/grab" unique_id=47318303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4961831)
-shape = SubResource("SphereShape3D_wf45b")
+[node name="grab" type="Area3D" parent="Head" unique_id=794044451]
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1447931148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37655365, -0.52181053)
@@ -319,8 +332,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37655365, -0.52181053)
 [node name="hand" type="AnimatedSprite3D" parent="Head/Camera3D" unique_id=816797906]
 transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, 1.6953745, -1.3044858, -2.6366725)
 no_depth_test = true
+render_priority = 1
 sprite_frames = SubResource("SpriteFrames_2hs0m")
-animation = &"idle"
+animation = &"throwing"
 
 [node name="Sprite3D2" type="Sprite3D" parent="Head/Camera3D" unique_id=158927419]
 transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, -0.14091223, 0.42519814, -0.6078286)

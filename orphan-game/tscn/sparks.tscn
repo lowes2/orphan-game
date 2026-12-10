@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://dknux1ia4a6pn"]
+
+[ext_resource type="Script" uid="uid://bqbq77ii7cylb" path="res://tscn/sparks.gd" id="1_jsher"]
+
+[sub_resource type="Gradient" id="Gradient_rns54"]
+colors = PackedColorArray(1, 0.28235295, 0, 1, 1, 0.8235294, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4y2ff"]
+gradient = SubResource("Gradient_rns54")
+
+[sub_resource type="Curve" id="Curve_jsher"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9202898, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rns54"]
+curve = SubResource("Curve_jsher")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7l05k"]
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 5.0
+scale_min = 0.099999994
+scale_max = 2.0
+color = Color(1, 1, 0, 1)
+color_ramp = SubResource("GradientTexture1D_4y2ff")
+emission_curve = SubResource("CurveTexture_rns54")
+
+[sub_resource type="Curve" id="Curve_rns54"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsher"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.9764706, 0.96862745, 0.40392157, 1)
+emission_energy_multiplier = 3.0
+use_particle_trails = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_wf45b"]
+material = SubResource("StandardMaterial3D_jsher")
+size = 0.05
+sections = 2
+section_segments = 5
+curve = SubResource("Curve_rns54")
+
+[sub_resource type="Gradient" id="Gradient_jsher"]
+colors = PackedColorArray(1, 1, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rns54"]
+gradient = SubResource("Gradient_jsher")
+
+[sub_resource type="Curve" id="Curve_ixjsv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_4y2ff"]
+curve = SubResource("Curve_ixjsv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jsher"]
+emission_shape = 1
+emission_sphere_radius = 0.1
+direction = Vector3(1, 1, 1)
+spread = 180.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+damping_max = 15.000001
+color = Color(1, 1, 0, 1)
+color_ramp = SubResource("GradientTexture1D_rns54")
+emission_curve = SubResource("CurveTexture_4y2ff")
+
+[sub_resource type="Curve" id="Curve_4y2ff"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.011235952), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4y2ff"]
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(1, 0.6977083, 0.62811923, 1)
+emission_energy_multiplier = 5.0
+use_particle_trails = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_rns54"]
+material = SubResource("StandardMaterial3D_4y2ff")
+size = 0.05
+curve = SubResource("Curve_4y2ff")
+
+[node name="da_generator" type="GPUParticles3D" unique_id=2087619616 node_paths=PackedStringArray("smaller_explosion")]
+emitting = false
+one_shot = true
+explosiveness = 1.0
+trail_enabled = true
+trail_lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_7l05k")
+draw_pass_1 = SubResource("RibbonTrailMesh_wf45b")
+script = ExtResource("1_jsher")
+smaller_explosion = NodePath("GPUParticles3D")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1883491354]
+emitting = false
+amount = 16
+one_shot = true
+explosiveness = 1.0
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_jsher")
+draw_pass_1 = SubResource("RibbonTrailMesh_rns54")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

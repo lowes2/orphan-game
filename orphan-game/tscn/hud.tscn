@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://75ybk5akxa2x"]
 
 [ext_resource type="Script" uid="uid://d2jd7plo8isy8" path="res://godot/health_bar.gd" id="1_64ctp"]
+[ext_resource type="Texture2D" uid="uid://dyhcxlphik5p8" path="res://Night/Assets/crosshairs.png" id="2_pipsf"]
+[ext_resource type="Texture2D" uid="uid://deyrqgcdxes4e" path="res://Night/Assets/crosshairs_interact.png" id="3_58nsf"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_a2258"]
 
@@ -82,11 +84,13 @@ fill_from = Vector2(0.2929293, 0.060606062)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y4fyk"]
 texture = SubResource("GradientTexture2D_esrar")
 
-[node name="HUD" type="CanvasLayer" unique_id=698643167 node_paths=PackedStringArray("catchup", "sus_particle", "sus_bar")]
+[node name="HUD" type="CanvasLayer" unique_id=698643167 node_paths=PackedStringArray("catchup", "sus_particle", "sus_bar", "crosshair", "crosshair_active")]
 script = ExtResource("1_64ctp")
 catchup = NodePath("MarginContainer/VBoxContainer/HealthBar/CatchupBar")
 sus_particle = NodePath("MarginContainer/VBoxContainer/GPUParticles2D")
 sus_bar = NodePath("MarginContainer/VBoxContainer/SuspicionBar")
+crosshair = NodePath("CenterContainer/default")
+crosshair_active = NodePath("CenterContainer/can_interact")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=184093825]
 offset_left = 12.0
@@ -148,3 +152,21 @@ unique_name_in_owner = true
 offset_top = 100.0
 offset_right = 250.0
 offset_bottom = 123.0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1376976354]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="default" type="TextureRect" parent="CenterContainer" unique_id=699914514]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("2_pipsf")
+
+[node name="can_interact" type="TextureRect" parent="CenterContainer" unique_id=44271672]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("3_58nsf")

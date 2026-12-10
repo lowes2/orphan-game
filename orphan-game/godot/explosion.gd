@@ -7,6 +7,7 @@ extends Node3D
 func _ready():
 	dirt.emitting = true
 	explosion.emitting = true
+	$AudioStreamPlayer3D.play()
 
 func _on_dirt_spray_finished() -> void:
 	queue_free()

@@ -80,7 +80,7 @@ var current_orphans = 0
 var can_grab = false
 
 #the actual node we want to grab (so we can instantiate it)
-var item_to_grab : Node3D
+var interactable : Node3D
 #the index of the node we grabbed (so we can find the scene to instantiate
 #we can't immediately set it to held item index b/c we don't actually know if we picked up the 
 #node above or not, it's just what the area 2D detected
@@ -159,6 +159,9 @@ func _physics_process(delta): # Most things happen here.
 		
 	# Gravity
 	
+	if Input.is_action_just_pressed("use_item") and holding and not interactable == null:
+		use_item()
+	
 	handle_jumping()
 
 	var input_dir = Vector2.ZERO
@@ -200,69 +203,6 @@ func _physics_process(delta): # Most things happen here.
 
 #endregion
 
-#region evil mantling code (lord help me)
-
-#
-#
-#func cast_ray(from: Vector3, to: Vector3) -> Dictionary:
-	#var q = PhysicsRayQueryParameters3D.create(from, to)
-	#q.exclude = [get_rid()]
-	#return get_world_3d().direct_space_state.intersect_ray(q)
-#
-##foreword: a raycast returns a dictionary so that's why you'll see me accationally returning dictionaries
-#
-#func find_ledge() -> Dictionary:
-	#var forward = -HEAD.global_transform.basis.z
-	#forward.y = 0.0
-	#if forward.length() < 0.01:
-		#return {}
-	#forward = forward.normalized()
-	#var feet = COLLISION_MESH.global_position.y - (COLLISION_MESH.shape as CapsuleShape3D).height * 0.5
-	#
-	##step 1: check if there is a wall above the step height
-	#var low = Vector3(global_position.x, feet + mantle_min_height, global_position.z)
-	##shoot a ray from our starting location to the wall i think
-	#var wall = cast_ray(low, low + forward * mantle_reach)
-	#
-	#if wall.is_empty() or absf(wall.normal.y) > 0.3:
-		#return {}
-	#
-	##step 2: find the top surface we're vaulting over 
-	#var probe = wall.position + forward * 0.3
-	#var top = cast_ray(Vector3(probe.x, feet + mantle_max_height + 0.1, probe.z), Vector3(probe.x, feet, probe.z))
-	#if top.is_empty() or top.normal.y <0.7:
-		#return {}
-	#var height = top.position.y - feet
-	#if height < mantle_min_height or height > mantle_max_height:
-		#return {}
-	#
-	##step 3: is there enough room on el head to jump over
-	#var head_check = cast_ray(top.position + Vector3.UP * 0.05, top.position + Vector3.UP * STAND_HEIGHT)
-	#if not head_check.is_empty():
-		#return{}
-	#
-	#return {"top": top.position, "forward": forward, "height": height}
-#
-#func find_vault_landing(ledge: Dictionary) -> Dictionary:
-	#var top = ledge.top
-	#var forward = ledge.forward
-	#
-	#var path_from = top + Vector3.UP * 1.0
-	#
-	##if there's something in the way, return
-	#if not cast_ray(path_from, path_from + forward * vault_clear_distance).is_empty():
-		#return {}
-	#
-	#var landing = top + forward * vault_clear_distance
-	#var ground = cast_ray(landing + Vector3.UP * .5, landing + Vector3.DOWN * 2.5)
-	##return an empty dictionary if there's no ground or the ground is too steep (unsafe)
-	##otherwise, return the ground we found
-	#return {} if ground.is_empty() or ground.normal.y < 0.7 else ground
-#
-#func try_ledge_action(input_dir: Vector3) -> bool:
-	#return false
-	
-#endregion
 
 #region Input Handling
 
@@ -462,6 +402,7 @@ func initialize_animations():
 	HEADBOB_ANIMATION.play("RESET")
 	JUMP_ANIMATION.play("RESET")
 	CROUCH_ANIMATION.play("RESET")
+	HAND.play("idle")
 
 func play_headbob_animation(moving):
 	if moving and is_on_floor():
@@ -504,14 +445,29 @@ func play_jump_animation():
 #endregion
 
 #region Health
-func apply_knockback(horizontal: Vector3, upward: float):
-	knockback_velocity = horizontal
-	velocity.x = horizontal.x
-	velocity.z = horizontal.z
+
+#applies knockback to the player. parameters:
+#source - node that applies knockback
+#push - amount to launch sideways
+#launch - amount to launch upwards
+
+func apply_knockback(source: Node3D, push : int, launch: int):
+	
+	var direction = global_position - source.global_position
+	direction.y = 0.0
+	if direction.length() < 0.01:
+		direction = Vector3.BACK
+	direction = direction.normalized()
+	
+	
+	#currently you can kinda break out of knockback if its too weak so idk how we want to do this
+	knockback_velocity = direction * push
+	velocity.x = knockback_velocity.x
+	velocity.z = knockback_velocity.z
 	slide_velocity = Vector3.ZERO
-	if upward > 0.0:
+	if launch > 0.0:
 		print("applying knockback")
-		velocity.y = upward
+		velocity.y = launch
 
 func take_damage(damage: float):
 	print("taking damage!")
@@ -523,7 +479,7 @@ func take_damage(damage: float):
 func heal(amount:float):
 	if current_health<=0:
 		return
-	current_health=max(current_health+int(amount), 100)
+	current_health=min(current_health+int(amount), 100)
 	health_changed.emit(current_health, max_health)
 
 #trigger all the negative parts of suspicion, reset suspicion meter
@@ -547,11 +503,11 @@ func die():
 
 func update_camera_fov():
 	if state == "sprinting":
-		CAMERA.fov = lerp(CAMERA.fov, 85.0, 0.3)
+		CAMERA.fov = lerp(CAMERA.fov, 90.0, 0.3)
 	elif state == "sliding":
-		CAMERA.fov = lerp(CAMERA.fov, 115.0, 0.3)
+		CAMERA.fov = lerp(CAMERA.fov, 110.0, 0.3)
 	else:
-		CAMERA.fov = lerp(CAMERA.fov, 75.0, 0.3)
+		CAMERA.fov = lerp(CAMERA.fov, 80.0, 0.3)
 
 #endregion
 

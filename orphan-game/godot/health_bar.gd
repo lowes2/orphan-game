@@ -8,6 +8,8 @@ extends CanvasLayer
 @onready var stamina_label: Label = %StaminaLabel
 @export var sus_particle : GPUParticles2D
 @export var sus_bar : ProgressBar
+@export var crosshair : TextureRect
+@export var crosshair_active : TextureRect
 var actual_sus : float
 var default_loc : Vector2
 var max_loc : Vector2
@@ -18,6 +20,7 @@ func connect_to_player(player) -> void:
 	player.health_changed.connect(_on_health_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
 	player.sus_changed.connect(_on_sus_changed)
+	player.interact_changed.connect(_on_interact_changed)
 	_on_health_changed(player.current_health, player.max_health)
 	
 	_on_sus_changed(player.current_suspicion, player.max_suspicion)
@@ -28,6 +31,15 @@ func _on_health_changed(current: int, maximum: int) -> void:
 	health_bar.value = current
 	status_label.text = "HEALTH\n %d / %d" % [current, maximum]
 	
+
+func _on_interact_changed(active:bool) -> void:
+	if active:
+		crosshair.visible = false
+		crosshair_active.visible = true
+	else:
+		crosshair.visible = true
+		crosshair_active.visible = false
+		
 
 func _on_stamina_changed(current:float, maximum: float) -> void:
 	stamina_bar.max_value = maximum
@@ -41,7 +53,7 @@ func _on_sus_changed(current: float, maximum: int) -> void:
 	#store the desired suspicion value, the bar will slowly get to this spot
 	actual_sus = current
 	#the idea is that as suspicion increases, the particle intensity will increase as well
-	sus_particle.amount = current / 2
+	sus_particle.amount = max(current / 2, 4)
 	sus_bar.max_value = maximum
 	
 	

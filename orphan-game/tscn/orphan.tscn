@@ -25,6 +25,7 @@ animations = [{
 }]
 
 [node name="orphan" type="CharacterBody3D" unique_id=592597391 groups=["orphan", "trappable"]]
+collision_layer = 12
 script = ExtResource("1_2scb4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=864605912]
