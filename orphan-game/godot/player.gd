@@ -34,9 +34,9 @@ signal stamina_changed(current:float, maximum:float)
 ## The settings for the character's movement and feel.
 @export_category("Character")
 ## The speed that the character moves at without crouching or sprinting.
-@export var base_speed : float = 5.0
+@export var base_speed : float = 6.0
 ## The speed that the character moves at when sprinting.
-@export var sprint_speed : float = 10.0
+@export var sprint_speed : float = 12.0
 
 @export var crouch_speed : float = 1.0
 @export var slide_speed : float = 15.0
@@ -44,10 +44,16 @@ signal stamina_changed(current:float, maximum:float)
 @export var acceleration : float = 10.0
 @export var jump_velocity : float = 4.5
 @export var weight : float = 0.5
-@export var slide_friction: float = 0.0
+
+@export var max_slide_friction: float = 0.4
+@export var time_to_max_slide_friction: float = 6.0
 @export var slide_min_speed: float = 2.0
+var slide_time_factor: float = 1.0 / slide_min_speed
 var slide_velocity: Vector3 = Vector3.ZERO
-@export var max_speed_limit: float = 24.0 #SPEEEEEEDDDDD (change this to change bhop speed) CHANGE THIS TO CHANGE BHOP SPEED THIS IS ALSO LIKE THE GLOBAL SPEED CAP SO CHANGE THIS TO CHANGE MAX SPRINT SPEED TOO
+var slide_friction: float = 0
+var slide_time: float = 0.0
+
+@export var max_speed_limit: float = 9999.0 #SPEEEEEEDDDDD (change this to change bhop speed) CHANGE THIS TO CHANGE BHOP SPEED THIS IS ALSO LIKE THE GLOBAL SPEED CAP SO CHANGE THIS TO CHANGE MAX SPRINT SPEED TOO
 @export var mouse_sensitivity : float = 0.1
 
 @export var air_acceleration : float = 30
@@ -71,10 +77,15 @@ var slide_velocity: Vector3 = Vector3.ZERO
 #endregion
 
 #region ORPHAN INFORMATION
-
+var can_deposite = false
 @export var throw_force : float = 5.0
 @export var throw_upward : float = 3.0
 
+signal money_changed(amount: int, final: int, item_sold: String)
+signal interact_changed(active: bool)
+@export var interact_ray : RayCast3D
+var money = 0
+var extracted_orphans = 0
 var max_orphans = 1
 var current_orphans = 0
 var can_grab = false
@@ -152,14 +163,16 @@ func _physics_process(delta): # Most things happen here.
 	HEAD.rotation_degrees.x = clampf(HEAD.rotation_degrees.x, -89.0, 89.0)
 	handle_grab()
 	handle_throw()
-	if state == "mantling" or state == "vaulting":
-		handle_head_rotation()
-		was_on_floor = false
-		return
-		
+	
+	# Sliding
+	if state == "sliding":
+		slide_time += delta * slide_time_factor
+		slide_friction = lerp(0.0, max_slide_friction, min(slide_time, 1.0))
+		print(slide_time , " | " , slide_friction)
+	
 	# Gravity
 	
-	if Input.is_action_just_pressed("use_item") and holding and not interactable == null:
+	if Input.is_action_just_pressed("use_item") and holding:
 		use_item()
 	
 	handle_jumping()
@@ -167,9 +180,6 @@ func _physics_process(delta): # Most things happen here.
 	var input_dir = Vector2.ZERO
 
 	input_dir = Input.get_vector("left", "right", "forward", "backward")
-	#if mantle_enabled and try_ledge_action(input_dir):
-		#return
-		#
 		
 	handle_movement(delta, input_dir)
 	
@@ -197,8 +207,6 @@ func _physics_process(delta): # Most things happen here.
 	if jump_animation:
 		play_jump_animation()
 
-
-
 	was_on_floor = is_on_floor() # This must always be at the end of physics_process
 
 #endregion
@@ -212,31 +220,70 @@ func _input(event):
 		print("holding: ", inventory[selected])
 
 func handle_throw():
-	if Input.is_action_just_pressed("throw"):
-		HAND.play("throwing_orphan")
+	if Input.is_action_just_pressed("throw") and holding:
 		release_item(throw_force)
+		HAND.play("throwing")
 	elif Input.is_action_just_pressed("drop"):
 		release_item(0.0)
 	
 func handle_grab():
-	if not Input.is_action_just_pressed("interact") or nearby_items.is_empty():
+	interact_changed.emit(false)
+	if not Input.is_action_just_pressed("interact"):
 		return
-	if inventory.size() >= max_items:
-		print("inventory fulL!")
+	if not interact_ray.is_colliding():
 		return
-	var item = nearby_items.pop_back()
-	inventory.append(item.pick_up())
-	selected = inventory.size() - 1
-	HAND.play("holding_orphan")
-	
+	interactable = interact_ray.get_collider()
+	if not is_instance_valid(interactable):
+		return
+	interact_changed.emit(true)
+
+	# doors
+	if interactable.is_in_group("door"):
+		interactable.interact()
+		interactable = null
+		return
+
+	# car: sell the item you're holding
+	if interactable.is_in_group("deposit") and holding:
+		var item_name = inventory[selected]
+		var temp = ItemDB.REGISTRY[item_name].instantiate()
+		var item_value = temp.value
+		temp.free()  # only needed it to read the value
+		money += item_value
+		money_changed.emit(item_value, money, item_name)
+		remove_selected()
+		interactable = null
+		return
+
+	# pick up an item into the inventory
+	if interactable is Item:
+		if inventory.size() >= max_items:
+			print("inventory full!")
+			return
+		var item_name = interactable.pick_up()
+		inventory.append(item_name)
+		selected = inventory.size() - 1
+		holding = true
+		HAND.play(item_name)
+		interactable = null
+
+# removes the selected item from the inventory and fixes up the hand
+func remove_selected():
+	inventory.remove_at(selected)
+	selected = clampi(selected, 0, max(inventory.size() - 1, 0))
+	holding = not inventory.is_empty()
+	HAND.play(inventory[selected] if holding else "idle")
+
 func release_item(launch_speed: float):
 	if inventory.is_empty():
 		return
-	var item_name = inventory.pop_at(selected)
-	selected = clampi(selected, 0, max(inventory.size()-1, 0))
+	var item_name = inventory[selected]
+	remove_selected()
 	
 	var dir = -HEAD.global_transform.basis.z
 	var item = ItemDB.spawn(item_name, HEAD.global_position+ dir*2.0)
+	if item == null:
+		return
 	if launch_speed > 0:
 		item.velocity = dir*launch_speed + Vector3.UP*throw_upward + velocity
 	else:
@@ -246,13 +293,16 @@ func release_item(launch_speed: float):
 func handle_jumping():
 	if jumping_enabled:
 		if Input.is_action_just_pressed("jump") and is_on_floor() and not low_ceiling:
-				if jump_animation:
-					JUMP_ANIMATION.play("jump", 0.25)
-				velocity.y = jump_velocity
-				if state == "sliding":
-					velocity += slide_velocity.normalized() * 1.5
-				
-
+			if jump_animation:
+				JUMP_ANIMATION.play("jump", 0.25)
+			
+			velocity.y = jump_velocity
+			
+			if state == "sliding":
+				print("im out 1.3 seconds")
+				print(slide_velocity , " | " , velocity)
+				velocity *= Vector3(5, 1, 5)
+				print(slide_velocity , " | " , velocity)
 
 func handle_movement(delta, input_dir):
 	var direction = Vector3(input_dir.x, 0, input_dir.y).rotated(Vector3.UP, HEAD.rotation.y)
@@ -261,7 +311,7 @@ func handle_movement(delta, input_dir):
 	#normal grounded movement
 	
 	if state == "sliding":
-		slide_velocity = slide_velocity.move_toward(Vector3.ZERO, slide_friction * delta)
+		slide_velocity = slide_velocity.move_toward(Vector3.ZERO, slide_friction * slide_time)
 		horizontal = slide_velocity
 	
 	elif is_on_floor():
@@ -362,6 +412,10 @@ func enter_slide_state():
 		slide_direction = slide_direction.normalized()
 	
 	var current_slide_speed = clamp(max(horizontal_velocity.length(), slide_speed), slide_speed, max_speed_limit)
+	# Reset the lerp of slide friction towards the max so you can't slide forever ! (change to a curve at some point!!)
+	slide_friction = 0.0
+	slide_time = 0.0
+	
 	slide_velocity = slide_direction * current_slide_speed
 	CROUCH_ANIMATION.play("crouch")
 	
@@ -523,4 +577,16 @@ func _on_grab_body_exited(body: Node3D) -> void:
 	if nearby_items.is_empty():
 		POPUP.set_text("")
 
+func use_item():
+	# uses the item you're currently holding (e.g. pills heal you)
+	if inventory.is_empty():
+		return
+	var item_name = inventory[selected]
+	var temp = ItemDB.REGISTRY[item_name].instantiate()
+	if not temp.has_method("use"):
+		temp.free()
+		return
+	temp.use(self)
+	temp.free()
+	remove_selected()
 #endregion

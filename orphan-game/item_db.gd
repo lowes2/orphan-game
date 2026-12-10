@@ -1,7 +1,8 @@
 extends Node
 
 const REGISTRY :={
-	"orphan": preload("res://tscn/orphan.tscn")
+	"orphan": preload("res://tscn/orphan.tscn"),
+	"pills": preload("res://tscn/pills.tscn"),
 }
 
 
