@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cm8hw0jb0nhfg" path="res://godot/explosion.gd" id="1_q7epf"]
 [ext_resource type="Material" uid="uid://eb04miack8d7" path="res://m_explosive_cloud.tres" id="2_vxas0"]
+[ext_resource type="AudioStream" uid="uid://6hv051f83ucd" path="res://Night/Assets/SFX/roblox-explosion-sound.mp3" id="3_1ptaj"]
 
 [sub_resource type="Curve" id="Curve_7rj46"]
 _data = [Vector2(0.3310811, 0), 0.0, 0.0, 0, 0, Vector2(0.945946, 0.9662922), 0.0, 0.0, 0, 0]
@@ -117,5 +118,8 @@ draw_pass_1 = SubResource("SphereMesh_j4sxf")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.372606, 0, 0)
 material_override = ExtResource("2_vxas0")
 mesh = SubResource("SphereMesh_m5xho")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2040984586]
+stream = ExtResource("3_1ptaj")
 
 [connection signal="finished" from="dirt_spray" to="." method="_on_dirt_spray_finished"]

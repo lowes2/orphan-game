@@ -9,6 +9,9 @@ extends CharacterBody3D
 #friction (i got tired man ok)
 @export var frick_deez_nuts = 15.0
 @export var stop_speed = 1.5
+
+
+#this code is repeated for every single interactable item
 func _physics_process(delta: float):
 	
 	if not is_on_floor():

@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://b352bum44ti74"]
+
+[ext_resource type="Script" uid="uid://dq41bi2m2nbpi" path="res://tscn/laser_wall.gd" id="1_lhfot"]
+[ext_resource type="PackedScene" uid="uid://bcep5lkbridm1" path="res://tscn/laser.tscn" id="1_rqwky"]
+[ext_resource type="AudioStream" uid="uid://blyfh81ty3ub6" path="res://Night/Assets/SFX/freesound_community-fridge-buzz-loop-39612.mp3" id="3_438vw"]
+[ext_resource type="AudioStream" uid="uid://lw6e6ijgp7lr" path="res://Night/Assets/SFX/faespencer-high-voltage-spark-486895.mp3" id="4_3v7c7"]
+[ext_resource type="AudioStream" uid="uid://b50my3rvf0v87" path="res://Night/Assets/SFX/laser_wall_power_up.mp3" id="4_6kjm0"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wf45b"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wf45b"]
+size = Vector3(0.32128906, 2.9171143, 0.35009766)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wf45b"]
+size = Vector3(0.2960205, 2.8422241, 0.27563477)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7l05k"]
+size = Vector3(1.9760742, 2.8839111, 0.30273438)
+
+[sub_resource type="Animation" id="Animation_6kjm0"]
+resource_name = "RESET"
+
+[sub_resource type="Animation" id="Animation_hvh7k"]
+resource_name = "power_down"
+length = 2.0333333
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"disable_lasers"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hum")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"stop"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("fizz")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_er150"]
+resource_name = "power_up"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hum")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.93333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("power_up")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.93333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"enable_lasers"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x2fs0"]
+_data = {
+&"RESET": SubResource("Animation_6kjm0"),
+&"power_down": SubResource("Animation_hvh7k"),
+&"power_up": SubResource("Animation_er150")
+}
+
+[node name="wall" type="Node3D" unique_id=2110596826 node_paths=PackedStringArray("lasers", "collider", "timer", "hum", "fizz", "anim_player")]
+script = ExtResource("1_lhfot")
+lasers = [NodePath("laser"), NodePath("laser2"), NodePath("laser3"), NodePath("laser4"), NodePath("laser5")]
+collider = NodePath("Area3D/CollisionShape3D")
+timer = NodePath("Timer")
+hum = NodePath("hum")
+fizz = NodePath("fizz")
+anim_player = NodePath("AnimationPlayer")
+
+[node name="laser" parent="." unique_id=1466476397 instance=ExtResource("1_rqwky")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2760727, 0.9585571, 0.026611328)
+target_position = Vector3(0, -2.5, 0)
+collision_mask = 15
+
+[node name="laser2" parent="." unique_id=135826578 instance=ExtResource("1_rqwky")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2629466, 1.5605519, 0.026611328)
+target_position = Vector3(0, -2.5, 0)
+collision_mask = 15
+
+[node name="laser3" parent="." unique_id=1091444047 instance=ExtResource("1_rqwky")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2629466, 2.1260388, 0.026611328)
+target_position = Vector3(0, -2.5, 0)
+collision_mask = 15
+
+[node name="laser4" parent="." unique_id=869738760 instance=ExtResource("1_rqwky")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2629466, 0.36164212, 0.026611328)
+target_position = Vector3(0, -2.5, 0)
+collision_mask = 15
+
+[node name="laser5" parent="." unique_id=1176548665 instance=ExtResource("1_rqwky")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2629466, -0.23861575, 0.026611328)
+target_position = Vector3(0, -2.5, 0)
+collision_mask = 15
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1548027567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3991425, 0.9585571, 0.026611328)
+physics_material_override = SubResource("PhysicsMaterial_wf45b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1039989499]
+mesh = SubResource("BoxMesh_wf45b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1065276094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005554199, -0.016937256, -0.004272461)
+shape = SubResource("BoxShape3D_wf45b")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=596100175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0752561, 0.9585571, 0.026611328)
+physics_material_override = SubResource("PhysicsMaterial_wf45b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1075253713]
+mesh = SubResource("BoxMesh_wf45b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1060420746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005554199, -0.016937256, -0.004272461)
+shape = SubResource("BoxShape3D_wf45b")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1024340849]
+collision_mask = 15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1942679233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15844727, 0.94195557, 0.033203125)
+shape = SubResource("BoxShape3D_7l05k")
+
+[node name="Timer" type="Timer" parent="." unique_id=1524047448]
+
+[node name="hum" type="AudioStreamPlayer3D" parent="." unique_id=695406145]
+stream = ExtResource("3_438vw")
+autoplay = true
+
+[node name="power_up" type="AudioStreamPlayer3D" parent="." unique_id=1563007764]
+stream = ExtResource("4_6kjm0")
+
+[node name="fizz" type="AudioStreamPlayer3D" parent="." unique_id=327580233]
+stream = ExtResource("4_3v7c7")
+autoplay = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=414412760]
+libraries/ = SubResource("AnimationLibrary_x2fs0")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="finished" from="hum" to="." method="_on_hum_finished"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

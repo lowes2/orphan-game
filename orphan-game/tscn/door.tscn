@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://fd7gnmfk1d7i"]
+
+[ext_resource type="Script" uid="uid://bcj6ygdql4vv0" path="res://tscn/door.gd" id="1_v4ngw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wf45b"]
+size = Vector3(0.48095703, 4, 2.3152466)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7l05k"]
+size = Vector3(0.26460266, 4.3584595, 2.592804)
+
+[sub_resource type="Animation" id="Animation_v4ngw"]
+resource_name = "RESET"
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pivot")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_mairw"]
+resource_name = "open_CC"
+length = 0.33333334
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pivot")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.26666668, 1, 0, 0.94534844, 0, -0.3260619)
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("player")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_276s7"]
+resource_name = "open_CCW"
+length = 0.33333334
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pivot")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.033333335, 1, 0, 0, 0, 1, 0.3, 1, 0, 0.8971941, 0, 0.44163635)
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("player")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_276s7"]
+_data = {
+&"RESET": SubResource("Animation_v4ngw"),
+&"open_CC": SubResource("Animation_mairw"),
+&"open_CCW": SubResource("Animation_276s7")
+}
+
+[node name="DORE" type="Node3D" unique_id=956324971 groups=["door"]]
+
+[node name="pivot" type="Node3D" parent="." unique_id=654137022]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 1.2992967, 0, 0)
+
+[node name="door" type="StaticBody3D" parent="pivot" unique_id=1583440144 node_paths=PackedStringArray("door_anim", "audio") groups=["door"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.2992967, 0, 0)
+collision_layer = 5
+script = ExtResource("1_v4ngw")
+door_anim = NodePath("../../AnimationPlayer")
+audio = NodePath("../../player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="pivot/door" unique_id=1485867523 groups=["door"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06616211, 1.5, -0.0035095243)
+shape = SubResource("BoxShape3D_wf45b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="pivot/door" unique_id=366394708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.496918e-10, 1.6, -0.008000016)
+mesh = SubResource("BoxMesh_7l05k")
+
+[node name="frame" type="StaticBody3D" parent="." unique_id=1312348478]
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="frame" unique_id=422118238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009513855, 0, 0.31359994)
+polygon = PackedVector2Array(-1.6, 4, 1.6, 4, 1.6, -0.5, 1.2, -0.5, 1.2, 3.6, -1.2, 3.6, -1.2, -0.5, -1.6, -0.5)
+depth = 0.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2021179252]
+libraries/ = SubResource("AnimationLibrary_276s7")
+
+[node name="player" type="AudioStreamPlayer3D" parent="." unique_id=1278166425]
