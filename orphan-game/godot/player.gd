@@ -78,10 +78,7 @@ var slide_velocity: Vector3 = Vector3.ZERO
 var max_orphans = 1
 var current_orphans = 0
 var can_grab = false
-#contains all items with a packed scene corresponding to them
-const ITEM_REGISTRY := {
-	"orphan": preload("res://tscn/orphan.tscn"),
-}
+
 #the actual node we want to grab (so we can instantiate it)
 var item_to_grab : Node3D
 #the index of the node we grabbed (so we can find the scene to instantiate
@@ -92,6 +89,11 @@ var held_item_index : String
 var holding = false
 #tells the player if they can throw it or not
 @export var POPUP : Label
+
+@export var max_items := 3
+var inventory : Array[String] = []
+var selected := 0
+var nearby_items : Array[Item] = []
 #endregion
 
 #region Feature Settings Export Group
@@ -265,49 +267,42 @@ func _physics_process(delta): # Most things happen here.
 #region Input Handling
 
 func _input(event):
-	if event is InputEventMouseMotion:
-		mouseInput += event.relative
-	if Input.is_action_just_pressed("interact"):
-		heal(25)
+	if event.is_action_pressed("next_item") and not inventory.is_empty():
+		selected = wrapi(selected + 1, 0, inventory.size())
+		print("holding: ", inventory[selected])
 
 func handle_throw():
-	if Input.is_action_just_pressed("throw") and holding:
+	if Input.is_action_just_pressed("throw"):
 		HAND.play("throwing_orphan")
-		#get the item packed scene
-		var item = ITEM_REGISTRY.get(held_item_index).instantiate()
-		
-		#find where the camera is pointing and add the child to the SCENE (not the actual node)
-		var dir = -HEAD.global_transform.basis.z
-		get_tree().current_scene.add_child(item)
-		#push it's original position from the player to be about 2m away
-		item.global_position = HEAD.global_position + (-HEAD.global_transform.basis.z * 2.0)
-		#set it's launch velocity with a stronger upwards force
-		var launch = dir * throw_force + Vector3.UP * throw_upward + velocity
-		item.velocity = launch
-		
-		#reset animations and variables
-		held_item_index = ""
-		item_to_grab = null
-		current_orphans -= 1
-		holding = false
-		
-		
-
+		release_item(throw_force)
+	elif Input.is_action_just_pressed("drop"):
+		release_item(0.0)
+	
 func handle_grab():
-	if Input.is_action_just_pressed("interact") and can_grab:
-		if current_orphans < max_orphans:
-			#set the held item index and remove the node from the scene
-			held_item_index = item_to_grab.fucking_die()
-			holding = true
-			HAND.play("holding_orphan")
-			current_orphans += 1
-			
-		else:
-			print("max orphan capacity reached!")
+	if not Input.is_action_just_pressed("interact") or nearby_items.is_empty():
+		return
+	if inventory.size() >= max_items:
+		print("inventory fulL!")
+		return
+	var item = nearby_items.pop_back()
+	inventory.append(item.pick_up())
+	selected = inventory.size() - 1
+	HAND.play("holding_orphan")
+	
+func release_item(launch_speed: float):
+	if inventory.is_empty():
+		return
+	var item_name = inventory.pop_at(selected)
+	selected = clampi(selected, 0, max(inventory.size()-1, 0))
+	
+	var dir = -HEAD.global_transform.basis.z
+	var item = ItemDB.spawn(item_name, HEAD.global_position+ dir*2.0)
+	if launch_speed > 0:
+		item.velocity = dir*launch_speed + Vector3.UP*throw_upward + velocity
+	else:
+		item.velocity = Vector3.ZERO
+	
 		
-		
-		
-
 func handle_jumping():
 	if jumping_enabled:
 		if Input.is_action_just_pressed("jump") and is_on_floor() and not low_ceiling:
@@ -562,16 +557,14 @@ func update_camera_fov():
 
 #region Orphan Grabbing
 func _on_grab_body_entered(body: Node3D) -> void:
-	if (body.is_in_group("orphan")):
-		POPUP.set_text("Press E to pick up this orphan.")	
-		item_to_grab = body
-		print("can pick up an orphan")
-		can_grab = true
+	if (body is Item):
+		nearby_items.append(body)
+		POPUP.set_text("Press E to pick up " + body.item_name)
 
 
 func _on_grab_body_exited(body: Node3D) -> void:
-	if (body.is_in_group("orphan")):
-		item_to_grab = null
-		can_grab = false
+	nearby_items.erase(body)
+	if nearby_items.is_empty():
+		POPUP.set_text("")
 
 #endregion

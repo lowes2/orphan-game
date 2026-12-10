@@ -1,0 +1,24 @@
+extends Node
+
+const REGISTRY :={
+	"orphan": preload("res://tscn/orphan.tscn")
+}
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func spawn(item_name: String, pos: Vector3) -> Node3D:
+		if not REGISTRY.has(item_name):
+			push_error("no item in registry called " + item_name)
+			return null
+		var item = REGISTRY[item_name].instantiate()
+		get_tree().current_scene.add_child(item)
+		item.global_position = pos
+		return item
