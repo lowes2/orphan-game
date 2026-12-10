@@ -100,6 +100,8 @@ environment = SubResource("Environment_aqk2v")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.072575, 0)
 slide_speed = 10.0
 
+[node name="Timer" type="Timer" parent="player" unique_id=1474421159]
+
 [node name="orphan" parent="." unique_id=592597391 instance=ExtResource("5_orph1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.996407, 1.9073486e-06, -4.5292683)
 
