@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dknux1ia4a6pn"]
 
-[ext_resource type="Script" uid="uid://bqbq77ii7cylb" path="res://tscn/sparks.gd" id="1_jsher"]
+[ext_resource type="Script" uid="uid://bqbq77ii7cylb" path="res://godot/sparks.gd" id="1_jsher"]
 
 [sub_resource type="Gradient" id="Gradient_rns54"]
 colors = PackedColorArray(1, 0.28235295, 0, 1, 1, 0.8235294, 0, 1)

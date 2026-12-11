@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b352bum44ti74"]
 
-[ext_resource type="Script" uid="uid://dq41bi2m2nbpi" path="res://tscn/laser_wall.gd" id="1_lhfot"]
+[ext_resource type="Script" uid="uid://dq41bi2m2nbpi" path="res://laser_wall.gd" id="1_lhfot"]
 [ext_resource type="PackedScene" uid="uid://bcep5lkbridm1" path="res://tscn/laser.tscn" id="1_rqwky"]
 [ext_resource type="AudioStream" uid="uid://blyfh81ty3ub6" path="res://Night/Assets/SFX/freesound_community-fridge-buzz-loop-39612.mp3" id="3_438vw"]
 [ext_resource type="AudioStream" uid="uid://lw6e6ijgp7lr" path="res://Night/Assets/SFX/faespencer-high-voltage-spark-486895.mp3" id="4_3v7c7"]

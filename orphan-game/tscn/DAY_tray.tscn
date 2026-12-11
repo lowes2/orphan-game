@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://vurkrc55bpol"]
+
+[ext_resource type="Script" uid="uid://bk6p3kljtogpg" path="res://godot/DAY_tray.gd" id="1_pydbn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ortxr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ortxr"]
+
+[node name="tray" type="StaticBody3D" unique_id=914538877 groups=["tray"]]
+script = ExtResource("1_pydbn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2088135053]
+transform = Transform3D(1.4999909, 0.00013706191, 0.0052341833, 0, 1.499486, -0.039265424, -0.0052359775, 0.039265186, 1.4994769, 0, 0, 0)
+shape = SubResource("BoxShape3D_ortxr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1650282597]
+transform = Transform3D(1.5, 0, 0, 0, 0.2, 0, 0, 0, 1.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_ortxr")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=964890042]

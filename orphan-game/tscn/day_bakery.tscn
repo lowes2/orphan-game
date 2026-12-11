@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://btaqywhtmnaa7"]
 
 [ext_resource type="PackedScene" uid="uid://bel0o73e0v7yn" path="res://tscn/player.tscn" id="1_lkq7p"]
-[ext_resource type="PackedScene" uid="uid://ba6xjoybp2a2u" path="res://tscn/oven.tscn" id="1_ortxr"]
+[ext_resource type="PackedScene" uid="uid://bo4hluvl7tt7w" path="res://tscn/oven.tscn" id="1_ortxr"]
+[ext_resource type="PackedScene" uid="uid://vurkrc55bpol" path="res://tscn/DAY_tray.tscn" id="3_4isno"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qxamt"]
 size = Vector3(20, 1, 20)
@@ -27,3 +28,6 @@ mesh = SubResource("BoxMesh_qxamt")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1552618036]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 5, 0)
+
+[node name="tray" parent="." unique_id=914538877 instance=ExtResource("3_4isno")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -3)

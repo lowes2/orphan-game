@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://fd7gnmfk1d7i"]
 
-[ext_resource type="Script" uid="uid://bcj6ygdql4vv0" path="res://tscn/door.gd" id="1_v4ngw"]
+[ext_resource type="Script" uid="uid://bcj6ygdql4vv0" path="res://godot/door.gd" id="1_v4ngw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wf45b"]
 size = Vector3(0.48095703, 4, 2.3152466)

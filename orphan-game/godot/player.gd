@@ -109,7 +109,11 @@ var holding = false
 var inventory : Array[String] = []
 var selected := 0
 var nearby_items : Array[Item] = []
+var carried_product : String = ""
+var carried_amount := 0
 #endregion
+
+
 
 #region Feature Settings Export Group
 
@@ -142,7 +146,6 @@ var was_on_floor : bool = true # Was the player on the floor last frame (for lan
 var gravity = 18
 # Stores mouse input for rotating the camera in the physics process
 var mouseInput : Vector2 = Vector2(0,0)
-
 #endregion
 
 #region SFX Sounds
@@ -255,7 +258,25 @@ func handle_grab():
 		return
 		
 	if interactable.is_in_group("building"):
-		interactable.interact(self)
+		if interactable.stock>0 and carried_amount == 0:
+			carried_product = interactable.product_name
+			carried_amount = interactable.stock
+			interactable.stock = 0
+			print("carrying ", carried_amount, " ", carried_product)
+		else:
+			interactable.interact(self)
+		interactable = null
+		return
+	
+	if interactable.is_in_group("tray") and carried_amount> 0:
+		if interactable.product_name != carried_product:
+			print("wrong tray")
+			return
+		var placed = interactable.add(carried_amount)
+		carried_amount -= placed
+		if carried_amount == 0:
+			carried_product = ""
+		print("placed ", placed, ", still carrying ", carried_amount)
 		interactable = null
 		return
 
