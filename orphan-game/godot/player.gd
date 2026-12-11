@@ -173,6 +173,11 @@ func _physics_process(delta): # Most things happen here.
 	if Input.is_action_just_pressed("use_item") and holding:
 		use_item()
 	
+	if Input.is_action_just_pressed("upgrade") and interact_ray.is_colliding():
+		var target = interact_ray.get_collider()
+		if target is Building:
+			target.upgrade(self)
+	
 	handle_jumping()
 
 	var input_dir = Vector2.ZERO
@@ -240,6 +245,11 @@ func handle_grab():
 	# doors
 	if interactable.is_in_group("door"):
 		interactable.interact()
+		interactable = null
+		return
+		
+	if interactable.is_in_group("building"):
+		interactable.interact(self)
 		interactable = null
 		return
 

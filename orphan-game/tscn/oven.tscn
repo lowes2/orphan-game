@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ba6xjoybp2a2u"]
+
+[ext_resource type="PackedScene" uid="uid://m3jb2ggue1wk" path="res://tscn/DAY_building.tscn" id="1_bld"]
+
+[node name="Oven" unique_id=1490186490 instance=ExtResource("1_bld")]
+product_name = "bread"

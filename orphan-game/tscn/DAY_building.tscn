@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://m3jb2ggue1wk"]
+
+[ext_resource type="Script" uid="uid://cbvqt2ausbsq0" path="res://godot/building_day.gd" id="1_xjeml"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cb7gq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_btacu"]
+
+[node name="Building" type="StaticBody3D" unique_id=173271876 groups=["building"]]
+script = ExtResource("1_xjeml")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=341116269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0003101267, 0.0003838539, 0)
+shape = SubResource("BoxShape3D_cb7gq")
+debug_color = Color(0, 0.53753716, 0.9679367, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=775984468]
+mesh = SubResource("BoxMesh_btacu")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=255021032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+billboard = 1
+text = "bread: 0"
