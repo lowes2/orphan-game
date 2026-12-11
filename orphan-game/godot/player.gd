@@ -38,20 +38,14 @@ signal stamina_changed(current:float, maximum:float)
 ## The speed that the character moves at when sprinting.
 @export var sprint_speed : float = 12.0
 
-@export var crouch_speed : float = 1.0
+@export var crouch_speed : float = 4.0
+
+@export var crouch_friction : float = 0.2
 @export var slide_speed : float = 15.0
 #acceleration is used for motion smoothing
 @export var acceleration : float = 10.0
 @export var jump_velocity : float = 4.5
 @export var weight : float = 0.5
-
-@export var max_slide_friction: float = 0.4
-@export var time_to_max_slide_friction: float = 6.0
-@export var slide_min_speed: float = 2.0
-var slide_time_factor: float = 1.0 / slide_min_speed
-var slide_velocity: Vector3 = Vector3.ZERO
-var slide_friction: float = 0
-var slide_time: float = 0.0
 
 @export var max_speed_limit: float = 9999.0 #SPEEEEEEDDDDD (change this to change bhop speed) CHANGE THIS TO CHANGE BHOP SPEED THIS IS ALSO LIKE THE GLOBAL SPEED CAP SO CHANGE THIS TO CHANGE MAX SPRINT SPEED TOO
 @export var mouse_sensitivity : float = 0.1
@@ -60,6 +54,18 @@ var slide_time: float = 0.0
 @export var air_max_speed : float = 6.0
 
 @export var immobile : bool = false
+
+@export var base_fov : float = 80.0
+
+@export_category("Sliding")
+@export var max_slide_friction: float = 0.4
+@export var seconds_to_max_slide_friction: float = 1.0
+@export var slide_min_speed: float = 8.0
+var slide_time_factor: float = 1.0 / seconds_to_max_slide_friction
+var slide_velocity: Vector3 = Vector3.ZERO
+var slide_friction: float = 0
+var slide_time: float = 0.0
+
 #endregion
 
 #region BODY NODES
@@ -162,7 +168,7 @@ func _physics_process(delta): # Most things happen here.
 	handle_grab()
 	handle_throw()
 	
-	# Sliding
+	# Sliding (Friction increases longer player slides)
 	if state == "sliding":
 		slide_time += delta * slide_time_factor
 		slide_friction = lerp(0.0, max_slide_friction, min(slide_time, 1.0))
@@ -179,11 +185,11 @@ func _physics_process(delta): # Most things happen here.
 			target.upgrade(self)
 	
 	handle_jumping()
-
+	
 	var input_dir = Vector2.ZERO
-
-	input_dir = Input.get_vector("left", "right", "forward", "backward")
-		
+	if not state == "sliding":
+		input_dir = Input.get_vector("left", "right", "forward", "backward")
+	
 	handle_movement(delta, input_dir)
 	
 	if not is_on_floor():
@@ -324,7 +330,11 @@ func handle_movement(delta, input_dir):
 		slide_velocity = slide_velocity.move_toward(Vector3.ZERO, slide_friction * slide_time)
 		horizontal = slide_velocity
 	
-	elif is_on_floor():
+	# Crouching (Fricition from crouching)
+	if state == "crouching":
+		horizontal = horizontal.move_toward(Vector3.ZERO, crouch_friction)	
+	
+	if is_on_floor():
 		var target = direction * speed
 		var time = 1.0 - exp(-acceleration * delta)
 		horizontal = horizontal.lerp(target, time)
@@ -361,15 +371,23 @@ func handle_head_rotation():
 #region State Handling
 func handle_state(moving):
 	# Crouching / Fail Sprint
+	print(slide_velocity.length() , " " , slide_min_speed)
+	if slide_velocity.length() < slide_min_speed:
+		print("SLOW")
+	
 	if state == "sliding":
 		if not Input.is_action_pressed("slide") or not is_on_floor() or slide_velocity.length() < slide_min_speed:
-			if low_ceiling:
+			if low_ceiling or (slide_velocity.length() < slide_min_speed and Input.is_action_pressed("slide")):
+				print("ENTERING CROUCH")
 				enter_crouch_state()
 			else:
 				enter_normal_state()
 		return
 		
 	if state == "crouching":
+		if Input.is_action_pressed("slide") and is_on_floor() and Vector3(velocity.x, 0, velocity.z).length() > slide_min_speed:
+			enter_slide_state()
+		
 		if not Input.is_action_pressed("slide") and not low_ceiling:
 			enter_normal_state()
 	else:
@@ -566,12 +584,15 @@ func die():
 #region Misc Functions
 
 func update_camera_fov():
-	if state == "sprinting":
-		CAMERA.fov = lerp(CAMERA.fov, 90.0, 0.3)
-	elif state == "sliding":
-		CAMERA.fov = lerp(CAMERA.fov, 110.0, 0.3)
-	else:
-		CAMERA.fov = lerp(CAMERA.fov, 80.0, 0.3)
+	var horizontal : Vector3 = Vector3(velocity.x, velocity.y, velocity.z)
+	CAMERA.fov = base_fov + horizontal.length() * 2
+	
+#	if state == "sprinting":
+#		CAMERA.fov = lerp(CAMERA.fov, 90.0, 0.3)
+#	elif state == "sliding":
+#		CAMERA.fov = lerp(CAMERA.fov, 110.0, 0.3)
+#	else:
+#		CAMERA.fov = lerp(CAMERA.fov, 80.0, 0.3)
 
 #endregion
 
