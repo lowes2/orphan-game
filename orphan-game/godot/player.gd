@@ -44,7 +44,7 @@ signal stamina_changed(current:float, maximum:float)
 @export var slide_speed : float = 15.0
 #acceleration is used for motion smoothing
 @export var acceleration : float = 10.0
-@export var jump_velocity : float = 4.5
+@export var jump_velocity : float = 8.0
 @export var weight : float = 0.5
 
 @export var max_speed_limit: float = 9999.0 #SPEEEEEEDDDDD (change this to change bhop speed) CHANGE THIS TO CHANGE BHOP SPEED THIS IS ALSO LIKE THE GLOBAL SPEED CAP SO CHANGE THIS TO CHANGE MAX SPRINT SPEED TOO
@@ -392,10 +392,6 @@ func handle_head_rotation():
 #region State Handling
 func handle_state(moving):
 	# Crouching / Fail Sprint
-	print(slide_velocity.length() , " " , slide_min_speed)
-	if slide_velocity.length() < slide_min_speed:
-		print("SLOW")
-	
 	if state == "sliding":
 		if not Input.is_action_pressed("slide") or not is_on_floor() or slide_velocity.length() < slide_min_speed:
 			if low_ceiling or (slide_velocity.length() < slide_min_speed and Input.is_action_pressed("slide")):
@@ -413,7 +409,7 @@ func handle_state(moving):
 			enter_normal_state()
 	else:
 		if Input.is_action_just_pressed("slide"):
-			if Vector3(velocity.x, 0, velocity.y).length() > 1.0 and is_on_floor():
+			if Vector3(velocity.x, 0, velocity.y).length() > slide_min_speed and is_on_floor():
 				enter_slide_state()
 				return
 			else:
@@ -605,7 +601,7 @@ func die():
 #region Misc Functions
 
 func update_camera_fov():
-	var horizontal : Vector3 = Vector3(velocity.x, velocity.y, velocity.z)
+	var horizontal : Vector3 = Vector3(velocity.x, 0, velocity.z)
 	CAMERA.fov = base_fov + horizontal.length() * 2
 	
 #	if state == "sprinting":
