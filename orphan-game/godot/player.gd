@@ -41,7 +41,6 @@ signal stamina_changed(current:float, maximum:float)
 @export var crouch_speed : float = 4.0
 
 @export var crouch_friction : float = 0.2
-@export var slide_speed : float = 15.0
 #acceleration is used for motion smoothing
 @export var acceleration : float = 10.0
 @export var jump_velocity : float = 8.0
@@ -63,6 +62,9 @@ signal stamina_changed(current:float, maximum:float)
 @export var max_slide_friction: float = 0.4
 @export var seconds_to_max_slide_friction: float = 1.0
 @export var slide_min_speed: float = 8.0
+@export var slide_speed : float = 25.0
+@export var slide_bonus : float = 8.0
+@export var max_slide_bonus : float = 25.0
 var slide_time_factor: float = 1.0 / seconds_to_max_slide_friction
 var slide_velocity: Vector3 = Vector3.ZERO
 var slide_friction: float = 0
@@ -458,7 +460,7 @@ func enter_slide_state():
 		slide_direction.y = 0
 		slide_direction = slide_direction.normalized()
 	
-	var current_slide_speed = clamp(max(horizontal_velocity.length(), slide_speed), slide_speed, max_speed_limit)
+	var current_slide_speed = min(max(horizontal_velocity.length(), min(horizontal_velocity.length() + slide_bonus, max_slide_bonus)), max_speed_limit)
 	# Reset the lerp of slide friction towards the max so you can't slide forever ! (change to a curve at some point!!)
 	slide_friction = 0.0
 	slide_time = 0.0
