@@ -290,7 +290,6 @@ _data = {
 
 [node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH", "HAND", "interact_ray", "POPUP") groups=["player", "trappable"]]
 script = ExtResource("1_4flbx")
-current_health = 1
 HEAD = NodePath("Head")
 CAMERA = NodePath("Head/Camera3D")
 HEADBOB_ANIMATION = NodePath("animation_holder/HeadBobAnimation")

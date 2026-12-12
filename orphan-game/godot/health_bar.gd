@@ -31,7 +31,7 @@ func connect_to_player(player) -> void:
 func _on_health_changed(current: int, maximum: int) -> void:
 	health_bar.max_value = maximum
 	health_bar.value = current
-	status_label.text = "HEALTH\n %d / %d" % [current, maximum]
+	status_label.text = "HEALTH %d / %d" % [current, maximum]
 
 
 func _on_money_changed(amount: int, max: int, item_secured: String):
