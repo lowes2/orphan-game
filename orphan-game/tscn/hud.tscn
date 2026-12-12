@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://deyrqgcdxes4e" path="res://Night/Assets/crosshairs_interact.png" id="3_58nsf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37p78"]
-bg_color = Color(4.042983e-06, 0.8451214, 0.97489744, 1)
+bg_color = Color(0, 0.85903305, 0.902335, 1)
 border_color = Color(0.8, 0.8, 0.8, 0)
 corner_detail = 6
 
@@ -42,6 +42,16 @@ expand_margin_left = 5.0
 expand_margin_top = 5.0
 expand_margin_right = 5.0
 expand_margin_bottom = 5.0
+
+[sub_resource type="Gradient" id="Gradient_uihf6"]
+offsets = PackedFloat32Array(0.4, 1)
+colors = PackedColorArray(0.940768, 0.38220647, 0.6971975, 1, 0.50904447, 0.41777223, 0.90533596, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_06v7c"]
+gradient = SubResource("Gradient_uihf6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_03o1i"]
+texture = SubResource("GradientTexture1D_06v7c")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rftc2"]
 bg_color = Color(0.4700758, 0.47007585, 0.47007567, 1)
@@ -133,7 +143,7 @@ offset_top = 15.0
 offset_right = 510.0
 offset_bottom = 39.0
 theme_override_styles/background = SubResource("StyleBoxFlat_640wx")
-theme_override_styles/fill = SubResource("StyleBoxFlat_37p78")
+theme_override_styles/fill = SubResource("StyleBoxTexture_03o1i")
 value = 50.0
 show_percentage = false
 
