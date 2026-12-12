@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://rm5gp8f0v6o6"]
 
-[ext_resource type="Texture2D" uid="uid://ysnc0w4yrqjk" path="res://Night/Assets/PH_pilsl.jpg" id="1_fiwwf"]
 [ext_resource type="Script" uid="uid://cl7gyne25yyxg" path="res://pills.gd" id="1_x337a"]
+[ext_resource type="Texture2D" uid="uid://biqgaqupywbjs" path="res://Night/Assets/pills_idle.png" id="2_x337a"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x337a"]
 radius = 0.828125
 height = 2.1983643
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x337a"]
-atlas = ExtResource("1_fiwwf")
-region = Rect2(0, 0, 500, 500)
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxa1h"]
+atlas = ExtResource("2_x337a")
+region = Rect2(0, 0, 2048, 2048)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lxa1h"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_x337a")
+"texture": SubResource("AtlasTexture_lxa1h")
 }],
 "loop": 1,
 "name": &"default",

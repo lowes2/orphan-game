@@ -306,7 +306,7 @@ func handle_grab():
 		selected = inventory.size() - 1
 		holding = true
 		HAND.play(item_name)
-		interactable = null
+		#interactable = null
 
 # removes the selected item from the inventory and fixes up the hand
 func remove_selected():
@@ -329,7 +329,25 @@ func release_item(launch_speed: float):
 		item.velocity = dir*launch_speed + Vector3.UP*throw_upward + velocity
 	else:
 		item.velocity = Vector3.ZERO
+
+
+func use_item():
+	var temp = ItemDB.REGISTRY[inventory[selected]].instantiate()
+	if temp.item_name == "orphan":
+		return
 	
+	holding = false
+		#the use() function takes in the player as a parameter
+		#this is because it needs to call methods on the player but it has no
+		#way of accessing the player's methods so we ned to pass it in
+	
+	heal(temp.heal)
+	print(str("healed for ", temp.heal))
+	temp.free()
+	HAND.play("idle")
+		#interactable is set to null wheever we pass something in
+	interactable = null
+
 		
 func handle_jumping():
 	if jumping_enabled:
@@ -633,14 +651,4 @@ func _on_grab_body_exited(body: Node3D) -> void:
 
 
 
-func use_item():
-	if (interactable.is_in_group("item")):
-		holding = false
-		#the use() function takes in the player as a parameter
-		#this is because it needs to call methods on the player but it has no
-		#way of accessing the player's methods so we ned to pass it in
-		interactable.use(self)
-		HAND.play("idle")
-		#interactable is set to null wheever we pass something in
-		interactable = null
 #endregion

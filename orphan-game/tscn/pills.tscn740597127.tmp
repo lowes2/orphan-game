@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://rm5gp8f0v6o6"]
+
+[ext_resource type="Script" uid="uid://cl7gyne25yyxg" path="res://pills.gd" id="1_x337a"]
+[ext_resource type="Texture2D" uid="uid://biqgaqupywbjs" path="res://Night/Assets/pills_idle.png" id="2_x337a"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x337a"]
+radius = 0.828125
+height = 2.1983643
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxa1h"]
+atlas = ExtResource("2_x337a")
+region = Rect2(0, 0, 2048, 2048)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lxa1h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxa1h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="pills" type="CharacterBody3D" unique_id=1749014750 groups=["item"]]
+collision_layer = 9
+script = ExtResource("1_x337a")
+index = null
+item_name = null
+cakedness = null
+wall_cakedness = null
+gravity = null
+air_drag = null
+frick_deez_nuts = null
+stop_speed = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1820809950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8513794, 0)
+shape = SubResource("CapsuleShape3D_x337a")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=753470120]
+transform = Transform3D(0.18335676, 0, 0, 0, 0.18335676, 0, 0, 0, 0.18335676, 0.111661255, 0.7434579, 0.00087976456)
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_lxa1h")

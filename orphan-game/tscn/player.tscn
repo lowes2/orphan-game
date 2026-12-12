@@ -4,12 +4,12 @@
 [ext_resource type="Animation" uid="uid://e4tqxkrvqpc8" path="res://Animations/sprint.res" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://cn5opm4gia3c2" path="res://Night/Assets/holding_orphan.png" id="2_kai0q"]
 [ext_resource type="Texture2D" uid="uid://bc84ileasp71u" path="res://Night/Assets/hand_fixed.png" id="2_wxvsy"]
-[ext_resource type="Texture2D" uid="uid://ce54ksqs8hfhw" path="res://Night/Assets/image_2026-12-01_213755138.png" id="3_1jxqw"]
 [ext_resource type="AudioStream" uid="uid://587xjp0hybnj" path="res://Night/Sounds/eaglaxle-generic-footstep-3-530777.mp3" id="3_2hs0m"]
 [ext_resource type="Animation" uid="uid://dbbhh0wnrjlm0" path="res://Animations/walk.res" id="3_hqtel"]
 [ext_resource type="Texture2D" uid="uid://c2ml50rdp10xi" path="res://Night/Assets/throw.png" id="4_kai0q"]
 [ext_resource type="Texture2D" uid="uid://batuanmnwyhts" path="res://Night/Assets/hold_pills_correct.png" id="4_wxvsy"]
 [ext_resource type="AudioStream" uid="uid://nu2e7n3w6lwc" path="res://Night/Sounds/freesound_community-land2-43790.mp3" id="5_sweqy"]
+[ext_resource type="Texture2D" uid="uid://dobhqkkchv5ld" path="res://Night/Assets/sliding_grandma.png" id="6_wxvsy"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_onrkg"]
 
@@ -332,10 +332,10 @@ sprite_frames = SubResource("SpriteFrames_2hs0m")
 animation = &"idle"
 
 [node name="Sprite3D2" type="Sprite3D" parent="Head/Camera3D" unique_id=158927419]
-transform = Transform3D(0.32033974, 0, 0, 0, 0.27665746, 0, 0, 0, 1, -0.14091223, 0.42519814, -0.6078286)
+transform = Transform3D(0.16016987, 0, 0, 0, 0.13832873, 0, 0, 0, 1, -0.14091223, -0.39260083, -0.6078286)
 visible = false
 no_depth_test = true
-texture = ExtResource("3_1jxqw")
+texture = ExtResource("6_wxvsy")
 
 [node name="Label" type="Label" parent="Head/Camera3D" unique_id=1584242916]
 visible = false
