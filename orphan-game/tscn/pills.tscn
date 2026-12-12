@@ -21,7 +21,7 @@ animations = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_wf45b"]
 size = Vector3(0.5732422, 1.0863037, 0.5431824)
 
-[node name="pills" type="CharacterBody3D" unique_id=1749014750 groups=["item"]]
+[node name="pills" type="CharacterBody3D" unique_id=1749014750 groups=["item", "trappable"]]
 collision_layer = 9
 script = ExtResource("1_x337a")
 

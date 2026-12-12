@@ -13,7 +13,7 @@ var value = 0
 var heal = 0
 var damage = 0
 
-
+@export var icon : Texture2D
 
 
 #really important: use _init inside of the actual item
@@ -27,6 +27,10 @@ func pick_up() -> String:
 	queue_free()
 	return item_name
 
+##IMPORTANT: ALL ITEM NODES MUST HAVE ANIMATED SPRITE3D AS THEIR FIRST CHILD
+func get_icon():
+	return get_child(0).sprite_frames.get_frame_texture("default", 0)
+	
 
 func use(_player: Node3D):
 	pass

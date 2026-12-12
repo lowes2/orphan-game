@@ -3,6 +3,7 @@ extends Node
 const REGISTRY :={
 	"orphan": preload("res://tscn/orphan.tscn"),
 	"pills": preload("res://tscn/pills.tscn"),
+	"junk": preload("res://tscn/junk.tscn"),
 }
 
 
@@ -10,6 +11,9 @@ const REGISTRY :={
 func _ready() -> void:
 	pass # Replace with function body.
 
+#in case you don't want to use registry idk bro
+func retrieve(item_name: String):
+	return REGISTRY[item_name]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

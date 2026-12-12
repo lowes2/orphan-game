@@ -6,7 +6,8 @@ extends Node3D
 @export var launch_force : int = 0
 #this variable is really abstract because its not connected to a timer or anything 
 #its lowk just an arbritrary value
-@export var recharge_time = 5.0
+#higher values -> faster recharge time
+@export var recharge_time = 15.0
 @export var timer : Timer
 var active = true
 @export var hum : AudioStreamPlayer3D

@@ -14,12 +14,16 @@ extends CanvasLayer
 var actual_sus : float
 var default_loc : Vector2
 var max_loc : Vector2
+
+const SLOT_SIZE = Vector2(2048, 2048)
+var blank : ImageTexture
+
 @export var slots : Array[Button]
 
 func connect_to_player(player) -> void:
 	default_loc = sus_particle.global_position
 	player.health_changed.connect(_on_health_changed)
-	player.inventory.slot_changed.connect(_on_slot_changed)
+	player.INVENTORY.slot_changed.connect(_on_slot_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
 	player.sus_changed.connect(_on_sus_changed)
 	player.INVENTORY.money_changed.connect(_on_money_changed)
@@ -32,9 +36,16 @@ func _on_health_changed(current: int, maximum: int) -> void:
 	health_bar.value = lerp(health_bar.value, current * 1.0, 1.0)
 	status_label.text = "HEALTH %d / %d" % [current, maximum]
 
-func _on_slot_changed(slot : int):
-	print("guh")
-	
+
+
+#add a thing to make it obvious which item you have selected
+func _on_slot_changed(slot : int, item_name : String):
+	if item_name == "idle":
+		slots[slot].icon = blank
+		return
+	var item_to_add = ItemDB.REGISTRY[item_name].instantiate()
+	slots[slot].icon = item_to_add.get_icon()
+	item_to_add.queue_free()
 
 func _on_money_changed(amount: int, total_money: int, item_secured: String):
 	money_counter.set_text(str("$", total_money, " secured") + str("\n +", amount, " (",item_secured,")")) 
@@ -69,6 +80,12 @@ func _on_sus_changed(current: float, maximum: int) -> void:
 func _ready() -> void:
 	connect_to_player(get_tree().get_first_node_in_group("player"))
 	catchup.value = health_bar.value
+	var blank_image = Image.create(SLOT_SIZE.x, SLOT_SIZE.y, false, Image.FORMAT_RGBA8)
+	blank = ImageTexture.create_from_image(blank_image)
+	for slot in slots:
+		slot.custom_minimum_size = Vector2(SLOT_SIZE)
+		slot.expand_icon = true
+		slot.icon = blank
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

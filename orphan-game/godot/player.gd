@@ -84,6 +84,7 @@ var slide_time: float = 0.0
 @export var COLLISION_MESH : CollisionShape3D
 @export var HAND : AnimatedSprite3D
 @export var INVENTORY : Node3D
+@export var MUSIC_PLAYER : Node3D
 
 #endregion
 
@@ -524,6 +525,9 @@ func update_camera_fov(delta):
 
 #endregion
 
+func play_song(song_name : String):
+	MUSIC_PLAYER.play_song(song_name)
+
 #region Orphan Grabbing
 func _on_grab_body_entered(body: Node3D) -> void:
 	if (body is Item):
@@ -539,3 +543,8 @@ func _on_grab_body_exited(body: Node3D) -> void:
 
 
 #endregion
+
+
+func _on_hand_animation_finished() -> void:
+	if HAND.animation == "throwing":
+		HAND.play("idle")

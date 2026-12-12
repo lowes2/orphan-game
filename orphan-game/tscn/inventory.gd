@@ -10,8 +10,9 @@ extends Node3D
 #to_grab is set to this
 var to_grab : Node3D
 #it will store all of the player's items
-var inventory : Array[String] = []
-signal slot_changed(slot : int)
+#by default, if there is no item then use "idle".
+var inventory : Array[String] = ["idle","idle","idle"]
+signal slot_changed(slot : int, item_name : String)
 #ranges from 0 to inventory length (currently max of 3)
 var selected = 0
 var holding = false
@@ -28,10 +29,30 @@ func _input(event):
 	if event.is_action_pressed("next_item") and not inventory.is_empty():
 		selected = wrapi(selected + 1, 0, inventory.size())
 		print("holding: ", inventory[selected])
+	#is there an easier way to do ts
+	if event.is_action_pressed("item 1"):
+		print("switching to item 1")
+		selected = 0
+		update_hand()
+	elif event.is_action_pressed("item 2"):
+		print("switching to item 2")
+		selected = 1
+		update_hand()
+	elif event.is_action_pressed("item 3"):
+		print("switching to item 3")
+		selected = 2
+		update_hand()
+	
+
+func update_hand():
+	slot_changed.emit(selected, inventory[selected])
+	PLAYER.HAND.play(inventory[selected])
+		
 
 func handle_throw():
 	if Input.is_action_just_pressed("throw") and holding:
 		release_item(throw_force)
+		print("dropping item")
 		PLAYER.HAND.play("throwing")
 	elif Input.is_action_just_pressed("drop"):
 		release_item(0.0)
@@ -78,7 +99,7 @@ func handle_grab():
 
 	# car: sell the item you're holding
 	if to_grab.is_in_group("deposit") and holding:
-		inventory[selected] != null
+		inventory[selected] == "idle"
 		var temp = ItemDB.REGISTRY[inventory[selected]].instantiate()
 		var item_value = temp.value
 		temp.free()  # only needed it to read the value
@@ -91,31 +112,33 @@ func handle_grab():
 
 	# pick up an item into the inventory
 	if to_grab is Item:
-		if inventory.size() >= max_items:
+		var loc = inventory.find("idle")
+		if loc == -1:
 			print("inventory full!")
 			return
 		var item_name = to_grab.pick_up()
-		inventory.append(item_name)
-		print(item_name)
-		selected = inventory.size() - 1
+		#inventory.find finds the next available slot but we would rather prefer the slot 
+		#we have selected
+		if inventory[selected] != "idle":
+			selected = loc
+		inventory.set(selected, item_name)
 		PLAYER.HAND.play(item_name)
 		to_grab = null
 		holding = true
+	update_hand()
 
 ## removes the selected item from the inventory and fixes up the hand
 func remove_selected():
-	inventory.remove_at(selected)
-	selected = clampi(selected, 0, max(inventory.size() - 1, 0))
+	inventory.set(selected, "idle")
 	#holding = not inventory.is_empty()
-	holding = false
+	holding = inventory.find("idle") != -1
 	PLAYER.HAND.play(inventory[selected] if holding else "idle")
+	update_hand()
 
 func release_item(launch_speed: float):
-	if inventory.is_empty():
-		return
 	var item_name = inventory[selected]
 	remove_selected()
-	
+	print("trying to throw")
 	var dir = -PLAYER.HEAD.global_transform.basis.z
 	var item = ItemDB.spawn(item_name, PLAYER.HEAD.global_position+ dir*2.0)
 	if item == null:
@@ -127,15 +150,13 @@ func release_item(launch_speed: float):
 
 
 func use_item():
-	if not holding:
+	if not holding or inventory[selected] == "idle":
 		return
-	
-	
 	var temp = ItemDB.REGISTRY[inventory[selected]].instantiate()
 	if temp.item_name == "orphan":
 		return
 	
-	holding = false
+	holding = inventory.find("idle") != -1
 
 	PLAYER.heal(temp.heal)
 	print(str("healed for ", temp.heal))
