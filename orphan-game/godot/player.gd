@@ -56,6 +56,8 @@ signal stamina_changed(current:float, maximum:float)
 @export var immobile : bool = false
 
 @export var base_fov : float = 80.0
+@export var max_fov : float = 120.0
+@export var fov_smoothing: float = 20.0
 
 @export_category("Sliding")
 @export var max_slide_friction: float = 0.4
@@ -211,7 +213,7 @@ func _physics_process(delta): # Most things happen here.
 	handle_stamina(delta)
 	
 	if dynamic_fov: # This may be changed to an AnimationPlayer
-		update_camera_fov()
+		update_camera_fov(delta)
 
 	if view_bobbing:
 		play_headbob_animation(input_dir)
@@ -600,9 +602,11 @@ func die():
 
 #region Misc Functions
 
-func update_camera_fov():
+func update_camera_fov(delta):
 	var horizontal : Vector3 = Vector3(velocity.x, 0, velocity.z)
-	CAMERA.fov = base_fov + horizontal.length() * 2
+	var target_fov = base_fov + horizontal.length() * 2
+	target_fov = min(target_fov, max_fov)
+	CAMERA.fov = lerp(CAMERA.fov, target_fov, 1.0 - exp(-fov_smoothing*delta))
 	
 #	if state == "sprinting":
 #		CAMERA.fov = lerp(CAMERA.fov, 90.0, 0.3)
