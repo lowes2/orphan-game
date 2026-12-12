@@ -19,7 +19,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		return
 	
 	disable_lasers()
-	var sparks = Particle.create(self, "sparks")
+	Particle.create(self, "sparks")
 	#SFX and lasers turning on is all handled in the animation player
 	anim_player.play("power_down")
 	anim_player.speed_scale *= (recharge_time / 10)

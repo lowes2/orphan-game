@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://batuanmnwyhts"
-path.s3tc="res://.godot/imported/hold_pills_correct.png-065f5df9472136a9632afdc90708d274.s3tc.ctex"
+uid="uid://bc84ileasp71u"
+path.s3tc="res://.godot/imported/hand_fixed.png-006513be103d4993e7ba823e282f1bc5.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Night/Assets/hold_pills_correct.png"
-dest_files=["res://.godot/imported/hold_pills_correct.png-065f5df9472136a9632afdc90708d274.s3tc.ctex"]
+source_file="res://Night/Assets/hand/hand_fixed.png"
+dest_files=["res://.godot/imported/hand_fixed.png-006513be103d4993e7ba823e282f1bc5.s3tc.ctex"]
 
 [params]
 

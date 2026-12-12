@@ -28,7 +28,7 @@ func pick_up() -> String:
 	return item_name
 
 
-func use(player: Node3D):
+func use(_player: Node3D):
 	pass
 
 func handle_bounce(delta: float):

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d2jd7plo8isy8" path="res://godot/health_bar.gd" id="1_64ctp"]
 [ext_resource type="Texture2D" uid="uid://dyhcxlphik5p8" path="res://Night/Assets/crosshairs.png" id="2_pipsf"]
 [ext_resource type="Texture2D" uid="uid://deyrqgcdxes4e" path="res://Night/Assets/crosshairs_interact.png" id="3_58nsf"]
+[ext_resource type="Texture2D" uid="uid://bfb8nifl6t1o1" path="res://Night/Assets/pills.png" id="4_edgae"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37p78"]
 bg_color = Color(0, 0.85903305, 0.902335, 1)
@@ -96,7 +97,7 @@ alpha_curve = SubResource("CurveTexture_cdsxa")
 hue_variation_min = -2.2351742e-08
 hue_variation_max = 0.18999997
 
-[node name="HUD" type="CanvasLayer" unique_id=698643167 node_paths=PackedStringArray("catchup", "sus_particle", "sus_bar", "crosshair", "crosshair_active", "money_counter")]
+[node name="HUD" type="CanvasLayer" unique_id=698643167 node_paths=PackedStringArray("catchup", "sus_particle", "sus_bar", "crosshair", "crosshair_active", "money_counter", "slots")]
 script = ExtResource("1_64ctp")
 catchup = NodePath("HealthBar/CatchupBar")
 sus_particle = NodePath("MarginContainer/VBoxContainer/GPUParticles2D")
@@ -104,6 +105,7 @@ sus_bar = NodePath("SuspicionBar")
 crosshair = NodePath("CenterContainer/default")
 crosshair_active = NodePath("CenterContainer/can_interact")
 money_counter = NodePath("MarginContainer2/MoneyLabel")
+slots = [NodePath("Control/GridContainer/slot_1"), NodePath("Control/GridContainer/slot_2"), NodePath("Control/GridContainer/slot_3")]
 
 [node name="StaminaBar" type="ProgressBar" parent="." unique_id=653305996]
 unique_name_in_owner = true
@@ -223,3 +225,39 @@ offset_bottom = 114.0
 layout_mode = 2
 text = "$0 Secured"
 horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="." unique_id=1531325840]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 538.0
+offset_top = 568.0
+offset_right = 578.0
+offset_bottom = 608.0
+
+[node name="GridContainer" type="GridContainer" parent="Control" unique_id=428691143]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -514.9995
+offset_top = -76.000015
+offset_right = 5661.0005
+offset_bottom = 1980.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.03789875, 0.03789875)
+columns = 3
+
+[node name="slot_1" type="Button" parent="Control/GridContainer" unique_id=1572323248]
+layout_mode = 2
+icon = ExtResource("4_edgae")
+
+[node name="slot_2" type="Button" parent="Control/GridContainer" unique_id=130652076]
+layout_mode = 2
+icon = ExtResource("4_edgae")
+
+[node name="slot_3" type="Button" parent="Control/GridContainer" unique_id=781839115]
+layout_mode = 2
+icon = ExtResource("4_edgae")

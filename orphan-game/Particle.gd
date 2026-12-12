@@ -12,9 +12,9 @@ const PARTICLES := {
 #returns the particle added, but is not strictly necessary
 #the only problem is that its maybe harder to edit the particle after it spawns? 
 #idk man im p sure that's why it returns the particle afterwards
-static func create(loc: Node3D, name: String):
+static func create(loc: Node3D, particle_name: String):
 	
-	var to_add = PARTICLES.get(name).instantiate()
+	var to_add = PARTICLES.get(particle_name).instantiate()
 	#by the way if you add a child it'll inherit the movement and scale and stuff
 	#and we kinda dont want that
 	#to get around this we use get_tree().current_scene.add_child()

@@ -3,7 +3,7 @@ extends CanvasLayer
 @onready var health_bar: ProgressBar = %HealthBar
 @onready var status_label: Label = %StatusLabel
 @export var catchup : ProgressBar
-@export var drain_speed = 2.0
+@export var drain_speed : float = 2.0
 @onready var stamina_bar: ProgressBar = %StaminaBar
 @onready var stamina_label: Label = %StaminaLabel
 @export var sus_particle : GPUParticles2D
@@ -14,28 +14,30 @@ extends CanvasLayer
 var actual_sus : float
 var default_loc : Vector2
 var max_loc : Vector2
-
+@export var slots : Array[Button]
 
 func connect_to_player(player) -> void:
 	default_loc = sus_particle.global_position
 	player.health_changed.connect(_on_health_changed)
+	player.inventory.slot_changed.connect(_on_slot_changed)
 	player.stamina_changed.connect(_on_stamina_changed)
 	player.sus_changed.connect(_on_sus_changed)
-	player.interact_changed.connect(_on_interact_changed)
-	player.money_changed.connect(_on_money_changed)
+	player.INVENTORY.money_changed.connect(_on_money_changed)
 	_on_health_changed(player.current_health, player.max_health)
-	
 	_on_sus_changed(player.current_suspicion, player.max_suspicion)
 	_on_stamina_changed(player.current_stamina, player.max_stamina)
 
 func _on_health_changed(current: int, maximum: int) -> void:
 	health_bar.max_value = maximum
-	health_bar.value = current
+	health_bar.value = lerp(health_bar.value, current * 1.0, 1.0)
 	status_label.text = "HEALTH %d / %d" % [current, maximum]
 
+func _on_slot_changed(slot : int):
+	print("guh")
+	
 
-func _on_money_changed(amount: int, max: int, item_secured: String):
-	money_counter.set_text(str("$", max, " secured") + str("\n +", amount, " (",item_secured,")")) 
+func _on_money_changed(amount: int, total_money: int, item_secured: String):
+	money_counter.set_text(str("$", total_money, " secured") + str("\n +", amount, " (",item_secured,")")) 
 
 func _on_interact_changed(active:bool) -> void:
 	if active:
@@ -75,7 +77,6 @@ func _process(delta: float) -> void:
 	if not catchup.value == health_bar.value:
 		catchup.value = lerp(catchup.value, health_bar.value, delta * drain_speed)
 	if sus_bar.value != actual_sus:
-		
 		sus_bar.value = lerp(sus_bar.value, actual_sus, delta * drain_speed)
 		sus_particle.global_position = default_loc + Vector2(sus_bar.size.x * (sus_bar.value/sus_bar.max_value), 0)
 		

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do0hd2h1ccda8"
-path="res://.godot/imported/brass_knuckles_prep.png-6a3f5f2b27aa9611feb916742b540074.ctex"
+uid="uid://dyi8nsbvepx8t"
+path="res://.godot/imported/pills.png-409154e01772b067efea3fe84c66eb8f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Night/Assets/brass_knuckles_prep.png"
-dest_files=["res://.godot/imported/brass_knuckles_prep.png-6a3f5f2b27aa9611feb916742b540074.ctex"]
+source_file="res://Night/Assets/textures/pills.png"
+dest_files=["res://.godot/imported/pills.png-409154e01772b067efea3fe84c66eb8f.ctex"]
 
 [params]
 

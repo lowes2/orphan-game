@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://e7ig07vosaab"
-path.s3tc="res://.godot/imported/hand_draft.png-00d7514d8a6188dff5155188b1b21bb9.s3tc.ctex"
+uid="uid://dwmwwbe7v54ey"
+path.s3tc="res://.godot/imported/hand_draft_good.png-f2707ebdddfaaab06fcecfcda3ec7c2d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Night/Assets/hand_draft.png"
-dest_files=["res://.godot/imported/hand_draft.png-00d7514d8a6188dff5155188b1b21bb9.s3tc.ctex"]
+source_file="res://Night/Assets/hand/hand_draft_good.png"
+dest_files=["res://.godot/imported/hand_draft_good.png-f2707ebdddfaaab06fcecfcda3ec7c2d.s3tc.ctex"]
 
 [params]
 

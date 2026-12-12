@@ -4,6 +4,7 @@ extends Item
 
 func _init():
 	item_name = "orphan"
+	value = 265
 
 #this code is repeated for every single interactable item
 func _physics_process(delta: float):

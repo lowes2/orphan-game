@@ -7,7 +7,7 @@ extends CharacterBody3D
 signal health_changed(current: int, maximum:int)
 
 var knockback_velocity = Vector3.ZERO
-@export var knockback_decay = 12.0
+@export var knockback_decay : float =  12.0
 
 @export var max_suspicion : int = 100
 var current_suspicion = 0
@@ -171,8 +171,6 @@ func _ready():
 
 func _physics_process(delta): # Most things happen here.
 	HEAD.rotation_degrees.x = clampf(HEAD.rotation_degrees.x, -89.0, 89.0)
-	handle_grab()
-	handle_throw()
 	
 	# Sliding (Friction increases longer player slides)
 	if state == "sliding":
@@ -182,8 +180,9 @@ func _physics_process(delta): # Most things happen here.
 	
 	# Gravity
 	
-	if Input.is_action_just_pressed("use_item") and holding:
-		use_item()
+	if Input.is_action_just_pressed("use_item"):
+		print("using item")
+		INVENTORY.use_item()
 	
 	if Input.is_action_just_pressed("upgrade") and interact_ray.is_colliding():
 		var target = interact_ray.get_collider()
@@ -228,124 +227,13 @@ func _physics_process(delta): # Most things happen here.
 
 
 #region Input Handling
-#
-#func _input(event):
-	#if event is InputEventMouseMotion:
-		#mouseInput += event.relative
-	#if event.is_action_pressed("next_item") and not inventory.is_empty():
-		#selected = wrapi(selected + 1, 0, inventory.size())
-		#print("holding: ", inventory[selected])
-#
-#func handle_throw():
-	#if Input.is_action_just_pressed("throw") and holding:
-		#release_item(throw_force)
-		#HAND.play("throwing")
-	#elif Input.is_action_just_pressed("drop"):
-		#release_item(0.0)
-	#
-#func handle_grab():
-	#interact_changed.emit(false)
-	#if not Input.is_action_just_pressed("interact"):
-		#return
-	#if not interact_ray.is_colliding():
-		#return
-	#interactable = interact_ray.get_collider()
-	#if not is_instance_valid(interactable):
-		#return
-	#interact_changed.emit(true)
-#
-	## doors
-	#if interactable.is_in_group("door"):
-		#interactable.interact()
-		#interactable = null
-		#return
-		#
-	#if interactable.is_in_group("building"):
-		#if interactable.stock>0 and carried_amount == 0:
-			#carried_product = interactable.product_name
-			#carried_amount = interactable.stock
-			#interactable.stock = 0
-			#print("carrying ", carried_amount, " ", carried_product)
-		#else:
-			#interactable.interact(self)
-		#interactable = null
-		#return
-	#
-	#if interactable.is_in_group("tray") and carried_amount> 0:
-		#if interactable.product_name != carried_product:
-			#print("wrong tray")
-			#return
-		#var placed = interactable.add(carried_amount)
-		#carried_amount -= placed
-		#if carried_amount == 0:
-			#carried_product = ""
-		#print("placed ", placed, ", still carrying ", carried_amount)
-		#interactable = null
-		#return
-#
-	## car: sell the item you're holding
-	#if interactable.is_in_group("deposit") and holding:
-		#var item_name = inventory[selected]
-		#var temp = ItemDB.REGISTRY[item_name].instantiate()
-		#var item_value = temp.value
-		#temp.free()  # only needed it to read the value
-		#money += item_value
-		#money_changed.emit(item_value, money, item_name)
-		#remove_selected()
-		#interactable = null
-		#return
-#
-	## pick up an item into the inventory
-	#if interactable is Item:
-		#if inventory.size() >= max_items:
-			#print("inventory full!")
-			#return
-		#var item_name = interactable.pick_up()
-		#inventory.append(item_name)
-		#selected = inventory.size() - 1
-		#holding = true
-		#HAND.play(item_name)
-		##interactable = null
-#
-## removes the selected item from the inventory and fixes up the hand
-#func remove_selected():
-	#inventory.remove_at(selected)
-	#selected = clampi(selected, 0, max(inventory.size() - 1, 0))
-	#holding = not inventory.is_empty()
-	#HAND.play(inventory[selected] if holding else "idle")
-#
-#func release_item(launch_speed: float):
-	#if inventory.is_empty():
-		#return
-	#var item_name = inventory[selected]
-	#remove_selected()
-	#
-	#var dir = -HEAD.global_transform.basis.z
-	#var item = ItemDB.spawn(item_name, HEAD.global_position+ dir*2.0)
-	#if item == null:
-		#return
-	#if launch_speed > 0:
-		#item.velocity = dir*launch_speed + Vector3.UP*throw_upward + velocity
-	#else:
-		#item.velocity = Vector3.ZERO
+
+func _input(event):
+	if event is InputEventMouseMotion:
+		mouseInput += event.relative
 
 
-func use_item():
-	var temp = ItemDB.REGISTRY[inventory[selected]].instantiate()
-	if temp.item_name == "orphan":
-		return
-	
-	holding = false
-		#the use() function takes in the player as a parameter
-		#this is because it needs to call methods on the player but it has no
-		#way of accessing the player's methods so we ned to pass it in
-	
-	heal(temp.heal)
-	print(str("healed for ", temp.heal))
-	temp.free()
-	HAND.play("idle")
-		#interactable is set to null wheever we pass something in
-	interactable = null
+
 
 		
 func handle_jumping():
@@ -548,12 +436,12 @@ func play_headbob_animation(moving):
 
 func play_jump_animation():
 	if !was_on_floor and is_on_floor(): # The player just landed
-		var facing_direction : Vector3 = CAMERA.get_global_transform().basis.x
-		var facing_direction_2D : Vector2 = Vector2(facing_direction.x, facing_direction.z).normalized()
-		var velocity_2D : Vector2 = Vector2(velocity.x, velocity.z).normalized()
+		#var facing_direction : Vector3 = CAMERA.get_global_transform().basis.x
+		#var facing_direction_2D : Vector2 = Vector2(facing_direction.x, facing_direction.z).normalized()
+		#var velocity_2D : Vector2 = Vector2(velocity.x, velocity.z).normalized()
 		$sound_player/jump.play()
 		# Compares velocity direction against the camera direction (via dot product) to determine which landing animation to play.
-		var side_landed : int = round(velocity_2D.dot(facing_direction_2D))
+		#var side_landed : int = round(velocity_2D.dot(facing_direction_2D))
 #
 		#if side_landed > 0:
 			#JUMP_ANIMATION.play("land_right", 0.25)
