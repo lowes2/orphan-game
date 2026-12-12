@@ -210,7 +210,7 @@ func _physics_process(delta): # Most things happen here.
 	low_ceiling = $CrouchCeilingDetection.is_colliding()
 	
 	handle_state(input_dir)
-	handle_stamina(delta)
+	#handle_stamina(delta)
 	
 	if dynamic_fov: # This may be changed to an AnimationPlayer
 		update_camera_fov(delta)
