@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bwam0jsaeo1ju" path="res://godot/player.gd" id="1_4flbx"]
 [ext_resource type="Animation" uid="uid://e4tqxkrvqpc8" path="res://Animations/sprint.res" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://cn5opm4gia3c2" path="res://Night/Assets/holding_orphan.png" id="2_kai0q"]
+[ext_resource type="Script" uid="uid://bwu27dpmfmtn1" path="res://tscn/inventory.gd" id="2_nhqjh"]
 [ext_resource type="Texture2D" uid="uid://bc84ileasp71u" path="res://Night/Assets/hand_fixed.png" id="2_wxvsy"]
 [ext_resource type="AudioStream" uid="uid://587xjp0hybnj" path="res://Night/Sounds/eaglaxle-generic-footstep-3-530777.mp3" id="3_2hs0m"]
 [ext_resource type="Animation" uid="uid://dbbhh0wnrjlm0" path="res://Animations/walk.res" id="3_hqtel"]
@@ -288,8 +289,39 @@ _data = {
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_i3pqv"]
 
-[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH", "HAND", "interact_ray", "POPUP") groups=["player", "trappable"]]
+[node name="Character" type="CharacterBody3D" unique_id=737175518 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH", "HAND", "INVENTORY", "interact_ray", "POPUP") groups=["player", "trappable"]]
 script = ExtResource("1_4flbx")
+max_health = null
+current_health = null
+knockback_decay = null
+max_suspicion = null
+max_stamina = null
+stamina_drain = null
+stamina_regen = null
+regen_delay = null
+min_stamina_to_sprint = null
+stamina_recover_threshold = null
+base_speed = null
+sprint_speed = null
+crouch_speed = null
+crouch_friction = null
+acceleration = null
+jump_velocity = null
+weight = null
+max_speed_limit = null
+mouse_sensitivity = null
+air_acceleration = null
+air_max_speed = null
+immobile = null
+base_fov = null
+max_fov = null
+fov_smoothing = null
+max_slide_friction = null
+seconds_to_max_slide_friction = null
+slide_min_speed = null
+slide_speed = null
+slide_bonus = null
+max_slide_bonus = null
 HEAD = NodePath("Head")
 CAMERA = NodePath("Head/Camera3D")
 HEADBOB_ANIMATION = NodePath("animation_holder/HeadBobAnimation")
@@ -297,8 +329,21 @@ JUMP_ANIMATION = NodePath("animation_holder/JumpAnimation")
 CROUCH_ANIMATION = NodePath("animation_holder/CrouchAnimation")
 COLLISION_MESH = NodePath("non_crouch")
 HAND = NodePath("Head/Camera3D/hand")
+INVENTORY = NodePath("inventory")
+throw_force = null
+throw_upward = null
 interact_ray = NodePath("Head/grab_collider")
 POPUP = NodePath("Head/Camera3D/Label")
+max_items = null
+jumping_enabled = null
+motion_smoothing = null
+sprint_enabled = null
+crouch_enabled = null
+dynamic_fov = null
+view_bobbing = null
+jump_animation = null
+pausing_enabled = null
+gravity_enabled = null
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1982454960]
 mesh = SubResource("CapsuleMesh_onrkg")
@@ -312,14 +357,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5092163, 0)
 shape = SubResource("CapsuleShape3D_wf45b")
 disabled = true
 
+[node name="inventory" type="Node3D" parent="." unique_id=51452393 node_paths=PackedStringArray("PLAYER", "interact_ray")]
+script = ExtResource("2_nhqjh")
+PLAYER = NodePath("..")
+throw_force = null
+throw_upward = null
+interact_ray = NodePath("../Head/grab_collider")
+
 [node name="Head" type="Node3D" parent="." unique_id=1913236407]
 
 [node name="grab_collider" type="RayCast3D" parent="Head" unique_id=1840284759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35711646, 0)
 target_position = Vector3(0, 0, -3)
 collision_mask = 14
-
-[node name="grab" type="Area3D" parent="Head" unique_id=794044451]
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1447931148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37655365, -0.52181053)
@@ -381,6 +431,4 @@ root_node = NodePath("../..")
 shape = SubResource("SphereShape3D_i3pqv")
 target_position = Vector3(0, 0.5, 0)
 
-[connection signal="body_entered" from="Head/grab" to="." method="_on_grab_body_entered"]
-[connection signal="body_exited" from="Head/grab" to="." method="_on_grab_body_exited"]
 [connection signal="animation_finished" from="Head/Camera3D/hand" to="." method="_on_hand_animation_finished"]

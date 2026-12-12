@@ -83,15 +83,14 @@ var slide_time: float = 0.0
 @export var CROUCH_ANIMATION : AnimationPlayer
 @export var COLLISION_MESH : CollisionShape3D
 @export var HAND : AnimatedSprite3D
+@export var INVENTORY : Node3D
 
 #endregion
 
 #region ORPHAN INFORMATION
 var can_deposite = false
-@export var throw_force : float = 5.0
-@export var throw_upward : float = 3.0
-signal interact_changed()
-signal money_changed(amount: int, final: int, item_sold: String)
+
+
 var money = 0
 var extracted_orphans = 0
 var max_orphans = 1
@@ -229,106 +228,106 @@ func _physics_process(delta): # Most things happen here.
 
 
 #region Input Handling
-
-func _input(event):
-	if event is InputEventMouseMotion:
-		mouseInput += event.relative
-	if event.is_action_pressed("next_item") and not inventory.is_empty():
-		selected = wrapi(selected + 1, 0, inventory.size())
-		print("holding: ", inventory[selected])
-
-func handle_throw():
-	if Input.is_action_just_pressed("throw") and holding:
-		release_item(throw_force)
-		HAND.play("throwing")
-	elif Input.is_action_just_pressed("drop"):
-		release_item(0.0)
-	
-func handle_grab():
-	interact_changed.emit(false)
-	if not Input.is_action_just_pressed("interact"):
-		return
-	if not interact_ray.is_colliding():
-		return
-	interactable = interact_ray.get_collider()
-	if not is_instance_valid(interactable):
-		return
-	interact_changed.emit(true)
-
-	# doors
-	if interactable.is_in_group("door"):
-		interactable.interact()
-		interactable = null
-		return
-		
-	if interactable.is_in_group("building"):
-		if interactable.stock>0 and carried_amount == 0:
-			carried_product = interactable.product_name
-			carried_amount = interactable.stock
-			interactable.stock = 0
-			print("carrying ", carried_amount, " ", carried_product)
-		else:
-			interactable.interact(self)
-		interactable = null
-		return
-	
-	if interactable.is_in_group("tray") and carried_amount> 0:
-		if interactable.product_name != carried_product:
-			print("wrong tray")
-			return
-		var placed = interactable.add(carried_amount)
-		carried_amount -= placed
-		if carried_amount == 0:
-			carried_product = ""
-		print("placed ", placed, ", still carrying ", carried_amount)
-		interactable = null
-		return
-
-	# car: sell the item you're holding
-	if interactable.is_in_group("deposit") and holding:
-		var item_name = inventory[selected]
-		var temp = ItemDB.REGISTRY[item_name].instantiate()
-		var item_value = temp.value
-		temp.free()  # only needed it to read the value
-		money += item_value
-		money_changed.emit(item_value, money, item_name)
-		remove_selected()
-		interactable = null
-		return
-
-	# pick up an item into the inventory
-	if interactable is Item:
-		if inventory.size() >= max_items:
-			print("inventory full!")
-			return
-		var item_name = interactable.pick_up()
-		inventory.append(item_name)
-		selected = inventory.size() - 1
-		holding = true
-		HAND.play(item_name)
+#
+#func _input(event):
+	#if event is InputEventMouseMotion:
+		#mouseInput += event.relative
+	#if event.is_action_pressed("next_item") and not inventory.is_empty():
+		#selected = wrapi(selected + 1, 0, inventory.size())
+		#print("holding: ", inventory[selected])
+#
+#func handle_throw():
+	#if Input.is_action_just_pressed("throw") and holding:
+		#release_item(throw_force)
+		#HAND.play("throwing")
+	#elif Input.is_action_just_pressed("drop"):
+		#release_item(0.0)
+	#
+#func handle_grab():
+	#interact_changed.emit(false)
+	#if not Input.is_action_just_pressed("interact"):
+		#return
+	#if not interact_ray.is_colliding():
+		#return
+	#interactable = interact_ray.get_collider()
+	#if not is_instance_valid(interactable):
+		#return
+	#interact_changed.emit(true)
+#
+	## doors
+	#if interactable.is_in_group("door"):
+		#interactable.interact()
 		#interactable = null
-
-# removes the selected item from the inventory and fixes up the hand
-func remove_selected():
-	inventory.remove_at(selected)
-	selected = clampi(selected, 0, max(inventory.size() - 1, 0))
-	holding = not inventory.is_empty()
-	HAND.play(inventory[selected] if holding else "idle")
-
-func release_item(launch_speed: float):
-	if inventory.is_empty():
-		return
-	var item_name = inventory[selected]
-	remove_selected()
-	
-	var dir = -HEAD.global_transform.basis.z
-	var item = ItemDB.spawn(item_name, HEAD.global_position+ dir*2.0)
-	if item == null:
-		return
-	if launch_speed > 0:
-		item.velocity = dir*launch_speed + Vector3.UP*throw_upward + velocity
-	else:
-		item.velocity = Vector3.ZERO
+		#return
+		#
+	#if interactable.is_in_group("building"):
+		#if interactable.stock>0 and carried_amount == 0:
+			#carried_product = interactable.product_name
+			#carried_amount = interactable.stock
+			#interactable.stock = 0
+			#print("carrying ", carried_amount, " ", carried_product)
+		#else:
+			#interactable.interact(self)
+		#interactable = null
+		#return
+	#
+	#if interactable.is_in_group("tray") and carried_amount> 0:
+		#if interactable.product_name != carried_product:
+			#print("wrong tray")
+			#return
+		#var placed = interactable.add(carried_amount)
+		#carried_amount -= placed
+		#if carried_amount == 0:
+			#carried_product = ""
+		#print("placed ", placed, ", still carrying ", carried_amount)
+		#interactable = null
+		#return
+#
+	## car: sell the item you're holding
+	#if interactable.is_in_group("deposit") and holding:
+		#var item_name = inventory[selected]
+		#var temp = ItemDB.REGISTRY[item_name].instantiate()
+		#var item_value = temp.value
+		#temp.free()  # only needed it to read the value
+		#money += item_value
+		#money_changed.emit(item_value, money, item_name)
+		#remove_selected()
+		#interactable = null
+		#return
+#
+	## pick up an item into the inventory
+	#if interactable is Item:
+		#if inventory.size() >= max_items:
+			#print("inventory full!")
+			#return
+		#var item_name = interactable.pick_up()
+		#inventory.append(item_name)
+		#selected = inventory.size() - 1
+		#holding = true
+		#HAND.play(item_name)
+		##interactable = null
+#
+## removes the selected item from the inventory and fixes up the hand
+#func remove_selected():
+	#inventory.remove_at(selected)
+	#selected = clampi(selected, 0, max(inventory.size() - 1, 0))
+	#holding = not inventory.is_empty()
+	#HAND.play(inventory[selected] if holding else "idle")
+#
+#func release_item(launch_speed: float):
+	#if inventory.is_empty():
+		#return
+	#var item_name = inventory[selected]
+	#remove_selected()
+	#
+	#var dir = -HEAD.global_transform.basis.z
+	#var item = ItemDB.spawn(item_name, HEAD.global_position+ dir*2.0)
+	#if item == null:
+		#return
+	#if launch_speed > 0:
+		#item.velocity = dir*launch_speed + Vector3.UP*throw_upward + velocity
+	#else:
+		#item.velocity = Vector3.ZERO
 
 
 func use_item():
