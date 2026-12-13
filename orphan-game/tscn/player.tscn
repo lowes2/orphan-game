@@ -7,12 +7,50 @@
 [ext_resource type="Script" uid="uid://dgbhqu7n4k2i6" path="res://tscn/song_player.gd" id="2_udxxx"]
 [ext_resource type="Texture2D" uid="uid://bc84ileasp71u" path="res://Night/Assets/hand/hand_fixed.png" id="2_wxvsy"]
 [ext_resource type="AudioStream" uid="uid://587xjp0hybnj" path="res://Night/Sounds/eaglaxle-generic-footstep-3-530777.mp3" id="3_2hs0m"]
+[ext_resource type="AudioStream" uid="uid://csmsgxe3lsbtb" path="res://Night/Sounds/OSTs/breaking_and_entering_first.mp3" id="3_h6470"]
 [ext_resource type="Animation" uid="uid://dbbhh0wnrjlm0" path="res://Animations/walk.res" id="3_hqtel"]
-[ext_resource type="AudioStream" uid="uid://cumx8yuios4ch" path="res://Night/Sounds/OSTs/B_E_1416.mp3" id="3_t3r7j"]
+[ext_resource type="AudioStream" uid="uid://cyoi6onk6odmx" path="res://Night/Sounds/OSTs/breaking_and_entering_loop.mp3" id="4_88mv1"]
 [ext_resource type="Texture2D" uid="uid://c2ml50rdp10xi" path="res://Night/Assets/throw.png" id="4_kai0q"]
 [ext_resource type="Texture2D" uid="uid://drcjn7b1y4dae" path="res://Night/Assets/hand/hold_pills_correct.png" id="4_wxvsy"]
 [ext_resource type="AudioStream" uid="uid://nu2e7n3w6lwc" path="res://Night/Sounds/freesound_community-land2-43790.mp3" id="5_sweqy"]
 [ext_resource type="Texture2D" uid="uid://dobhqkkchv5ld" path="res://Night/Assets/sliding_grandma.png" id="6_wxvsy"]
+
+[sub_resource type="Animation" id="Animation_t3r7j"]
+resource_name = "breaking and entering"
+length = 206.20000000000002
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioStreamPlayer3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioStreamPlayer3D/song_loop")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(205.76666),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h6470"]
+_data = {
+&"breaking and entering": SubResource("Animation_t3r7j")
+}
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_onrkg"]
 
@@ -305,12 +343,20 @@ MUSIC_PLAYER = NodePath("song_player")
 interact_ray = NodePath("Head/grab_collider")
 POPUP = NodePath("Head/Camera3D/Label")
 
-[node name="song_player" type="Node3D" parent="." unique_id=824478013 node_paths=PackedStringArray("player")]
+[node name="song_player" type="Node3D" parent="." unique_id=824478013 node_paths=PackedStringArray("player", "player_loop", "anim_player")]
 script = ExtResource("2_udxxx")
 player = NodePath("AudioStreamPlayer3D")
+player_loop = NodePath("AudioStreamPlayer3D/song_loop")
+anim_player = NodePath("songLooper")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="song_player" unique_id=1833277454]
-stream = ExtResource("3_t3r7j")
+stream = ExtResource("3_h6470")
+
+[node name="song_loop" type="AudioStreamPlayer3D" parent="song_player/AudioStreamPlayer3D" unique_id=1336853756]
+stream = ExtResource("4_88mv1")
+
+[node name="songLooper" type="AnimationPlayer" parent="song_player" unique_id=669785791]
+libraries/ = SubResource("AnimationLibrary_h6470")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1982454960]
 mesh = SubResource("CapsuleMesh_onrkg")
@@ -396,4 +442,5 @@ root_node = NodePath("../..")
 shape = SubResource("SphereShape3D_i3pqv")
 target_position = Vector3(0, 0.5, 0)
 
+[connection signal="finished" from="song_player/AudioStreamPlayer3D/song_loop" to="song_player" method="_on_song_loop_finished"]
 [connection signal="animation_finished" from="Head/Camera3D/hand" to="." method="_on_hand_animation_finished"]
