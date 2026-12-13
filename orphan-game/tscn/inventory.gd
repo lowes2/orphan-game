@@ -12,6 +12,7 @@ var to_grab : Node3D
 #it will store all of the player's items
 #by default, if there is no item then use "idle".
 var inventory : Array[String] = ["idle","idle","idle"]
+
 signal slot_changed(slot : int, item_name : String)
 #ranges from 0 to inventory length (currently max of 3)
 var selected = 0
@@ -73,7 +74,10 @@ func handle_grab():
 		to_grab.interact()
 		to_grab = null
 		return
-		
+	
+	
+	##i haven't put this code back because idk how it works and i dont want anything to break
+	##also allison the bakery game part uses a diff player and diff world in 2D space
 	#if to_grab.is_in_group("building"):
 		#if to_grab.stock>0 and carried_amount == 0:
 			#carried_product = to_grab.product_name
@@ -112,6 +116,8 @@ func handle_grab():
 
 	# pick up an item into the inventory
 	if to_grab is Item:
+		#get the spot in the inventory we want
+		#if it doens't exist, we can't pick up any more items
 		var loc = inventory.find("idle")
 		if loc == -1:
 			print("inventory full!")
@@ -149,15 +155,23 @@ func release_item(launch_speed: float):
 		item.velocity = Vector3.ZERO
 
 
+
+
 func use_item():
-	if not holding or inventory[selected] == "idle":
+	#cancel function if we aren't holding anything or the item we want to use is blacklisted
+	if not holding or ItemDB.is_blacklisted(inventory[selected]):
+		print("item was blacklisted")
 		return
+	#instantiate the selected item so we can access it's values
+	#if it's an orphan, then we should immediately return
 	var temp = ItemDB.REGISTRY[inventory[selected]].instantiate()
 	if temp.item_name == "orphan":
 		return
 	
+	
+	#set holding to true if we still have another item to hold
 	holding = inventory.find("idle") != -1
-
+	#not entirely sure how to do this but we're gonna say that every item can heal but most just heal for 0
 	PLAYER.heal(temp.heal)
 	print(str("healed for ", temp.heal))
 	temp.free()

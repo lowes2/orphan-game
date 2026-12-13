@@ -6,6 +6,7 @@ const REGISTRY :={
 	"junk": preload("res://tscn/junk.tscn"),
 }
 
+const BLACKLIST := ["orphan", "idle", "junk"]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,6 +19,10 @@ func retrieve(item_name: String):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
+
+#returns true if the item is found on the blacklist.
+func is_blacklisted(item_name : String):
+	return BLACKLIST.find(item_name) != -1
 
 func spawn(item_name: String, pos: Vector3) -> Node3D:
 		if not REGISTRY.has(item_name):

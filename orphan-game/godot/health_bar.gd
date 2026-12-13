@@ -41,9 +41,11 @@ func _on_health_changed(current: int, maximum: int) -> void:
 #add a thing to make it obvious which item you have selected
 func _on_slot_changed(slot : int, item_name : String):
 	if item_name == "idle":
+		#default icon
 		slots[slot].icon = blank
 		return
 	var item_to_add = ItemDB.REGISTRY[item_name].instantiate()
+	#there's a default icon now i thnk
 	slots[slot].icon = item_to_add.get_icon()
 	item_to_add.queue_free()
 
