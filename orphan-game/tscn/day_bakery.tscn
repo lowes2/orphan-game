@@ -1,33 +1,23 @@
-[gd_scene format=3 uid="uid://btaqywhtmnaa7"]
+[gd_scene format=3]
 
-[ext_resource type="PackedScene" uid="uid://bel0o73e0v7yn" path="res://tscn/player.tscn" id="1_lkq7p"]
-[ext_resource type="PackedScene" uid="uid://bo4hluvl7tt7w" path="res://tscn/oven.tscn" id="1_ortxr"]
-[ext_resource type="PackedScene" uid="uid://vurkrc55bpol" path="res://tscn/DAY_tray.tscn" id="3_4isno"]
+[ext_resource type="PackedScene" path="res://tscn/DAY_grandma.tscn" id="1_gma"]
+[ext_resource type="PackedScene" path="res://tscn/DAY_oven.tscn" id="2_oven"]
+[ext_resource type="PackedScene" path="res://tscn/DAY_tray.tscn" id="3_tray"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_qxamt"]
-size = Vector3(20, 1, 20)
+[node name="DAY_bakery" type="Node2D"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_qxamt"]
-size = Vector3(20, 1, 20)
+[node name="Floor" type="ColorRect" parent="."]
+offset_left = -600.0
+offset_top = -400.0
+offset_right = 600.0
+offset_bottom = 400.0
+color = Color(0.36, 0.27, 0.2, 1)
 
-[node name="DAY_bakery" type="Node3D" unique_id=559229378]
+[node name="Oven" parent="." instance=ExtResource("2_oven")]
+position = Vector2(-250, -150)
 
-[node name="Oven" parent="." unique_id=1490186490 instance=ExtResource("1_ortxr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3)
+[node name="Tray" parent="." instance=ExtResource("3_tray")]
+position = Vector2(250, -150)
 
-[node name="Character" parent="." unique_id=737175518 instance=ExtResource("1_lkq7p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-
-[node name="Floor" type="StaticBody3D" parent="." unique_id=668816218]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1835164272]
-shape = SubResource("BoxShape3D_qxamt")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=314972737]
-mesh = SubResource("BoxMesh_qxamt")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1552618036]
-transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 5, 0)
-
-[node name="tray" parent="." unique_id=914538877 instance=ExtResource("3_4isno")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -3)
+[node name="DayGrandma" parent="." instance=ExtResource("1_gma")]
+position = Vector2(0, 150)
