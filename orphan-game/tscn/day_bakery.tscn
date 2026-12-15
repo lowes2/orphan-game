@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ddijv87x60ff7" path="res://godot/day_bakery.gd" id="1_74lfu"]
 [ext_resource type="PackedScene" uid="uid://3hhwr6acthe1" path="res://tscn/DAY_grandma.tscn" id="1_gma"]
 [ext_resource type="PackedScene" path="res://tscn/DAY_oven.tscn" id="2_oven"]
+[ext_resource type="PackedScene" uid="uid://l8resmp3votn" path="res://tscn/DAY_mixer.tscn" id="3_gdq8d"]
 [ext_resource type="PackedScene" uid="uid://tehs1gdse0wk" path="res://tscn/DAY_tray.tscn" id="3_tray"]
 [ext_resource type="Script" uid="uid://ytlpm1jhcqya" path="res://godot/DAY_hud.gd" id="5_eu2mk"]
 
@@ -15,6 +16,14 @@ offset_top = -400.0
 offset_right = 600.0
 offset_bottom = 400.0
 color = Color(0.36, 0.27, 0.2, 1)
+
+[node name="Tray2" parent="." unique_id=2144087518 instance=ExtResource("3_tray")]
+position = Vector2(250, 150)
+product_name = "cookies"
+price = 8
+
+[node name="Mixer" parent="." unique_id=266877836 instance=ExtResource("3_gdq8d")]
+position = Vector2(-250, 150)
 
 [node name="Oven" parent="." unique_id=1053437212 instance=ExtResource("2_oven")]
 position = Vector2(-250, -150)

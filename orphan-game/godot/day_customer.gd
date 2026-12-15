@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var speed := 120.0
-var wants_product := "bread"
+var wants_product := "bread" 
 var wants_amount := 0
 var has_amount := 0
 var owed := 0
@@ -12,6 +12,12 @@ func _ready():
 	wants_amount = randi_range(1, 3)
 	$Patience.start(randf_range(60, 120))
 	$Patience.timeout.connect(func(): state = "leaving")
+	
+	var products = []
+	for b in get_tree().get_nodes_in_group("building"):
+		if b.product_name not in products:
+			products.append(b.product_name)
+	wants_product = products.pick_random()
 
 func _physics_process(delta: float) -> void:
 	$Label.text = "%s %d/%d" % [wants_product, has_amount, wants_amount]

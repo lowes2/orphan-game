@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cyp78bjghj2cm"]
+
+[ext_resource type="PackedScene" uid="uid://k4bnf688je5m" path="res://tscn/DAY_bakery.tscn" id="1_7gf4m"]
+
+[node name="DAY_bakery" unique_id=1550623247 instance=ExtResource("1_7gf4m")]
