@@ -23,6 +23,10 @@ ItemDB="*uid://458aygh3wn2q"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[global_group]
+
+door=""
+
 [input]
 
 backward={

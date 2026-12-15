@@ -1,23 +1,50 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://k4bnf688je5m"]
 
-[ext_resource type="PackedScene" path="res://tscn/DAY_grandma.tscn" id="1_gma"]
+[ext_resource type="Script" uid="uid://ddijv87x60ff7" path="res://godot/day_bakery.gd" id="1_74lfu"]
+[ext_resource type="PackedScene" uid="uid://3hhwr6acthe1" path="res://tscn/DAY_grandma.tscn" id="1_gma"]
 [ext_resource type="PackedScene" path="res://tscn/DAY_oven.tscn" id="2_oven"]
-[ext_resource type="PackedScene" path="res://tscn/DAY_tray.tscn" id="3_tray"]
+[ext_resource type="PackedScene" uid="uid://tehs1gdse0wk" path="res://tscn/DAY_tray.tscn" id="3_tray"]
+[ext_resource type="Script" uid="uid://ytlpm1jhcqya" path="res://godot/DAY_hud.gd" id="5_eu2mk"]
 
-[node name="DAY_bakery" type="Node2D"]
+[node name="DAY_bakery" type="Node2D" unique_id=1550623247]
+script = ExtResource("1_74lfu")
 
-[node name="Floor" type="ColorRect" parent="."]
+[node name="Floor" type="ColorRect" parent="." unique_id=2026386986]
 offset_left = -600.0
 offset_top = -400.0
 offset_right = 600.0
 offset_bottom = 400.0
 color = Color(0.36, 0.27, 0.2, 1)
 
-[node name="Oven" parent="." instance=ExtResource("2_oven")]
+[node name="Oven" parent="." unique_id=1053437212 instance=ExtResource("2_oven")]
 position = Vector2(-250, -150)
 
-[node name="Tray" parent="." instance=ExtResource("3_tray")]
+[node name="Tray" parent="." unique_id=64012105 instance=ExtResource("3_tray")]
 position = Vector2(250, -150)
 
-[node name="DayGrandma" parent="." instance=ExtResource("1_gma")]
+[node name="DayGrandma" parent="." unique_id=68291690 instance=ExtResource("1_gma")]
 position = Vector2(0, 150)
+
+[node name="Door" type="Marker2D" parent="." unique_id=1641462911 groups=["door"]]
+position = Vector2(0, 350)
+
+[node name="Register" type="Marker2D" parent="." unique_id=1090836773 groups=["register"]]
+position = Vector2(0, -50)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=567566066]
+wait_time = 8.0
+autostart = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=129972018]
+script = ExtResource("5_eu2mk")
+
+[node name="MoneyLabel" type="Label" parent="HUD" unique_id=1764306534]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+
+[node name="Prompt" type="Label" parent="HUD" unique_id=1975029029]
+offset_top = 35.0
+offset_right = 40.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 28
