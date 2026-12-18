@@ -5,7 +5,8 @@ var wants_product := "bread"
 var wants_amount := 0
 var has_amount := 0
 var owed := 0
-var state := "shopping"
+var state := "wandering"
+var laps_left := 0
 var target : Node2D = null
 
 func _ready():
@@ -18,12 +19,23 @@ func _ready():
 		if b.product_name not in products:
 			products.append(b.product_name)
 	wants_product = products.pick_random()
+	laps_left = randi_range(2,4)
 
 func _physics_process(delta: float) -> void:
 	$Label.text = "%s %d/%d" % [wants_product, has_amount, wants_amount]
 	match state:
+		"wandering":
+			if target == null or arrived(target):
+				if laps_left <= 0:
+					state = "shopping"
+				else:
+					laps_left -= 1
+					target = get_tree().get_nodes_in_group("waypoint").pick_random()
 		"shopping":
 			target = find_tray()
+			if target == null:
+				laps_left = 1
+				state = "wandering"
 			if target and arrived(target):
 				var got = target.take(wants_amount - has_amount)
 				has_amount += got

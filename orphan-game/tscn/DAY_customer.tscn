@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ow4k5j00uo73"]
 
-[ext_resource type="Script" uid="uid://cbvmmt1rkoqqi" path="res://godot/day_customer.gd" id="1_x78bf"]
+[ext_resource type="Script" uid="uid://cbvmmt1rkoqqi" path="res://godot/day/day_customer.gd" id="1_x78bf"]
 [ext_resource type="Texture2D" uid="uid://w3plts266adm" path="res://icon.svg" id="icon"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qxamt"]

@@ -1,7 +1,9 @@
 extends CharacterBody2D
 
 @export var speed := 200.0
-var money := 0 
+var money:
+	get: return GameState.money
+	set(value): GameState.money = value
 var carried_product := ""
 var carried_amount := 0
 signal money_changed(amount: int, total: int, reason: String)
@@ -17,6 +19,11 @@ func _physics_process(_delta):
 	if Input.is_action_just_pressed("upgrade"):
 		var t = get_nearest_target()
 		if t is Building: t.upgrade(self)
+	if Input.is_action_just_pressed("assign"):
+		var t = get_nearest_target()
+		if t is Building and GameState.orphans >0:
+			t.orphans += 1
+			GameState.orphans -= 1
 		
 func handle_interact(t):
 	if t.is_in_group("building"):
@@ -37,6 +44,9 @@ func handle_interact(t):
 		if carried_amount == 0:
 			carried_product = ""
 		print("placed ", placed, ", still carrying ", carried_amount)
+		return
+	if t.is_in_group("bed"):
+		get_tree().change_scene_to_file("res://tscn/world.tscn")
 		return
 
 func get_nearest_target():

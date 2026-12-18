@@ -23,3 +23,5 @@ func _process(delta: float) -> void:
 		$Prompt.text = "E: collect / work        F: upgrade ($%d) " %t.upgrade_cost
 	elif t is Tray:
 		$Prompt.text = "E: stock tray (%d/%d)" % [t.stock, t.capacity]
+	elif t.is_in_group("bed"):
+		$Prompt.text = "E: sleep (start night)"

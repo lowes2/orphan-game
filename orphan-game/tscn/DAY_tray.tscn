@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://tehs1gdse0wk"]
 
-[ext_resource type="Script" uid="uid://bk6p3kljtogpg" path="res://godot/DAY_tray.gd" id="1_tray"]
+[ext_resource type="Script" uid="uid://bk6p3kljtogpg" path="res://godot/day/DAY_tray.gd" id="1_tray"]
 [ext_resource type="Texture2D" uid="uid://w3plts266adm" path="res://icon.svg" id="icon"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tray"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cbyk0lq45pglk"]
 
 [ext_resource type="Texture2D" uid="uid://w3plts266adm" path="res://icon.svg" id="icon"]
-[ext_resource type="Script" uid="uid://cbvqt2ausbsq0" path="res://godot/building_day.gd" id="1_s27jv"]
+[ext_resource type="Script" uid="uid://cbvqt2ausbsq0" path="res://godot/day/building_day.gd" id="1_s27jv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_idajq"]
 size = Vector2(128, 128)

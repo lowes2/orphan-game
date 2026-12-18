@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 	while progress >= 1.0:
 		progress -= 1.0
 		stock +=1 
-	$Label.text = "%s: %d\nLvl %d" % [product_name, stock, level]
+	$Label.text = "%s: %d\nLvl %d 👶%d" % [product_name, stock, level, orphans]
 	
 func interact(player):
 	# E toggles working

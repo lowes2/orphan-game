@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://1ny6f74o208q"]
+
+[ext_resource type="Texture2D" uid="uid://w3plts266adm" path="res://icon.svg" id="icon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hpple"]
+size = Vector2(128, 80)
+
+[node name="DayBed" type="StaticBody2D" unique_id=247788221 groups=["bed"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=360120391]
+shape = SubResource("RectangleShape2D_hpple")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1776085157]
+modulate = Color(0.75, 0.5, 0.85, 1)
+scale = Vector2(1, 0.625)
+texture = ExtResource("icon")
