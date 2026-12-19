@@ -113,8 +113,6 @@ var holding = false
 var inventory : Array[String] = []
 var selected := 0
 var nearby_items : Array[Item] = []
-var carried_product : String = ""
-var carried_amount := 0
 #endregion
 
 
@@ -184,11 +182,6 @@ func _physics_process(delta): # Most things happen here.
 	if Input.is_action_just_pressed("use_item"):
 		print("using item")
 		INVENTORY.use_item()
-	
-	if Input.is_action_just_pressed("upgrade") and interact_ray.is_colliding():
-		var target = interact_ray.get_collider()
-		if target is Building:
-			target.upgrade(self)
 	
 	handle_jumping()
 	

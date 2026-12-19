@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://3hhwr6acthe1"]
+
+[ext_resource type="Script" uid="uid://c0a0b1ek8k7my" path="res://godot/day/DAY_grandma.gd" id="1_idajq"]
+[ext_resource type="Texture2D" uid="uid://w3plts266adm" path="res://icon.svg" id="icon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yy4tl"]
+radius = 32.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_idajq"]
+radius = 100.0
+
+[node name="DayGrandma" type="CharacterBody2D" unique_id=745416045 groups=["grandma"]]
+script = ExtResource("1_idajq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=344609983]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1484771538]
+shape = SubResource("CircleShape2D_yy4tl")
+
+[node name="Reach" type="Area2D" parent="." unique_id=1282980094]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Reach" unique_id=455211290]
+shape = SubResource("CircleShape2D_idajq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=436206322]

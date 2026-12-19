@@ -1,16 +1,16 @@
 class_name Building
-extends StaticBody3D
+extends StaticBody2D
 
 @export var product_name : String = "bread"
 @export var base_interval : float = 2.0
 @export var upgrade_cost : int = 50
-@export var work_range : float = 2.5
+@export var work_range : float = 160
 
 var level := 1
 var orphans := 0
 var stock := 0
 var progress := 0.0
-var worker : Node3D = null
+var worker : Node2D = null
 
 func get_rate() -> float:
 	var rate = 1.0 / base_interval
@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 	while progress >= 1.0:
 		progress -= 1.0
 		stock +=1 
-	$Label3D.text = "%s: %d\nLvl %d" % [product_name, stock, level]
+	$Label.text = "%s: %d\nLvl %d 👶%d" % [product_name, stock, level, orphans]
 	
 func interact(player):
 	# E toggles working

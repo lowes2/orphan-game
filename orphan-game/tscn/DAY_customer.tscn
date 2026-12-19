@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ow4k5j00uo73"]
+
+[ext_resource type="Script" uid="uid://cbvmmt1rkoqqi" path="res://godot/day/day_customer.gd" id="1_x78bf"]
+[ext_resource type="Texture2D" uid="uid://w3plts266adm" path="res://icon.svg" id="icon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qxamt"]
+radius = 32.0
+
+[node name="DayCustomer" type="CharacterBody2D" unique_id=1509078455]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_x78bf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=414560308]
+modulate = Color(0.4, 0.6, 1, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1529603696]
+shape = SubResource("CircleShape2D_qxamt")
+
+[node name="Label" type="Label" parent="." unique_id=794822246]
+offset_left = -60.0
+offset_top = -70.0
+offset_right = 60.0
+offset_bottom = -40.0
+horizontal_alignment = 1
+
+[node name="Patience" type="Timer" parent="." unique_id=1228238911]
+one_shot = true
