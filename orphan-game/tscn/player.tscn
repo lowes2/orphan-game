@@ -17,7 +17,7 @@
 
 [sub_resource type="Animation" id="Animation_t3r7j"]
 resource_name = "breaking and entering"
-length = 206.20000000000002
+length = 206.2
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true

@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b1jsus5tqsc4k" path="res://tscn/landmine.tscn" id="5_gqbix"]
 [ext_resource type="PackedScene" uid="uid://c735ano08tsrj" path="res://tscn/orphan.tscn" id="6_oysan"]
 [ext_resource type="PackedScene" uid="uid://dcko3clpovx1b" path="res://tscn/car.tscn" id="7_sb2pt"]
-[ext_resource type="Script" uid="uid://1xwkd6qt5dmt" path="res://music_trigger.gd" id="8_05x41"]
+[ext_resource type="PackedScene" uid="uid://cjoj6uwto0ad3" path="res://tscn/music_player.tscn" id="8_bhkyt"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_wf45b"]
 
@@ -37,9 +37,6 @@ data = PackedVector3Array(-5.2611, 2.5152, 0.1453, 5.2611, 2.5152, 0.1453, -5.26
 
 [sub_resource type="BoxMesh" id="BoxMesh_wijl4"]
 size = Vector3(15.797241, 5.7365646, 0.29052734)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_wf45b"]
-size = Vector3(1, 4.4970703, 3.1860352)
 
 [node name="Node3D" type="Node3D" unique_id=1406580196]
 
@@ -135,12 +132,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.214513, 0, -9.977695)
 [node name="car" parent="." unique_id=1917341608 instance=ExtResource("7_sb2pt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5508375, 0.67316055, -3.2803009)
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1002399914]
+[node name="Area3D" parent="." unique_id=940151129 instance=ExtResource("8_bhkyt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.558368, 0, 0)
-script = ExtResource("8_05x41")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=342381948]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9208965, 1.7485352, -0.11645508)
-shape = SubResource("BoxShape3D_wf45b")
-
-[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
