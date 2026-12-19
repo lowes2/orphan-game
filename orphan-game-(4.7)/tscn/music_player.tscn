@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cjoj6uwto0ad3"]
+
+[ext_resource type="Script" uid="uid://1xwkd6qt5dmt" path="res://music_trigger.gd" id="1_fwj4w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wf45b"]
+size = Vector3(9.1987915, 4.4970703, 3.1860352)
+
+[node name="Area3D" type="Area3D" unique_id=940151129]
+script = ExtResource("1_fwj4w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1267282086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3199749, 1.7485352, -0.11645508)
+shape = SubResource("BoxShape3D_wf45b")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,22 @@
+How does collission work, I hear you ask?
+
+Everything that can collide in Godot has a collision MASK and LAYER.
+
+LAYER -> determines if another entity can collide with you
+MASK -> determines if you can collide with another entity.
+
+The ground has a collision layer of 1. Anything that has collision mask 1 will be able
+to collide with the ground, like the player or boxes.
+
+However, the player's hands have a mask of 2 and 3. This means, to them, anything that
+isn't layer 2 or 3 doesn't exist. The hands cannot interact with the ground or props
+because those are on a different layer.
+
+With that in mind, here are the layers/masks we will use for all objects in this game.
+
+
+
+Mask/Layer 1 - World, ground, walls, props, etc.
+Mask/Layer 2 - Player-specific (anything that must interact with the player but NOT the world)
+Mask/Layer 3 - Doors
+Mask/Layer 4 - Interactables

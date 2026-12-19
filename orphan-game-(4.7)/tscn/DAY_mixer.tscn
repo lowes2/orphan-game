@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://l8resmp3votn"]
+
+[ext_resource type="PackedScene" uid="uid://cbyk0lq45pglk" path="res://tscn/DAY_building.tscn" id="1_bld"]
+
+[node name="Mixer" unique_id=266877836 instance=ExtResource("1_bld")]
+product_name = "cookies"
+base_interval = 3.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=490304387]
+modulate = Color(0.85, 0.7, 0.45, 1)

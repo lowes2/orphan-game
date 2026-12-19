@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cbyk0lq45pglk"]
+
+[ext_resource type="Texture2D" uid="uid://w3plts266adm" path="res://icon.svg" id="icon"]
+[ext_resource type="Script" uid="uid://cbvqt2ausbsq0" path="res://godot/day/building_day.gd" id="1_s27jv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_idajq"]
+size = Vector2(128, 128)
+
+[node name="Building" type="StaticBody2D" unique_id=1839327424 groups=["building"]]
+script = ExtResource("1_s27jv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=490304387]
+texture = ExtResource("icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=262398065]
+shape = SubResource("RectangleShape2D_idajq")
+
+[node name="Label" type="Label" parent="." unique_id=1908897266]
+offset_left = -60.0
+offset_top = -115.0
+offset_right = 60.0
+offset_bottom = -70.0
+horizontal_alignment = 1

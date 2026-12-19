@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://d2r6562xq0ae7"]
+
+[ext_resource type="PackedScene" uid="uid://b48xedboul6f1" path="res://test/test_plane.glb" id="1_4q0dl"]
+
+[node name="test_plane" unique_id=865516249 instance=ExtResource("1_4q0dl")]

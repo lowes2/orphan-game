@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://b352bum44ti74"]
+
+[ext_resource type="Script" uid="uid://dq41bi2m2nbpi" path="res://tscn/laser_wall.gd" id="1_lhfot"]
+[ext_resource type="PackedScene" uid="uid://bcep5lkbridm1" path="res://tscn/laser.tscn" id="1_rqwky"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wf45b"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wf45b"]
+size = Vector3(0.32128906, 2.9171143, 0.35009766)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wf45b"]
+size = Vector3(0.2960205, 2.8422241, 0.27563477)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7l05k"]
+size = Vector3(1.9760742, 2.8839111, 0.30273438)
+
+[node name="wall" type="Node3D" unique_id=2110596826 node_paths=PackedStringArray("lasers", "timer")]
+script = ExtResource("1_lhfot")
+lasers = [NodePath("laser"), NodePath("laser2"), NodePath("laser3"), NodePath("laser4"), NodePath("laser5")]
+timer = NodePath("Timer")
+
+[node name="laser" parent="." unique_id=1466476397 instance=ExtResource("1_rqwky")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2760727, 0.9585571, 0.026611328)
+target_position = Vector3(0, -2.5, 0)
+
+[node name="laser2" parent="." unique_id=135826578 instance=ExtResource("1_rqwky")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2629466, 1.5605519, 0.026611328)
+target_position = Vector3(0, -2.5, 0)
+
+[node name="laser3" parent="." unique_id=1091444047 instance=ExtResource("1_rqwky")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2629466, 2.1260388, 0.026611328)
+target_position = Vector3(0, -2.5, 0)
+
+[node name="laser4" parent="." unique_id=869738760 instance=ExtResource("1_rqwky")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2629466, 0.36164212, 0.026611328)
+target_position = Vector3(0, -2.5, 0)
+
+[node name="laser5" parent="." unique_id=1176548665 instance=ExtResource("1_rqwky")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.2629466, -0.23861575, 0.026611328)
+target_position = Vector3(0, -2.5, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1548027567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3991425, 0.9585571, 0.026611328)
+physics_material_override = SubResource("PhysicsMaterial_wf45b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1039989499]
+mesh = SubResource("BoxMesh_wf45b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1065276094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005554199, -0.016937256, -0.004272461)
+shape = SubResource("BoxShape3D_wf45b")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=596100175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0752561, 0.9585571, 0.026611328)
+physics_material_override = SubResource("PhysicsMaterial_wf45b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1075253713]
+mesh = SubResource("BoxMesh_wf45b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1060420746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005554199, -0.016937256, -0.004272461)
+shape = SubResource("BoxShape3D_wf45b")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1024340849]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1942679233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15844727, 0.94195557, 0.033203125)
+shape = SubResource("BoxShape3D_7l05k")
+
+[node name="Timer" type="Timer" parent="." unique_id=1524047448]
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

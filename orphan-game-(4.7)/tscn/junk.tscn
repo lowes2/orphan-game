@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bo53kiw3dngtl"]
+
+[ext_resource type="Script" uid="uid://cf1gcrgd6nb7v" path="res://godot/junk.gd" id="1_l5kd0"]
+[ext_resource type="Texture2D" uid="uid://bm4b3vyyyl15s" path="res://Night/Assets/apple.png" id="2_hvyuo"]
+[ext_resource type="AudioStream" uid="uid://clj6b55m5ruj8" path="res://Night/Sounds/disappear-scream.mp3" id="3_hvyuo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1sb6"]
+atlas = ExtResource("2_hvyuo")
+region = Rect2(0, 0, 2048, 2048)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cb7gq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1sb6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o3gpj"]
+size = Vector3(1, 1.4842529, 1)
+
+[node name="junk" type="CharacterBody3D" unique_id=480233549 groups=["item", "trappable"]]
+collision_layer = 15
+script = ExtResource("1_l5kd0")
+
+[node name="AnimatedSprite3D2" type="AnimatedSprite3D" parent="." unique_id=499211503]
+transform = Transform3D(0.07140982, 0, 0, 0, 0.07140982, 0, 0, 0, 0.07140982, 0.111661255, 0.3192743, 0.00087976456)
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_cb7gq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=503255248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24212646, 0)
+shape = SubResource("BoxShape3D_o3gpj")
+
+[node name="exploded" type="AudioStreamPlayer3D" parent="." unique_id=1579513673]
+stream = ExtResource("3_hvyuo")
+
+[connection signal="finished" from="exploded" to="." method="_on_exploded_finished"]

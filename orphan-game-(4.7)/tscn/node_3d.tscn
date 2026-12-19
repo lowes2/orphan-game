@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bptsddjp3evcw"]
+
+[ext_resource type="Texture2D" uid="uid://biqgaqupywbjs" path="res://Night/Assets/pills_idle.png" id="1_ahbl2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxa1h"]
+atlas = ExtResource("1_ahbl2")
+region = Rect2(0, 0, 2048, 2048)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cb7gq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxa1h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node3D" type="CharacterBody3D" unique_id=480233549]
+
+[node name="AnimatedSprite3D2" type="AnimatedSprite3D" parent="." unique_id=499211503]
+transform = Transform3D(0.18335676, 0, 0, 0, 0.18335676, 0, 0, 0, 0.18335676, 0.111661255, 0.3192743, 0.00087976456)
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_cb7gq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=503255248]

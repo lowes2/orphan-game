@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://byftjhfs5i5cx"]
+
+[ext_resource type="PackedScene" uid="uid://bpv5x1teg1kw3" path="res://test/dead_end.glb" id="1_xdthm"]
+[ext_resource type="PackedScene" uid="uid://c735ano08tsrj" path="res://tscn/orphan.tscn" id="2_w3nss"]
+
+[node name="dead_end" unique_id=1831346990 instance=ExtResource("1_xdthm")]
+
+[node name="orphan" parent="." index="0" unique_id=592597391 instance=ExtResource("2_w3nss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5363941, 0.35097504, 0)

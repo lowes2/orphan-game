@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://bh40gbpncvtm6"]
+
+[ext_resource type="Material" uid="uid://ba36gbmvmp5ac" path="res://ground.tres" id="1_c7s6e"]
+[ext_resource type="PackedScene" uid="uid://fd7gnmfk1d7i" path="res://tscn/door.tscn" id="2_wijl4"]
+[ext_resource type="PackedScene" uid="uid://b352bum44ti74" path="res://tscn/laser_wall.tscn" id="3_71pa8"]
+[ext_resource type="PackedScene" uid="uid://rm5gp8f0v6o6" path="res://tscn/pills.tscn" id="4_05x41"]
+[ext_resource type="PackedScene" uid="uid://b1jsus5tqsc4k" path="res://tscn/landmine.tscn" id="5_gqbix"]
+[ext_resource type="PackedScene" uid="uid://c735ano08tsrj" path="res://tscn/orphan.tscn" id="6_oysan"]
+[ext_resource type="PackedScene" uid="uid://dcko3clpovx1b" path="res://tscn/car.tscn" id="7_sb2pt"]
+[ext_resource type="PackedScene" uid="uid://cjoj6uwto0ad3" path="res://tscn/music_player.tscn" id="8_bhkyt"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wf45b"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wf45b"]
+size = Vector3(15.789734, 5.0304565, 0.29052734)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_e0an3"]
+data = PackedVector3Array(-7.8949, 2.5152, 0.1453, 7.8949, 2.5152, 0.1453, -7.8949, -2.5152, 0.1453, 7.8949, 2.5152, 0.1453, 7.8949, -2.5152, 0.1453, -7.8949, -2.5152, 0.1453, 7.8949, 2.5152, -0.1453, -7.8949, 2.5152, -0.1453, 7.8949, -2.5152, -0.1453, -7.8949, 2.5152, -0.1453, -7.8949, -2.5152, -0.1453, 7.8949, -2.5152, -0.1453, 7.8949, 2.5152, 0.1453, 7.8949, 2.5152, -0.1453, 7.8949, -2.5152, 0.1453, 7.8949, 2.5152, -0.1453, 7.8949, -2.5152, -0.1453, 7.8949, -2.5152, 0.1453, -7.8949, 2.5152, -0.1453, -7.8949, 2.5152, 0.1453, -7.8949, -2.5152, -0.1453, -7.8949, 2.5152, 0.1453, -7.8949, -2.5152, 0.1453, -7.8949, -2.5152, -0.1453, 7.8949, 2.5152, 0.1453, -7.8949, 2.5152, 0.1453, 7.8949, 2.5152, -0.1453, -7.8949, 2.5152, 0.1453, -7.8949, 2.5152, -0.1453, 7.8949, 2.5152, -0.1453, -7.8949, -2.5152, 0.1453, 7.8949, -2.5152, 0.1453, -7.8949, -2.5152, -0.1453, 7.8949, -2.5152, 0.1453, 7.8949, -2.5152, -0.1453, -7.8949, -2.5152, -0.1453)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e0an3"]
+size = Vector3(10.522217, 5.0304565, 0.29052734)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_wijl4"]
+data = PackedVector3Array(-5.2611, 2.5152, 0.1453, 5.2611, 2.5152, 0.1453, -5.2611, -2.5152, 0.1453, 5.2611, 2.5152, 0.1453, 5.2611, -2.5152, 0.1453, -5.2611, -2.5152, 0.1453, 5.2611, 2.5152, -0.1453, -5.2611, 2.5152, -0.1453, 5.2611, -2.5152, -0.1453, -5.2611, 2.5152, -0.1453, -5.2611, -2.5152, -0.1453, 5.2611, -2.5152, -0.1453, 5.2611, 2.5152, 0.1453, 5.2611, 2.5152, -0.1453, 5.2611, -2.5152, 0.1453, 5.2611, 2.5152, -0.1453, 5.2611, -2.5152, -0.1453, 5.2611, -2.5152, 0.1453, -5.2611, 2.5152, -0.1453, -5.2611, 2.5152, 0.1453, -5.2611, -2.5152, -0.1453, -5.2611, 2.5152, 0.1453, -5.2611, -2.5152, 0.1453, -5.2611, -2.5152, -0.1453, 5.2611, 2.5152, 0.1453, -5.2611, 2.5152, 0.1453, 5.2611, 2.5152, -0.1453, -5.2611, 2.5152, 0.1453, -5.2611, 2.5152, -0.1453, 5.2611, 2.5152, -0.1453, -5.2611, -2.5152, 0.1453, 5.2611, -2.5152, 0.1453, -5.2611, -2.5152, -0.1453, 5.2611, -2.5152, 0.1453, 5.2611, -2.5152, -0.1453, -5.2611, -2.5152, -0.1453)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p5pve"]
+size = Vector3(13.803589, 5.0304565, 0.29052734)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_urblq"]
+data = PackedVector3Array(-6.9017997, 2.5152, 0.1453, 6.9017997, 2.5152, 0.1453, -6.9017997, -2.5152, 0.1453, 6.9017997, 2.5152, 0.1453, 6.9017997, -2.5152, 0.1453, -6.9017997, -2.5152, 0.1453, 6.9017997, 2.5152, -0.1453, -6.9017997, 2.5152, -0.1453, 6.9017997, -2.5152, -0.1453, -6.9017997, 2.5152, -0.1453, -6.9017997, -2.5152, -0.1453, 6.9017997, -2.5152, -0.1453, 6.9017997, 2.5152, 0.1453, 6.9017997, 2.5152, -0.1453, 6.9017997, -2.5152, 0.1453, 6.9017997, 2.5152, -0.1453, 6.9017997, -2.5152, -0.1453, 6.9017997, -2.5152, 0.1453, -6.9017997, 2.5152, -0.1453, -6.9017997, 2.5152, 0.1453, -6.9017997, -2.5152, -0.1453, -6.9017997, 2.5152, 0.1453, -6.9017997, -2.5152, 0.1453, -6.9017997, -2.5152, -0.1453, 6.9017997, 2.5152, 0.1453, -6.9017997, 2.5152, 0.1453, 6.9017997, 2.5152, -0.1453, -6.9017997, 2.5152, 0.1453, -6.9017997, 2.5152, -0.1453, 6.9017997, 2.5152, -0.1453, -6.9017997, -2.5152, 0.1453, 6.9017997, -2.5152, 0.1453, -6.9017997, -2.5152, -0.1453, 6.9017997, -2.5152, 0.1453, 6.9017997, -2.5152, -0.1453, -6.9017997, -2.5152, -0.1453)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iw27f"]
+size = Vector3(10.522217, 5.0304565, 0.29052734)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_71pa8"]
+data = PackedVector3Array(-5.2611, 2.5152, 0.1453, 5.2611, 2.5152, 0.1453, -5.2611, -2.5152, 0.1453, 5.2611, 2.5152, 0.1453, 5.2611, -2.5152, 0.1453, -5.2611, -2.5152, 0.1453, 5.2611, 2.5152, -0.1453, -5.2611, 2.5152, -0.1453, 5.2611, -2.5152, -0.1453, -5.2611, 2.5152, -0.1453, -5.2611, -2.5152, -0.1453, 5.2611, -2.5152, -0.1453, 5.2611, 2.5152, 0.1453, 5.2611, 2.5152, -0.1453, 5.2611, -2.5152, 0.1453, 5.2611, 2.5152, -0.1453, 5.2611, -2.5152, -0.1453, 5.2611, -2.5152, 0.1453, -5.2611, 2.5152, -0.1453, -5.2611, 2.5152, 0.1453, -5.2611, -2.5152, -0.1453, -5.2611, 2.5152, 0.1453, -5.2611, -2.5152, 0.1453, -5.2611, -2.5152, -0.1453, 5.2611, 2.5152, 0.1453, -5.2611, 2.5152, 0.1453, 5.2611, 2.5152, -0.1453, -5.2611, 2.5152, 0.1453, -5.2611, 2.5152, -0.1453, 5.2611, 2.5152, -0.1453, -5.2611, -2.5152, 0.1453, 5.2611, -2.5152, 0.1453, -5.2611, -2.5152, -0.1453, 5.2611, -2.5152, 0.1453, 5.2611, -2.5152, -0.1453, -5.2611, -2.5152, -0.1453)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wijl4"]
+size = Vector3(15.797241, 5.7365646, 0.29052734)
+
+[node name="Node3D" type="Node3D" unique_id=1406580196]
+
+[node name="DORE" parent="." unique_id=956324971 instance=ExtResource("2_wijl4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.559402, -4.7683716e-07, 0.03621626)
+
+[node name="floor" type="MeshInstance3D" parent="." unique_id=585585780]
+transform = Transform3D(14.067858, 0, 0, 0, 1, 0, 0, 0, 14.067858, 0, 0, 0)
+mesh = SubResource("PlaneMesh_wf45b")
+surface_material_override/0 = ExtResource("1_c7s6e")
+
+[node name="wall2" type="MeshInstance3D" parent="." unique_id=475184355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.062642, 2.250881, 1.7216413)
+mesh = SubResource("BoxMesh_wf45b")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="wall2" unique_id=629107655]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall2/StaticBody3D2" unique_id=507965038]
+shape = SubResource("ConcavePolygonShape3D_e0an3")
+
+[node name="wall3" type="MeshInstance3D" parent="." unique_id=1819337855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6964006, 2.250881, -1.7276237)
+mesh = SubResource("BoxMesh_e0an3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall3" unique_id=1992116520]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall3/StaticBody3D" unique_id=2008736539]
+shape = SubResource("ConcavePolygonShape3D_wijl4")
+
+[node name="wall5" type="MeshInstance3D" parent="." unique_id=1498804771]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.872044, 2.250881, -5.0298634)
+mesh = SubResource("BoxMesh_p5pve")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall5" unique_id=1392823874]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall5/StaticBody3D" unique_id=1789429575]
+shape = SubResource("ConcavePolygonShape3D_urblq")
+
+[node name="wall6" type="MeshInstance3D" parent="." unique_id=85925174]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4990945, 2.250881, -6.818466)
+mesh = SubResource("BoxMesh_iw27f")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall6" unique_id=1078993122]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall6/StaticBody3D" unique_id=202130984]
+shape = SubResource("ConcavePolygonShape3D_71pa8")
+
+[node name="wall4" type="MeshInstance3D" parent="." unique_id=1341101902]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 4.016616, 4.0978985, -0.036385298)
+mesh = SubResource("BoxMesh_wijl4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall4" unique_id=665198849]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall4/StaticBody3D" unique_id=206619950]
+shape = SubResource("ConcavePolygonShape3D_wijl4")
+
+[node name="wall7" type="MeshInstance3D" parent="." unique_id=33660415]
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, -1.1502428, 4.0978994, -6.0697737)
+mesh = SubResource("BoxMesh_wijl4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall7" unique_id=1815965029]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall7/StaticBody3D" unique_id=1048375276]
+shape = SubResource("ConcavePolygonShape3D_wijl4")
+
+[node name="wall" parent="." unique_id=2110596826 instance=ExtResource("3_71pa8")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.0640993, 0, -0.14749691)
+
+[node name="wall8" parent="." unique_id=305481074 instance=ExtResource("3_71pa8")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.0685055, 0, -0.14749691)
+
+[node name="pills" parent="." unique_id=1749014750 instance=ExtResource("4_05x41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.381956, 0, -3.9765086)
+
+[node name="pills2" parent="." unique_id=348961980 instance=ExtResource("4_05x41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.475219, 0, -2.46701)
+
+[node name="pills3" parent="." unique_id=85076421 instance=ExtResource("4_05x41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9696469, 0, -3.2408018)
+
+[node name="Node3D" parent="." unique_id=1974643259 instance=ExtResource("5_gqbix")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.704792, 0, -6.311755)
+
+[node name="Node3D2" parent="." unique_id=732432145 instance=ExtResource("5_gqbix")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37165225, 2.3841858e-07, -7.1569743)
+
+[node name="Node3D3" parent="." unique_id=1630813477 instance=ExtResource("5_gqbix")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24469554, 0, -3.713694)
+
+[node name="orphan" parent="." unique_id=592597391 instance=ExtResource("6_oysan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.214513, 0, -9.977695)
+
+[node name="car" parent="." unique_id=1917341608 instance=ExtResource("7_sb2pt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5508375, 0.67316055, -3.2803009)
+
+[node name="Area3D" parent="." unique_id=940151129 instance=ExtResource("8_bhkyt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.558368, 0, 0)
