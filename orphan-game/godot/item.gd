@@ -12,6 +12,12 @@ extends CharacterBody3D
 var value = 0
 var heal = 0
 var damage = 0
+#determines if the item can be sold or not
+#equipment is never sellable (like deposited at the car)
+var sellable = true
+#will change to equipment if the item is an equipment (duh)
+var type = "item"
+
 
 @export var icon : Texture2D
 

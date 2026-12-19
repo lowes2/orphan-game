@@ -1,7 +1,6 @@
-extends Node3D
+extends Trap
 
 @export var lasers : Array[RayCast3D] = []
-@export var collider : CollisionShape3D
 @export var push_force : int = 7
 @export var launch_force : int = 0
 #this variable is really abstract because its not connected to a timer or anything 
@@ -14,11 +13,7 @@ var active = true
 @export var fizz : AudioStreamPlayer3D
 @export var anim_player : AnimationPlayer
 
-func _on_area_3d_body_entered(body: Node3D) -> void:
-	
-	if not body.is_in_group("trappable"):
-		return
-	
+func trigger(body):
 	disable_lasers()
 	Particle.create(self, "sparks")
 	#SFX and lasers turning on is all handled in the animation player

@@ -1,16 +1,6 @@
-extends Area3D
+extends Trap
 
-@export var damage : int = 15
-@export var penalty : int = 15
-@export var knockback_strength = 8
-@export var knockback_up = 8
-
-func _on_body_entered(body: Node3D) -> void:
-	#traps should trigger on certain items
-	if not body.is_in_group("trappable"):
-		print("cucked")
-		return
-		
+func trigger(body: Node3D):
 	if body.is_in_group("player"):
 		body.take_damage(damage)
 		body.increase_suspicion(penalty)
@@ -22,4 +12,7 @@ func _on_body_entered(body: Node3D) -> void:
 		body.explode()
 	#particle class my beloved :heart:
 	Particle.create(self, "explosion")
-	queue_free()
+
+func disarm():
+	super()
+	

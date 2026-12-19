@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://byftjhfs5i5cx" path="res://dead_end.tscn" id="13_1tw43"]
 [ext_resource type="PackedScene" uid="uid://d2r6562xq0ae7" path="res://test_plane.tscn" id="13_xyrhu"]
 [ext_resource type="PackedScene" uid="uid://cjoj6uwto0ad3" path="res://tscn/music_player.tscn" id="14_guoh7"]
+[ext_resource type="PackedScene" uid="uid://b33rwlq5d2ejr" path="res://tscn/wire_cutters.tscn" id="16_vunea"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aqk2v"]
 sky_top_color = Color(0.6485144, 0.20964466, 0.11315557, 1)
@@ -48,17 +49,7 @@ volumetric_fog_enabled = true
 item/0/name = "Platform"
 item/0/mesh = SubResource("BoxMesh_tlwt5")
 item/0/mesh_transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0)
-item/0/mesh_cast_shadow = 1
-item/0/shapes = []
-item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/0/navigation_layers = 1
-item/1/name = ""
 item/1/mesh = SubResource("BoxMesh_xyrhu")
-item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/1/mesh_cast_shadow = 1
-item/1/shapes = []
-item/1/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/1/navigation_layers = 1
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_036b0"]
 
@@ -279,3 +270,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.
 
 [node name="wall2" parent="." unique_id=714233198 instance=ExtResource("2_38adb")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.894554, 1.7410221, -15.671342)
+
+[node name="wire_cutters" parent="." unique_id=1504841482 instance=ExtResource("16_vunea")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0410194, 0.7524129, 7.047717)

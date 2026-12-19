@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dugjfuc06bsu5" path="res://godot/landmine.gd" id="1_hgamg"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_hgamg"]
+radius = 2.7650096
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_hgamg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ynndf"]
@@ -12,14 +15,17 @@ emission = Color(1, 0, 0, 1)
 [sub_resource type="CylinderMesh" id="CylinderMesh_1crrs"]
 material = SubResource("StandardMaterial3D_ynndf")
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_hgamg"]
-radius = 2.7650096
-
-[node name="Node3D" type="Area3D" unique_id=1974643259]
+[node name="Node3D" type="Area3D" unique_id=1974643259 node_paths=PackedStringArray("collider")]
+collision_layer = 3
 collision_mask = 15
 script = ExtResource("1_hgamg")
 knockback_strength = 16
 knockback_up = 16
+collider = NodePath("CollisionShape3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1256367885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15400696, 0)
+shape = SubResource("SphereShape3D_hgamg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1400895188]
 transform = Transform3D(1, 0, 0, 0, 0.2120598, 0, 0, 0, 1, 0, 0, 0)
@@ -28,10 +34,6 @@ mesh = SubResource("CylinderMesh_hgamg")
 [node name="light" type="MeshInstance3D" parent="MeshInstance3D" unique_id=2135573953]
 transform = Transform3D(0.3919332, 0, 0, 0, 0.3919332, 0, 0, 0, 0.3919332, 0, 1.1433959, 0)
 mesh = SubResource("CylinderMesh_1crrs")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1256367885]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15400696, 0)
-shape = SubResource("SphereShape3D_hgamg")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1503132026]
 light_color = Color(1, 0, 0, 1)

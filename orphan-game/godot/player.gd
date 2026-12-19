@@ -225,7 +225,9 @@ func _physics_process(delta): # Most things happen here.
 func _input(event):
 	if event is InputEventMouseMotion:
 		mouseInput += event.relative
-
+	#for debugging purposes, replace with something better in the future
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().quit()
 
 
 

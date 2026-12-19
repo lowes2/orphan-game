@@ -379,8 +379,9 @@ interact_ray = NodePath("../Head/grab_collider")
 
 [node name="grab_collider" type="RayCast3D" parent="Head" unique_id=1840284759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35711646, 0)
-target_position = Vector3(0, 0, -3)
+target_position = Vector3(0, 0, -5)
 collision_mask = 14
+collide_with_areas = true
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1447931148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37655365, -0.52181053)

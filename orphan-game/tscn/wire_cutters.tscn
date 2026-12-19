@@ -1,5 +1,30 @@
 [gd_scene format=3 uid="uid://b33rwlq5d2ejr"]
 
-[node name="Node3D" type="Node3D" unique_id=2065643636]
+[ext_resource type="Script" uid="uid://d2hwv38gucgbf" path="res://tscn/wire_cutters.gd" id="1_iqb63"]
+[ext_resource type="Texture2D" uid="uid://dvrsbt8i4s1r5" path="res://Night/Assets/placeholder/images.jpg" id="2_tnmst"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6usu3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tnmst")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qwy6e"]
+radius = 0.809723
+
+[node name="wire_cutters" type="CharacterBody3D" unique_id=1504841482 groups=["item"]]
+collision_layer = 15
+script = ExtResource("1_iqb63")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1149373134]
+transform = Transform3D(0.16537063, 0, 0, 0, 0.15161635, 0, 0, 0, 0.12826683, 0, 0, 0)
+billboard = 1
+sprite_frames = SubResource("SpriteFrames_6usu3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=954468560]
+shape = SubResource("SphereShape3D_qwy6e")

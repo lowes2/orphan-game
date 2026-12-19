@@ -4,6 +4,7 @@ const REGISTRY :={
 	"orphan": preload("res://tscn/orphan.tscn"),
 	"pills": preload("res://tscn/pills.tscn"),
 	"junk": preload("res://tscn/junk.tscn"),
+	"wire cutters": preload("res://tscn/wire_cutters.tscn"),
 }
 
 const BLACKLIST := ["orphan", "idle", "junk"]

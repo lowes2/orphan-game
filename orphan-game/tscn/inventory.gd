@@ -105,8 +105,10 @@ func handle_grab():
 
 	# car: sell the item you're holding
 	if to_grab.is_in_group("deposit") and holding:
-		inventory[selected] == "idle"
+		
+		#idek bro
 		var temp = ItemDB.REGISTRY[inventory[selected]].instantiate()
+		inventory[selected] == "idle"
 		var item_value = temp.value
 		temp.free()  # only needed it to read the value
 		PLAYER.money += item_value
@@ -171,13 +173,30 @@ func use_item():
 	if temp.item_name == "orphan":
 		return
 	
+	if not temp.type == "equipment":
+		
+		print("trying to use 2")
+		#set holding to true if we still have another item to hold
+		holding = inventory.find("idle") != -1
+		#not entirely sure how to do this but we're gonna say that every item can heal but most just heal for 0
+		PLAYER.heal(temp.heal)
+		print(str("healed for ", temp.heal))
+		temp.free()
+		PLAYER.HAND.play("idle")
+			#interactable is set to null wheever we pass something in
+		remove_selected()
+		return
 	
-	#set holding to true if we still have another item to hold
-	holding = inventory.find("idle") != -1
-	#not entirely sure how to do this but we're gonna say that every item can heal but most just heal for 0
-	PLAYER.heal(temp.heal)
-	print(str("healed for ", temp.heal))
-	temp.free()
-	PLAYER.HAND.play("idle")
-		#interactable is set to null wheever we pass something in
-	remove_selected()
+	print("trying to use")
+	#find the trap we want to disarm
+	if not interact_ray.is_colliding():
+		
+		return
+	to_grab = interact_ray.get_collider()
+	if not is_instance_valid(to_grab):
+		print("failedt o disarming")
+		return
+	print(to_grab)
+	if to_grab is Trap:
+		print("disarming")
+		to_grab.disarm()
