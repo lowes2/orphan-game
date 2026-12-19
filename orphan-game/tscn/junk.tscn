@@ -22,7 +22,8 @@ animations = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_o3gpj"]
 size = Vector3(1, 1.4842529, 1)
 
-[node name="junk" type="CharacterBody3D" unique_id=480233549 groups=["trappable"]]
+[node name="junk" type="CharacterBody3D" unique_id=480233549 groups=["item", "trappable"]]
+collision_layer = 15
 script = ExtResource("1_l5kd0")
 
 [node name="AnimatedSprite3D2" type="AnimatedSprite3D" parent="." unique_id=499211503]

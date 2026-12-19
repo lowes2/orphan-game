@@ -21,7 +21,7 @@ sky_top_color = Color(0.6485144, 0.20964466, 0.11315557, 1)
 sky_horizon_color = Color(0.42984474, 0.52046245, 0.57859933, 1)
 sky_cover = ExtResource("1_aqk2v")
 sky_cover_modulate = Color(0.61339027, 0.61339027, 0.61339027, 1)
-sun_curve = 0.09896318
+sun_curve = 0.17230503
 
 [sub_resource type="Sky" id="Sky_tlwt5"]
 sky_material = SubResource("ProceduralSkyMaterial_aqk2v")
@@ -30,9 +30,15 @@ sky_material = SubResource("ProceduralSkyMaterial_aqk2v")
 background_mode = 2
 background_energy_multiplier = 0.5
 sky = SubResource("Sky_tlwt5")
-ambient_light_source = 3
+ambient_light_source = 1
 glow_enabled = true
 glow_bloom = 1.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.25094035, 0.27615562, 0.31397834, 1)
+fog_density = 1.0
+fog_depth_curve = 0.5
+volumetric_fog_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_tlwt5"]
 
@@ -104,11 +110,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.24258, -4.7683716e-07, -0.
 [node name="lasor" parent="." unique_id=2110596826 instance=ExtResource("2_38adb")]
 transform = Transform3D(-0.0039800736, 0, -0.9999921, 0, 1, 0, 0.9999921, 0, -0.0039800736, -18.523407, -1.9073486e-06, 1.158085)
 
+[node name="the sun" type="DirectionalLight3D" parent="." unique_id=784744889]
+transform = Transform3D(1, 0, 0, 0, 0.8901253, 0.4557162, 0, -0.4557162, 0.8901253, 0, 19.789108, 118.350975)
+light_color = Color(0.96016484, 0.88261765, 0.6196795, 1)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=971424904]
 environment = SubResource("Environment_aqk2v")
 
 [node name="player" parent="." unique_id=737175518 instance=ExtResource("1_fj7yv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.044611, 3.072575, -14.847297)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8223381, 3.072575, 10.550176)
 
 [node name="orphan" parent="." unique_id=592597391 instance=ExtResource("5_orph1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.996407, 1.9073486e-06, -4.5292683)
@@ -150,6 +160,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.749912, 0.65679693, -15.04
 [node name="pills3" parent="." unique_id=330438583 instance=ExtResource("7_sdcdd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8106346, -1.8591256, -18.17796)
 
+[node name="junk" parent="." unique_id=480233549 instance=ExtResource("10_sdcdd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.879817, 0.744396, 10.266045)
+
 [node name="flor" type="StaticBody3D" parent="." unique_id=938535083]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="flor" unique_id=2004438526]
@@ -157,14 +170,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.342346, -2.2637577, -1.9522
 shape = SubResource("BoxShape3D_tlwt5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="flor" unique_id=1176194016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017193794, -3.0357864, 0.05428791)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017193794, -0.15885043, 0.05428791)
 mesh = SubResource("PlaneMesh_fj7yv")
 
 [node name="Node3D" parent="flor" unique_id=1406580196 instance=ExtResource("9_7q0dj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 29.703283, 0.04134035, 10.068443)
-
-[node name="junk" parent="flor" unique_id=480233549 instance=ExtResource("10_sdcdd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.879817, 0.744396, 10.266045)
 
 [node name="car" parent="flor" unique_id=1917341608 instance=ExtResource("12_xyrhu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.731789, 1.869236, -16.904604)

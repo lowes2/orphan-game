@@ -24,7 +24,7 @@ animations = [{
 radius = 0.828125
 height = 2.1983643
 
-[node name="orphan" type="CharacterBody3D" unique_id=592597391 groups=["orphan", "trappable"]]
+[node name="orphan" type="CharacterBody3D" unique_id=592597391 groups=["item", "orphan", "trappable"]]
 collision_layer = 12
 script = ExtResource("1_2scb4")
 

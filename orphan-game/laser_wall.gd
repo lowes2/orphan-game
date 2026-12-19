@@ -7,7 +7,7 @@ extends Node3D
 #this variable is really abstract because its not connected to a timer or anything 
 #its lowk just an arbritrary value
 #higher values -> faster recharge time
-@export var recharge_time = 15.0
+@export var recharge_speed = 5.0
 @export var timer : Timer
 var active = true
 @export var hum : AudioStreamPlayer3D
@@ -23,7 +23,7 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	Particle.create(self, "sparks")
 	#SFX and lasers turning on is all handled in the animation player
 	anim_player.play("power_down")
-	anim_player.speed_scale *= (recharge_time / 10)
+	anim_player.speed_scale *= (recharge_speed / 10)
 	if (body.is_in_group("player")):
 		#do damage. lol.
 		body.take_damage(15)

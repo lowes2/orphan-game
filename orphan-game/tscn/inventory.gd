@@ -66,6 +66,7 @@ func handle_grab():
 		return
 	to_grab = interact_ray.get_collider()
 	if not is_instance_valid(to_grab):
+		print(" 2junk")
 		return
 	interact_changed.emit(true)
 
@@ -75,6 +76,7 @@ func handle_grab():
 		to_grab = null
 		return
 	
+	print("junk")
 	
 	##i haven't put this code back because idk how it works and i dont want anything to break
 	##also allison the bakery game part uses a diff player and diff world in 2D space
@@ -119,6 +121,7 @@ func handle_grab():
 		#get the spot in the inventory we want
 		#if it doens't exist, we can't pick up any more items
 		var loc = inventory.find("idle")
+		print("picking up junk")
 		if loc == -1:
 			print("inventory full!")
 			return
