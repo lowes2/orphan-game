@@ -6,9 +6,11 @@ var money:
 	set(value): GameState.money = value
 var carried_product := ""
 var carried_amount := 0
+var can_move := true
 signal money_changed(amount: int, total: int, reason: String)
 
 func _physics_process(_delta):
+	if not can_move: return
 	var dir = Input.get_vector("left", "right", "forward", "backward")
 	velocity = dir*speed
 	move_and_slide()
@@ -16,25 +18,31 @@ func _physics_process(_delta):
 	if Input.is_action_just_pressed("interact"):
 		var t = get_nearest_target()
 		if t: handle_interact(t)
-	if Input.is_action_just_pressed("upgrade"):
-		var t = get_nearest_target()
-		if t is Building: t.upgrade(self)
-	if Input.is_action_just_pressed("assign"):
-		var t = get_nearest_target()
-		if t is Building and GameState.orphans >0:
-			t.orphans += 1
-			GameState.orphans -= 1
+			
+func collect_from(b):
+	if b.stock > 0 and carried_amount == 0:
+		carried_product = b.product_name
+		carried_amount = b.stock
+		b.stock = 0
+
+func assign_to(b):
+	if GameState.orphans > 0:
+		b.orphans += 1
+		GameState.orphans -= 1
 		
 func handle_interact(t):
 	if t.is_in_group("building"):
-		if t.stock>0 and carried_amount == 0:
-			carried_product = t.product_name
-			carried_amount = t.stock
-			t.stock = 0
-			print("carrying ", carried_amount, " ", carried_product)
-		else:
-			t.interact(self)
+		get_tree().get_first_node_in_group("hud").open_menu(t)
 		return
+		
+		#if t.stock>0 and carried_amount == 0:
+			#carried_product = t.product_name
+			#carried_amount = t.stock
+			#t.stock = 0
+			#print("carrying ", carried_amount, " ", carried_product)
+		#else:
+			#t.interact(self)
+		#return
 	if t.is_in_group("tray") and carried_amount > 0:
 		if t.product_name != carried_product:
 			print("wrong tray")
@@ -46,7 +54,7 @@ func handle_interact(t):
 		print("placed ", placed, ", still carrying ", carried_amount)
 		return
 	if t.is_in_group("bed"):
-		get_tree().change_scene_to_file("res://tscn/world.tscn")
+		GameState.start_night()
 		return
 
 func get_nearest_target():
