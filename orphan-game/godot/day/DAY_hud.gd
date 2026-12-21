@@ -38,9 +38,9 @@ func _on_money_changed(amount: int, total:int, reason: String):
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var bakery = get_parent()
-	var secs = int(get_parent().time_left)
-	$TimeLabel.text = "Day %d %d:%02d" % [GameState.day, secs/60, secs%60]
+	#var bakery = get_parent()
+	#var secs = int(get_parent().time_left)
+	#$TimeLabel.text = "Day %d %d:%02d" % [GameState.day, secs/60, secs%60]
 	var t = grandma.get_nearest_target()
 	if t == null:
 		$Prompt.text = ""
