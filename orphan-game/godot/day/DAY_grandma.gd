@@ -1,6 +1,10 @@
 extends CharacterBody2D
 
 @export var speed := 200.0
+@export var refill_time := 3.0
+var orphans := 0
+var refill_progress := 0.0
+
 var money:
 	get: return GameState.money
 	set(value): GameState.money = value
@@ -30,6 +34,11 @@ func assign_to(b):
 		b.orphans += 1
 		GameState.orphans -= 1
 		
+func unassign_from(t):
+	if t.orphans>0:
+		t.orphans-=1
+		GameState.orphans+=1
+		
 func handle_interact(t):
 	if t.is_in_group("building"):
 		get_tree().get_first_node_in_group("hud").open_menu(t)
@@ -58,6 +67,9 @@ func handle_interact(t):
 		return
 	if t.is_in_group("desk"):
 		get_tree().get_first_node_in_group("hud").open_desk()
+		return
+	if t.is_in_group("tray"):
+		get_tree().get_first_node_in_group("hud").open_tray_menu(t)
 		return
 
 func get_nearest_target():

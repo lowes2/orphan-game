@@ -2,6 +2,7 @@ extends CanvasLayer
 
 var grandma
 var current : Building = null
+var current_tray: Tray = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,6 +20,21 @@ func _ready() -> void:
 	d.get_node("Sign").pressed.connect(_on_sign)
 	d.get_node("Send").pressed.connect(_on_send)
 	d.get_node("Close").pressed.connect(func(): $DeskPanel.visible = false; grandma.can_move = true)
+	
+	var tm = $TrayMenu/VBoxContainer
+	tm.get_node("Assign").pressed.connect(func(): grandma.assign_to(current_tray); open_tray_menu(current_tray))
+	tm.get_node("Unassign").pressed.connect(func(): grandma.unassign_from(current_tray); open_tray_menu(current_tray))
+	tm.get_node("Close").pressed.connect(func(): $TrayMenu.visible = false; grandma.can_move = true)
+
+func open_tray_menu(t: Tray):
+	current_tray = t
+	grandma.can_move = false
+	var tm = $TrayMenu/VBoxContainer
+	tm.get_node("Assign").text = "Assign orphan (%d free)" %GameState.orphans
+	tm.get_node("Assign").disabled = GameState.orphans == 0
+	tm.get_node("Unassign").text = "Remove orphan (%d here)" % t.orphans
+	tm.get_node("Unassign").disabled = t.orphans == 0
+	$TrayMenu.visible = true
 
 func open_desk():
 	grandma.can_move = false
@@ -78,8 +94,12 @@ func _process(delta: float) -> void:
 	elif t is Building:
 		$Prompt.text = "E: open menu"
 	elif t is Tray:
-		$Prompt.text = "E: stock tray (%d/%d)" % [t.stock, t.capacity]
+		if grandma.carried_amount > 0:
+			$Prompt.text = "E: stock tray (%d/%d)" % [t.stock, t.capacity]
+		else:
+			$Prompt.text = "E: tray menu"
 	elif t.is_in_group("bed"):
 		$Prompt.text = "E: sleep (start night)"
 	elif t.is_in_group("desk"):
 		$Prompt.text = "E: pay mortage ($%d left)" % GameState.mortage_left
+	
