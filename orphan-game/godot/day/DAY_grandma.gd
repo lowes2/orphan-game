@@ -56,6 +56,9 @@ func handle_interact(t):
 	if t.is_in_group("bed"):
 		GameState.start_night()
 		return
+	if t.is_in_group("desk"):
+		get_tree().get_first_node_in_group("hud").open_desk()
+		return
 
 func get_nearest_target():
 	var bodies = $Reach.get_overlapping_bodies()

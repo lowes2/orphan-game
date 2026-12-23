@@ -3,7 +3,7 @@ extends Node2D
 #@export var day_length := 180.0
 #var time_left :=0.0
 
-const CUSTOMER = preload("res://tscn/DAY_customer.tscn")
+const CUSTOMER = preload("res://tscn/day/DAY_customer.tscn")
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

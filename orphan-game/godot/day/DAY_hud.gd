@@ -14,7 +14,38 @@ func _ready() -> void:
 	m.get_node("Upgrade").pressed.connect(func(): current.upgrade(grandma); open_menu(current))
 	m.get_node("Assign").pressed.connect(func(): grandma.assign_to(current); open_menu(current))
 	m.get_node("Close").pressed.connect(close_menu)
+	
+	var d = $DeskPanel/VBoxContainer
+	d.get_node("Sign").pressed.connect(_on_sign)
+	d.get_node("Send").pressed.connect(_on_send)
+	d.get_node("Close").pressed.connect(func(): $DeskPanel.visible = false; grandma.can_move = true)
 
+func open_desk():
+	grandma.can_move = false
+	var d  = $DeskPanel/VBoxContainer
+	d.get_node("Info").text = "Mortage left: $%d\nYou have: $%d" %[GameState.mortage_left, GameState.money]
+	d.get_node("Amount").text = ""
+	d.get_node("Amount").editable=true
+	d.get_node("Send").disabled = true
+	$DeskPanel.visible = true
+	
+func _on_sign():
+	var txt = $DeskPanel/VBoxContainer/Amount.text
+	if not txt.is_valid_int() or txt.to_int()<=0:
+		return
+	$DeskPanel/VBoxContainer/Amount.editable=false
+	$DeskPanel/VBoxContainer/Send.disabled = false
+	
+func _on_send():
+	var amt = int($DeskPanel/VBoxContainer/Amount.text)
+	amt = min(amt, GameState.money, GameState.mortage_left)
+	GameState.money-=amt
+	GameState.mortage_left -= amt
+	grandma.money_changed.emit(-amt, GameState.money, "mortage")
+	if GameState.mortage_left<= 0:
+		print("ORPHANAGE PURCHASED -- you win!")
+	open_desk()
+	
 func open_menu(b: Building):
 	current = b
 	grandma.can_move = false
@@ -50,3 +81,5 @@ func _process(delta: float) -> void:
 		$Prompt.text = "E: stock tray (%d/%d)" % [t.stock, t.capacity]
 	elif t.is_in_group("bed"):
 		$Prompt.text = "E: sleep (start night)"
+	elif t.is_in_group("desk"):
+		$Prompt.text = "E: pay mortage ($%d left)" % GameState.mortage_left

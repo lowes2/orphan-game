@@ -3,6 +3,7 @@ extends Node
 var money := 0
 var orphans := 3
 var day := 1
+var mortage_left := 5000
 
 const DAY_LENGTH := 180.0
 const NIGHT_LENGTH := 300.0
