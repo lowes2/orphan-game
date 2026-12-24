@@ -23,11 +23,14 @@ func _physics_process(_delta):
 		var t = get_nearest_target()
 		if t: handle_interact(t)
 			
-func collect_from(b):
-	if b.stock > 0 and carried_amount == 0:
-		carried_product = b.product_name
-		carried_amount = b.stock
-		b.stock = 0
+func collect_from(b, amount: int):
+	# can't mix products in your hands
+	if carried_amount > 0 and carried_product != b.product_name:
+		return
+	var n = min(amount, b.stock)
+	carried_product = b.product_name
+	carried_amount += n
+	b.stock -= n
 
 func assign_to(b):
 	if GameState.orphans > 0:

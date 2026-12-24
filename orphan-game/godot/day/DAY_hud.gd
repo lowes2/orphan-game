@@ -11,9 +11,10 @@ func _ready() -> void:
 	$MoneyLabel.text = "$%d" % grandma.money
 	var m = $BuildingMenu/VBoxContainer
 	m.get_node("Work").pressed.connect(func(): current.interact(grandma); close_menu())
-	m.get_node("Collect").pressed.connect(func(): grandma.collect_from(current); close_menu())
+	m.get_node("Collect").pressed.connect(func(): grandma.collect_from(current, int(m.get_node("CollectAmount").value)); close_menu())
 	m.get_node("Upgrade").pressed.connect(func(): current.upgrade(grandma); open_menu(current))
 	m.get_node("Assign").pressed.connect(func(): grandma.assign_to(current); open_menu(current))
+	m.get_node("Unassign").pressed.connect(func(): grandma.unassign_from(current); open_menu(current))
 	m.get_node("Close").pressed.connect(close_menu)
 	
 	var d = $DeskPanel/VBoxContainer
@@ -66,7 +67,13 @@ func open_menu(b: Building):
 	current = b
 	grandma.can_move = false
 	var m = $BuildingMenu/VBoxContainer
-	m.get_node("Collect").disabled = b.stock == 0 or grandma.carried_amount > 0
+	var wrong_product = grandma.carried_amount > 0 and grandma.carried_product != b.product_name
+	m.get_node("Collect").disabled = b.stock == 0 or wrong_product
+	m.get_node("CollectAmount").max_value = max(b.stock, 1)
+	m.get_node("CollectAmount").value = b.stock
+	m.get_node("CollectAmount").editable = b.stock > 0 and not wrong_product
+	m.get_node("Unassign").text = "Remove orphan (%d here)" % b.orphans
+	m.get_node("Unassign").disabled = b.orphans == 0
 	m.get_node("Upgrade").text = "Upgrade ($%d)" % b.upgrade_cost
 	m.get_node("Upgrade").disabled = GameState.money < b.upgrade_cost
 	m.get_node("Assign").text = "Assign orphan (%d left)" % GameState.orphans

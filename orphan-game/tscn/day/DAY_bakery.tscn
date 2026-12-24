@@ -147,6 +147,12 @@ layout_mode = 2
 layout_mode = 2
 text = "Work (10x speed)"
 
+[node name="CollectAmount" type="SpinBox" parent="HUD/BuildingMenu/VBoxContainer"]
+layout_mode = 2
+min_value = 1.0
+value = 1.0
+prefix = "Take"
+
 [node name="Collect" type="Button" parent="HUD/BuildingMenu/VBoxContainer" unique_id=1353328439]
 layout_mode = 2
 text = "Collect"
@@ -158,6 +164,10 @@ text = "Upgrade"
 [node name="Assign" type="Button" parent="HUD/BuildingMenu/VBoxContainer" unique_id=6053517]
 layout_mode = 2
 text = "Assign orphan"
+
+[node name="Unassign" type="Button" parent="HUD/BuildingMenu/VBoxContainer"]
+layout_mode = 2
+text = "Remove orphan"
 
 [node name="Close" type="Button" parent="HUD/BuildingMenu/VBoxContainer" unique_id=371824339]
 layout_mode = 2
@@ -188,6 +198,7 @@ layout_mode = 2
 
 [node name="Close" type="Button" parent="HUD/TrayMenu/VBoxContainer" unique_id=758514207]
 layout_mode = 2
+text = "Close"
 
 [node name="Walls" type="Node2D" parent="." unique_id=1974625786]
 
