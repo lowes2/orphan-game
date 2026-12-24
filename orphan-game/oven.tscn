@@ -1,5 +1,5 @@
 [gd_scene format=3 uid="uid://cjiwdrpdb0u6h"]
 
-[ext_resource type="PackedScene" uid="uid://cbyk0lq45pglk" path="res://tscn/DAY_building.tscn" id="1_22qub"]
+[ext_resource type="PackedScene" uid="uid://cbyk0lq45pglk" path="res://tscn/day/DAY_building.tscn" id="1_22qub"]
 
 [node name="Building" unique_id=1839327424 instance=ExtResource("1_22qub")]

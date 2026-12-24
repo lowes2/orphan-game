@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://jxlg4cajs8f1"]
+
+[ext_resource type="Script" uid="uid://bw2agqrm4sxdr" path="res://godot/day/win.gd" id="1_nnlgl"]
+
+[node name="Win" type="Control" unique_id=877021988]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nnlgl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=538243493]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.94797736, 0.6314072, 0.7269407, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1098069008]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -31.0
+offset_right = 4.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=710653463]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stats" type="Label" parent="VBoxContainer" unique_id=781500479]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Again" type="Button" parent="VBoxContainer" unique_id=93387597]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Play Again"

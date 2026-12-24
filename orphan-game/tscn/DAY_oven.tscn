@@ -1,6 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="PackedScene" path="res://tscn/DAY_building.tscn" id="1_bld"]
-
-[node name="Oven" instance=ExtResource("1_bld")]
-product_name = "bread"

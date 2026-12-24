@@ -167,6 +167,13 @@ func _ready():
 	initialize_animations()
 	enter_normal_state()
 	current_stamina=max_stamina
+	
+	current_health = GameState.health
+	max_stamina += GameState.packed_food * 30
+	if GameState.has_upgrade("asthma"): max_stamina += 50
+	current_stamina = max_stamina
+	GameState.packed_food = 0
+	
 
 func _physics_process(delta): # Most things happen here.
 	HEAD.rotation_degrees.x = clampf(HEAD.rotation_degrees.x, -89.0, 89.0)
@@ -225,12 +232,12 @@ func _physics_process(delta): # Most things happen here.
 func _input(event):
 	if event is InputEventMouseMotion:
 		mouseInput += event.relative
-	#for debugging purposes, replace with something better in the future
+
+func _unhandled_input(event):
 	if event.is_action_pressed("ui_cancel"):
-		get_tree().quit()
-
-
-
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event is InputEventMouseButton and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		
 func handle_jumping():
 	if jumping_enabled:
@@ -290,7 +297,6 @@ func handle_head_rotation():
 	HEAD.rotation_degrees.x -= mouseInput.y * mouse_sensitivity
 		
 	mouseInput = Vector2(0,0)
-
 
 #endregion
 

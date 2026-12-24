@@ -1,0 +1,404 @@
+[gd_scene format=3 uid="uid://cjs1pf0ou8mq5"]
+
+[ext_resource type="Script" uid="uid://ddijv87x60ff7" path="res://godot/day/day_bakery.gd" id="1_74lfu"]
+[ext_resource type="PackedScene" uid="uid://3hhwr6acthe1" path="res://tscn/day/DAY_grandma.tscn" id="1_gma"]
+[ext_resource type="PackedScene" path="res://tscn/day/DAY_oven.tscn" id="2_oven"]
+[ext_resource type="PackedScene" uid="uid://l8resmp3votn" path="res://tscn/day/DAY_mixer.tscn" id="3_gdq8d"]
+[ext_resource type="PackedScene" uid="uid://tehs1gdse0wk" path="res://tscn/day/DAY_tray.tscn" id="3_tray"]
+[ext_resource type="Script" uid="uid://ytlpm1jhcqya" path="res://godot/day/DAY_hud.gd" id="5_eu2mk"]
+[ext_resource type="PackedScene" uid="uid://1ny6f74o208q" path="res://tscn/day/DAY_bed.tscn" id="6_bed"]
+[ext_resource type="PackedScene" path="res://tscn/day/DAY_stairs.tscn" id="20_stairs"]
+[ext_resource type="PackedScene" path="res://tscn/day/DAY_station.tscn" id="21_station"]
+[ext_resource type="PackedScene" uid="uid://b4srbsed0lk0t" path="res://tscn/day/DAY_desk.tscn" id="8_hpple"]
+
+[sub_resource type="RectangleShape2D" id="Shape_WallTop"]
+size = Vector2(1220, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_WallBottom"]
+size = Vector2(1220, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_WallLeft"]
+size = Vector2(20, 820)
+
+[sub_resource type="RectangleShape2D" id="Shape_WallRight"]
+size = Vector2(20, 820)
+
+[sub_resource type="RectangleShape2D" id="Shape_DividerLeft"]
+size = Vector2(450, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_DividerRight"]
+size = Vector2(450, 20)
+
+[node name="DAY_bakery" type="Node2D" unique_id=1550623247]
+script = ExtResource("1_74lfu")
+
+[node name="Marker2D4" type="Marker2D" parent="." unique_id=1854317754 groups=["waypoint"]]
+position = Vector2(-150, 120)
+
+[node name="Marker2D3" type="Marker2D" parent="." unique_id=1449882497 groups=["waypoint"]]
+position = Vector2(150, 120)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=356971385 groups=["waypoint"]]
+position = Vector2(150, 300)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=1502109729 groups=["waypoint"]]
+position = Vector2(-150, 300)
+
+[node name="Floor" type="ColorRect" parent="." unique_id=2026386986]
+offset_left = -600.0
+offset_top = -400.0
+offset_right = 600.0
+offset_bottom = 400.0
+color = Color(0.36, 0.27, 0.2, 1)
+
+[node name="Tray2" parent="." unique_id=2144087518 instance=ExtResource("3_tray")]
+position = Vector2(350, 200)
+product_name = "cookies"
+price = 8
+
+[node name="Mixer" parent="." unique_id=266877836 instance=ExtResource("3_gdq8d")]
+position = Vector2(-100, -250)
+
+[node name="Oven" parent="." unique_id=1053437212 instance=ExtResource("2_oven")]
+position = Vector2(-350, -250)
+
+[node name="Tray" parent="." unique_id=64012105 instance=ExtResource("3_tray")]
+position = Vector2(-350, 200)
+
+[node name="DayGrandma" parent="." unique_id=68291690 instance=ExtResource("1_gma")]
+position = Vector2(0, 280)
+
+[node name="Door" type="Marker2D" parent="." unique_id=1641462911 groups=["door"]]
+position = Vector2(0, 380)
+
+[node name="Register" type="Marker2D" parent="." unique_id=1090836773 groups=["register"]]
+position = Vector2(0, 200)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=567566066]
+wait_time = 8.0
+autostart = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=129972018 groups=["hud"]]
+script = ExtResource("5_eu2mk")
+
+[node name="DeskPanel" type="PanelContainer" parent="HUD" unique_id=1175955005]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.5
+offset_top = -81.5
+offset_right = 34.5
+offset_bottom = 81.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/DeskPanel" unique_id=894965697]
+layout_mode = 2
+
+[node name="Info" type="Label" parent="HUD/DeskPanel/VBoxContainer" unique_id=1708249820]
+layout_mode = 2
+
+[node name="Amount" type="LineEdit" parent="HUD/DeskPanel/VBoxContainer" unique_id=887051610]
+layout_mode = 2
+placeholder_text = "Amount $"
+
+[node name="Sign" type="Button" parent="HUD/DeskPanel/VBoxContainer" unique_id=1682380669]
+layout_mode = 2
+text = "SIGN"
+
+[node name="Send" type="Button" parent="HUD/DeskPanel/VBoxContainer" unique_id=1577036878]
+layout_mode = 2
+text = "SEND"
+
+[node name="Close" type="Button" parent="HUD/DeskPanel/VBoxContainer" unique_id=973700317]
+layout_mode = 2
+text = "Close"
+
+[node name="MoneyLabel" type="Label" parent="HUD" unique_id=1764306534]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+
+[node name="Prompt" type="Label" parent="HUD" unique_id=1975029029]
+offset_top = 35.0
+offset_right = 40.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 28
+
+[node name="BuildingMenu" type="PanelContainer" parent="HUD" unique_id=1794809731]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -120.0
+offset_right = 140.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/BuildingMenu" unique_id=1435439142]
+layout_mode = 2
+
+[node name="Work" type="Button" parent="HUD/BuildingMenu/VBoxContainer" unique_id=1308344704]
+layout_mode = 2
+text = "Work (10x speed)"
+
+[node name="CollectAmount" type="SpinBox" parent="HUD/BuildingMenu/VBoxContainer" unique_id=1125086594]
+layout_mode = 2
+min_value = 1.0
+value = 1.0
+prefix = "Take"
+
+[node name="Collect" type="Button" parent="HUD/BuildingMenu/VBoxContainer" unique_id=1353328439]
+layout_mode = 2
+text = "Collect"
+
+[node name="Upgrade" type="Button" parent="HUD/BuildingMenu/VBoxContainer" unique_id=1669875562]
+layout_mode = 2
+text = "Upgrade"
+
+[node name="Assign" type="Button" parent="HUD/BuildingMenu/VBoxContainer" unique_id=6053517]
+layout_mode = 2
+text = "Assign orphan"
+
+[node name="Unassign" type="Button" parent="HUD/BuildingMenu/VBoxContainer" unique_id=1300284504]
+layout_mode = 2
+text = "Remove orphan"
+
+[node name="Close" type="Button" parent="HUD/BuildingMenu/VBoxContainer" unique_id=371824339]
+layout_mode = 2
+text = "Close"
+
+[node name="TrayMenu" type="PanelContainer" parent="HUD" unique_id=440392832]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/TrayMenu" unique_id=1130033155]
+layout_mode = 2
+
+[node name="Assign" type="Button" parent="HUD/TrayMenu/VBoxContainer" unique_id=93134137]
+layout_mode = 2
+
+[node name="Unassign" type="Button" parent="HUD/TrayMenu/VBoxContainer" unique_id=679456850]
+layout_mode = 2
+
+[node name="Eat" type="Button" parent="HUD/TrayMenu/VBoxContainer"]
+layout_mode = 2
+text = "Eat"
+
+[node name="Pack" type="Button" parent="HUD/TrayMenu/VBoxContainer"]
+layout_mode = 2
+text = "Pack"
+
+[node name="Close" type="Button" parent="HUD/TrayMenu/VBoxContainer" unique_id=758514207]
+layout_mode = 2
+text = "Close"
+
+[node name="StationPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="List" type="VBoxContainer" parent="HUD/StationPanel"]
+layout_mode = 2
+
+[node name="Walls" type="Node2D" parent="." unique_id=1974625786]
+
+[node name="WallTop" type="StaticBody2D" parent="Walls" unique_id=1355553084]
+position = Vector2(0, -400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop" unique_id=2122120739]
+shape = SubResource("Shape_WallTop")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallTop" unique_id=565160079]
+offset_left = -610.0
+offset_top = -10.0
+offset_right = 610.0
+offset_bottom = 10.0
+color = Color(0.2, 0.15, 0.12, 1)
+
+[node name="WallBottom" type="StaticBody2D" parent="Walls" unique_id=303382093]
+position = Vector2(0, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom" unique_id=1158672425]
+shape = SubResource("Shape_WallBottom")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallBottom" unique_id=1682311041]
+offset_left = -610.0
+offset_top = -10.0
+offset_right = 610.0
+offset_bottom = 10.0
+color = Color(0.2, 0.15, 0.12, 1)
+
+[node name="WallLeft" type="StaticBody2D" parent="Walls" unique_id=778559286]
+position = Vector2(-600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft" unique_id=171474850]
+shape = SubResource("Shape_WallLeft")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallLeft" unique_id=1571721443]
+offset_left = -10.0
+offset_top = -410.0
+offset_right = 10.0
+offset_bottom = 410.0
+color = Color(0.2, 0.15, 0.12, 1)
+
+[node name="WallRight" type="StaticBody2D" parent="Walls" unique_id=1282316906]
+position = Vector2(600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight" unique_id=687992058]
+shape = SubResource("Shape_WallRight")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallRight" unique_id=1574768792]
+offset_left = -10.0
+offset_top = -410.0
+offset_right = 10.0
+offset_bottom = 410.0
+color = Color(0.2, 0.15, 0.12, 1)
+
+[node name="DividerLeft" type="StaticBody2D" parent="Walls" unique_id=299018326]
+position = Vector2(-375, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/DividerLeft" unique_id=1310753093]
+shape = SubResource("Shape_DividerLeft")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/DividerLeft" unique_id=505636190]
+offset_left = -225.0
+offset_top = -10.0
+offset_right = 225.0
+offset_bottom = 10.0
+color = Color(0.2, 0.15, 0.12, 1)
+
+[node name="DividerRight" type="StaticBody2D" parent="Walls" unique_id=515330095]
+position = Vector2(375, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/DividerRight" unique_id=607605851]
+shape = SubResource("Shape_DividerRight")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/DividerRight" unique_id=731843569]
+offset_left = -225.0
+offset_top = -10.0
+offset_right = 225.0
+offset_bottom = 10.0
+color = Color(0.2, 0.15, 0.12, 1)
+
+[node name="DownArrive" type="Marker2D" parent="."]
+position = Vector2(380, -150)
+
+[node name="StairsUp" parent="." node_paths=PackedStringArray("target") instance=ExtResource("20_stairs")]
+position = Vector2(500, -150)
+target = NodePath("../2ndFloor/UpArrive")
+
+[node name="2ndFloor" type="Node2D" parent="."]
+position = Vector2(0, -1200)
+
+[node name="Floor" type="ColorRect" parent="2ndFloor"]
+offset_left = -600.0
+offset_top = -400.0
+offset_right = 600.0
+offset_bottom = 400.0
+color = Color(0.3, 0.24, 0.3, 1)
+
+[node name="Walls" type="Node2D" parent="2ndFloor"]
+
+[node name="WallTop" type="StaticBody2D" parent="2ndFloor/Walls"]
+position = Vector2(0, -400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="2ndFloor/Walls/WallTop"]
+shape = SubResource("Shape_WallTop")
+
+[node name="ColorRect" type="ColorRect" parent="2ndFloor/Walls/WallTop"]
+offset_left = -610.0
+offset_top = -10.0
+offset_right = 610.0
+offset_bottom = 10.0
+color = Color(0.2, 0.15, 0.12, 1)
+
+[node name="WallBottom" type="StaticBody2D" parent="2ndFloor/Walls"]
+position = Vector2(0, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="2ndFloor/Walls/WallBottom"]
+shape = SubResource("Shape_WallBottom")
+
+[node name="ColorRect" type="ColorRect" parent="2ndFloor/Walls/WallBottom"]
+offset_left = -610.0
+offset_top = -10.0
+offset_right = 610.0
+offset_bottom = 10.0
+color = Color(0.2, 0.15, 0.12, 1)
+
+[node name="WallLeft" type="StaticBody2D" parent="2ndFloor/Walls"]
+position = Vector2(-600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="2ndFloor/Walls/WallLeft"]
+shape = SubResource("Shape_WallLeft")
+
+[node name="ColorRect" type="ColorRect" parent="2ndFloor/Walls/WallLeft"]
+offset_left = -10.0
+offset_top = -410.0
+offset_right = 10.0
+offset_bottom = 410.0
+color = Color(0.2, 0.15, 0.12, 1)
+
+[node name="WallRight" type="StaticBody2D" parent="2ndFloor/Walls"]
+position = Vector2(600, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="2ndFloor/Walls/WallRight"]
+shape = SubResource("Shape_WallRight")
+
+[node name="ColorRect" type="ColorRect" parent="2ndFloor/Walls/WallRight"]
+offset_left = -10.0
+offset_top = -410.0
+offset_right = 10.0
+offset_bottom = 410.0
+color = Color(0.2, 0.15, 0.12, 1)
+
+[node name="UpArrive" type="Marker2D" parent="2ndFloor"]
+position = Vector2(330, 250)
+
+[node name="StairsDown" parent="2ndFloor" node_paths=PackedStringArray("target") instance=ExtResource("20_stairs")]
+position = Vector2(470, 250)
+target = NodePath("../../DownArrive")
+
+[node name="DayBed" parent="2ndFloor" instance=ExtResource("6_bed")]
+position = Vector2(400, -280)
+
+[node name="DayDesk" parent="2ndFloor" instance=ExtResource("8_hpple")]
+position = Vector2(150, -280)
+
+[node name="Library" parent="2ndFloor" instance=ExtResource("21_station")]
+position = Vector2(-400, -250)
+kind = "library"
+
+[node name="Computer" parent="2ndFloor" instance=ExtResource("21_station")]
+position = Vector2(-150, -250)
+kind = "computer"
+
+[node name="CrystalBall" parent="2ndFloor" instance=ExtResource("21_station")]
+position = Vector2(-400, 150)
+kind = "crystal"
