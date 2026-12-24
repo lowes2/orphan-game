@@ -127,16 +127,52 @@ func spawn_room_node(top_left: Vector2i, size: int, room_name, String, incoming_
 	var mesh_instance = MeshInstance3D.new()
 	var box = BoxMesh.new()
 
-	#scales off size (JANE! you're early, your life's work is dirtied by the FOOLS! who adore you)
+	#scales off size
 	box.size = Vector3(size * cell_size, 3.0, size * cell_size)
-	#not done
+	mesh_instance.mesh = box
+	mech_instance.name = room_name
+
+	var center_x = (top_left.x + (size / 2.0)) * cell_size
+	var center_y = (top_left.y + (size / 2.0)) * cell_size
+
+	mesh_instance.global_position = Vector3(center_x, 1.5, center_z)
+	add_child(mesh_instance)
 
 func gen_exit_nodes(top_left: Vector2i, size: int, incoming_dir: Vector2i) -> void
-	#gen it boy
+	
+	var half = size/2
+	var pot_exits = []
+
+	if size == SIZE_SMALL:
+		pot_exits = [
+				{"pos": top_left + Vector2i(0, -1), "dir": Vector2i(0, -1)}
+				{"pos": top_left + Vector2i(0, 1), "dir": Vector2i(0, 1)}
+				{"pos": top_left + Vector2i(-1, 0), "dir": Vector2i(-1, 0)}
+				{"pos": top_left + Vector2i(1, 0), "dir": Vector2i(1, 0)}
+		]
+	else:
+		var center_top = top_left + Vector2i(half, 0)
+		var center_bottom = top_left + Vector2i(half, size-1)
+		var center_left = top_left + Vector2i(0, half)
+		var center_right = top_left + Vector2i(size-1, half)
+
+		potential_exits = [
+			{"pos": center_top + Vector2i(0, -1), "dir": Vector2i(0, -1)}
+			{"pos": center_bottom + Vector2i(0, 1), "dir": Vector2i(0, 1)}
+			{"pos": center_left + Vector2i(-1, 0), "dir": Vector2i(-1, 0)}
+			{"pos": center_right + Vector2i(1, 0), "dir": Vector2i(1, 0)}
+		]
+		
+	for i in pot_exits:
+		if i["dir"] != -incoming_dirand is_in_bounds(i["pos"]):
+			if not grid[i["pos"].x][i["pos"].y]:
+				add_node(i["pos"], i["dir"])
 
 func add_node(pos: Vector2i, dir: Vector2i) -> void:
-	#i cant say add it boy cause hashtag add is some rgb thing but add it boy
+	var node = GenerationNode.new()
+	node.pos = pos
+	node.entry_dir = dir
+	activeNodes.append(node)
 
 func is_in_bounds(p: Vector2i) -> bool:
-	#is it in... wait i can actually do this rn its easy as hell
 	return p.x >= 0 and p.x < gridSize and p.y >= 0 and p.y < gridSize
