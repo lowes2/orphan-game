@@ -23,10 +23,22 @@ signal interact_changed()
 signal money_changed(amount: int, final: int, item_sold: String)
 
 func _ready():
-	for i in GameState.equipment.size():
-		inventory[i] = GameState.equipmenet[i]
+	# bring the equipment bought at the Computer into the purse
+	var gear = GameState.equipment.duplicate()
+	if GameState.next_modifier == "Uphill Walk":
+		gear = gear.slice(0, 1)          # doc: only the first item
+	for i in gear.size():
+		inventory[i] = gear[i]
 	GameState.equipment.clear()
-	
+	holding = inventory[selected] != "idle"
+	# wait one frame so the HUD has connected to slot_changed first
+	call_deferred("refresh_slots")
+
+func refresh_slots():
+	for i in inventory.size():
+		slot_changed.emit(i, inventory[i])
+	update_hand()
+
 func _process(_delta: float):
 	handle_grab()
 	handle_throw()
@@ -35,6 +47,7 @@ func _input(event):
 	if event.is_action_pressed("next_item") and not inventory.is_empty():
 		selected = wrapi(selected + 1, 0, inventory.size())
 		print("holding: ", inventory[selected])
+		update_hand()
 	#is there an easier way to do ts
 	if event.is_action_pressed("item 1"):
 		print("switching to item 1")
@@ -118,6 +131,10 @@ func handle_grab():
 		temp.free()  # only needed it to read the value
 		PLAYER.money += item_value
 		money_changed.emit(item_value, PLAYER.money, inventory[selected])
+		
+		if inventory[selected] == "orphan":
+			GameState.orphans +=1
+		
 		remove_selected()
 		to_grab = null
 		holding = true
@@ -201,7 +218,13 @@ func use_item():
 	if not is_instance_valid(to_grab):
 		print("failedt o disarming")
 		return
+	
+	if temp.has_method("use_on") and temp.use_on(to_grab, PLAYER):
+		temp.free()
+		return
+
 	print(to_grab)
 	if to_grab is Trap:
 		print("disarming")
 		to_grab.disarm()
+	

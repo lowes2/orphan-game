@@ -21,10 +21,18 @@ const UPGRADES := [
 	{"id": "heating_pad", "name": "Heating Pad (stamina regen)", "cost":150, "needs": "bone_lube" },
 	{"id": "asthma", "name": "Asthma Medication (+stamina)", "cost": 200, "needs": "heating_pad" },
 	{"id": "belt", "name": "Utility Belt (+1 item slot)", "cost": 250, "needs": "" },
+	{"id": "iron_knees", "name": "Iron Knees (slide)", "cost": 150, "needs": ""},
+	{"id": "jet_knees", "name": "Jet Knees (higher jump)", "cost": 300, "needs": "iron_knees"},
+	{"id": "plant", "name": "Suspicious Plant (+1 min night)", "cost":200, "needs":""},
+	{"id": "powder", "name": "Suspicious Powder (+2 min night)", "cost": 400, "needs":"plant"}
 ]
 var owned := []
 
-const SHOP := {"pills": 20, "wire cutters": 60}
+const SHOP := {"pills": 20, "wire cutters": 60, "brass knuckles": 80}
+const KNUCKLE_NAMES := ["", "Brass", "Silver", "Gold"]
+const KNUCKLE_COSTS := [0, 0, 150, 300]
+var knuckle_tier := 1
+
 var equipment := []
 
 const MODIFIERS := ["Tighter Security", "Blast Doors", "Uphill Walk", "Baby Monitor"]
@@ -71,9 +79,17 @@ func _process(delta: float) -> void:
 func start_night():
 	phase = "night"
 	time_left = NIGHT_LENGTH
+	if has_upgrade("plant"): time_left += 60
+	if has_upgrade("power"): time_left += 120
 	get_tree().change_scene_to_file("res://tscn/world.tscn")
 
 func start_day():
+	var p = get_tree().get_first_node_in_group("player")
+	if p: 
+		health = p.current_health
+		for item in p.INVENTORY.inventory:
+			if item in SHOP and equipment.size()<2:
+				equipment.append(item)
 	day+=1
 	phase = "day"
 	time_left = DAY_LENGTH
@@ -86,7 +102,7 @@ func win():
 	get_tree().change_scene_to_file("res://tscn/day/win.tscn")
 
 func reset():
-	money = 0; orphans = 3; day = 1; mortage_left = 5000
+	money = 0; orphans = 3; day = 1; mortage_left = 5000; knuckle_tier=1;
 	owned.clear(); equipment.clear(); packed_food = 0; health = 100;
 	running = true; label.visible = true
 	phase = "day"; time_left = DAY_LENGTH

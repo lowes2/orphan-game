@@ -149,6 +149,14 @@ func open_station(kind):
 			var b = add_button(list, "Buy %s $%d" % [item, cost])
 			b.disabled = GameState.equipment.size() >= 2 or GameState.money < cost
 			b.pressed.connect(func(): buy_item(item, cost))
+		var t = GameState.knuckle_tier
+		if t < 3:
+			var kcost = GameState.KNUCKLE_COSTS[t + 1]
+			var kb = add_button(list, "Upgrade knuckles: %s -> %s $%d" % [GameState.KNUCKLE_NAMES[t], GameState.KNUCKLE_NAMES[t+1], kcost])
+			kb.disabled = GameState.money < kcost
+			kb.pressed.connect(func(): pay(kcost); GameState.knuckle_tier += 1; open_station("computer"))
+		else:
+			add_label(list, "Knuckles: Gold (max)")
 	elif kind == "crystal":
 		if GameState.next_modifier == "":
 			add_label(list, "The ball is clear. Tonight is safe.")
@@ -161,6 +169,8 @@ func open_station(kind):
 	var close = add_button(list, "Close")
 	close.pressed.connect(func(): $StationPanel.visible = false; grandma.can_move = true)
 	$StationPanel.visible = true
+	
+		
 
 func add_button(parent, text) -> Button:
 	var b = Button.new()

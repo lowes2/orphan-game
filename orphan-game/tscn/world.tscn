@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://cjoj6uwto0ad3" path="res://tscn/music_player.tscn" id="14_guoh7"]
 [ext_resource type="PackedScene" uid="uid://b33rwlq5d2ejr" path="res://tscn/wire_cutters.tscn" id="16_vunea"]
 
+[ext_resource type="Script" uid="uid://d1e7fvdni8wq6" path="res://godot/breakable.gd" id="90_crate"]
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aqk2v"]
 sky_top_color = Color(0.6485144, 0.20964466, 0.11315557, 1)
 sky_horizon_color = Color(0.42984474, 0.52046245, 0.57859933, 1)
@@ -80,6 +81,16 @@ size = Vector3(5.2456665, 5.471924, 5.1894226)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xyrhu"]
 data = PackedVector3Array(-7.5532, 2.5, 0.31689999, 7.5532, 2.5, 0.31689999, -7.5532, -2.5, 0.31689999, 7.5532, 2.5, 0.31689999, 7.5532, -2.5, 0.31689999, -7.5532, -2.5, 0.31689999, 7.5532, 2.5, -0.31689999, -7.5532, 2.5, -0.31689999, 7.5532, -2.5, -0.31689999, -7.5532, 2.5, -0.31689999, -7.5532, -2.5, -0.31689999, 7.5532, -2.5, -0.31689999, 7.5532, 2.5, 0.31689999, 7.5532, 2.5, -0.31689999, 7.5532, -2.5, 0.31689999, 7.5532, 2.5, -0.31689999, 7.5532, -2.5, -0.31689999, 7.5532, -2.5, 0.31689999, -7.5532, 2.5, -0.31689999, -7.5532, 2.5, 0.31689999, -7.5532, -2.5, -0.31689999, -7.5532, 2.5, 0.31689999, -7.5532, -2.5, 0.31689999, -7.5532, -2.5, -0.31689999, 7.5532, 2.5, 0.31689999, -7.5532, 2.5, 0.31689999, 7.5532, 2.5, -0.31689999, -7.5532, 2.5, 0.31689999, -7.5532, 2.5, -0.31689999, 7.5532, 2.5, -0.31689999, -7.5532, -2.5, 0.31689999, 7.5532, -2.5, 0.31689999, -7.5532, -2.5, -0.31689999, 7.5532, -2.5, 0.31689999, 7.5532, -2.5, -0.31689999, -7.5532, -2.5, -0.31689999)
+
+[sub_resource type="StandardMaterial3D" id="Mat_crate"]
+albedo_color = Color(0.55, 0.36, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_crate"]
+material = SubResource("Mat_crate")
+size = Vector3(1.2, 1.8, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_crate"]
+size = Vector3(1.2, 1.8, 1.2)
 
 [node name="Node3D" type="Node3D" unique_id=1490186490]
 
@@ -273,3 +284,14 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 23.8
 
 [node name="wire_cutters" parent="." unique_id=1504841482 instance=ExtResource("16_vunea")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0410194, 0.7524129, 7.047717)
+
+[node name="Crate" type="StaticBody3D" parent="."]
+collision_layer = 9
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.9, 7.5)
+script = ExtResource("90_crate")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crate"]
+mesh = SubResource("Mesh_crate")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crate"]
+shape = SubResource("Shape_crate")

@@ -20,7 +20,10 @@ var blank : ImageTexture
 
 @export var slots : Array[Button]
 
+var inventory_ref = null
+
 func connect_to_player(player) -> void:
+	inventory_ref = player.INVENTORY
 	default_loc = sus_particle.global_position
 	player.health_changed.connect(_on_health_changed)
 	player.INVENTORY.slot_changed.connect(_on_slot_changed)
@@ -40,6 +43,7 @@ func _on_health_changed(current: int, maximum: int) -> void:
 
 #add a thing to make it obvious which item you have selected
 func _on_slot_changed(slot : int, item_name : String):
+	highlight_selected()
 	if item_name == "idle":
 		#default icon
 		slots[slot].icon = blank
@@ -48,6 +52,34 @@ func _on_slot_changed(slot : int, item_name : String):
 	#there's a default icon now i thnk
 	slots[slot].icon = item_to_add.get_icon()
 	item_to_add.queue_free()
+
+# makes the equipped slot bright with a neon green border, and fades the others
+var selected_style : StyleBoxFlat = null
+
+func make_selected_style(px_scale: float) -> StyleBoxFlat:
+	# the slot grid is scaled way down in hud.tscn (about 0.038x), so sizes are
+	# divided by that scale to come out as real on-screen pixels
+	var st = StyleBoxFlat.new()
+	st.bg_color = Color(0.15, 0.15, 0.15, 0.6)
+	st.border_color = Color(0.22, 1.0, 0.08)      # neon green
+	st.set_border_width_all(int(6 / px_scale))    # 6 px on screen
+	st.set_corner_radius_all(int(4 / px_scale))
+	st.set_content_margin_all(8 / px_scale)       # keep the icon inside the border
+	return st
+
+func highlight_selected():
+	if inventory_ref == null:
+		return
+	if selected_style == null:
+		selected_style = make_selected_style(slots[0].get_global_transform().get_scale().x)
+	for i in slots.size():
+		var on = i == inventory_ref.selected
+		slots[i].modulate = Color(1, 1, 1, 1) if on else Color(1, 1, 1, 0.35)
+		for state in ["normal", "hover", "pressed", "focus"]:
+			if on:
+				slots[i].add_theme_stylebox_override(state, selected_style)
+			else:
+				slots[i].remove_theme_stylebox_override(state)
 
 func _on_money_changed(amount: int, total_money: int, item_secured: String):
 	money_counter.set_text(str("$", total_money, " secured") + str("\n +", amount, " (",item_secured,")")) 

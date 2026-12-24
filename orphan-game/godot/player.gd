@@ -174,6 +174,25 @@ func _ready():
 	current_stamina = max_stamina
 	GameState.packed_food = 0
 	
+func apply_run_state():
+	sprint_enabled = GameState.has_upgrade("arthritis")
+	if GameState.has_upgrade("bone_lube"):
+		base_speed *= 1.35
+		sprint_speed *= 1.35
+		air_max_speed *= 1.35
+	if GameState.has_upgrade("heating_pad"):
+		stamina_regen  *= 2
+	if GameState.has_upgrade("asthma"):
+		max_stamina += 50
+	if GameState.has_upgrade("jet_knees"):
+		jump_velocity *= 1.3
+	
+	max_stamina += GameState.packed_food * 30
+	GameState.packed_food = 0
+	current_stamina = max_stamina
+	current_health = GameState.health
+	health_changed.emit(current_health, max_health)
+
 
 func _physics_process(delta): # Most things happen here.
 	HEAD.rotation_degrees.x = clampf(HEAD.rotation_degrees.x, -89.0, 89.0)
@@ -507,6 +526,7 @@ func increase_suspicion(penalty: int):
 
 func die():
 	print("dead")
+	GameState.reset()
 #endregion
 
 #region Misc Functions

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bwam0jsaeo1ju" path="res://godot/player.gd" id="1_4flbx"]
 [ext_resource type="Animation" uid="uid://e4tqxkrvqpc8" path="res://Animations/sprint.res" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://cn5opm4gia3c2" path="res://Night/Assets/hand/holding_orphan.png" id="2_kai0q"]
-[ext_resource type="Script" uid="uid://bwu27dpmfmtn1" path="res://tscn/inventory.gd" id="2_nhqjh"]
+[ext_resource type="Script" uid="uid://bwu27dpmfmtn1" path="res://inventory.gd" id="2_nhqjh"]
 [ext_resource type="Script" uid="uid://dgbhqu7n4k2i6" path="res://tscn/song_player.gd" id="2_udxxx"]
 [ext_resource type="Texture2D" uid="uid://bc84ileasp71u" path="res://Night/Assets/hand/hand_fixed.png" id="2_wxvsy"]
 [ext_resource type="AudioStream" uid="uid://587xjp0hybnj" path="res://Night/Sounds/eaglaxle-generic-footstep-3-530777.mp3" id="3_2hs0m"]
