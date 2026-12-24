@@ -10,6 +10,8 @@ radius = 32.0
 radius = 100.0
 
 [node name="DayGrandma" type="CharacterBody2D" unique_id=745416045 groups=["grandma"]]
+z_index = 1
+z_as_relative = false
 script = ExtResource("1_idajq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=344609983]

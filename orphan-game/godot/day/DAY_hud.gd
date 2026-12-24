@@ -3,6 +3,7 @@ extends CanvasLayer
 var grandma
 var current : Building = null
 var current_tray: Tray = null
+var station := ""
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -26,6 +27,15 @@ func _ready() -> void:
 	tm.get_node("Assign").pressed.connect(func(): grandma.assign_to(current_tray); open_tray_menu(current_tray))
 	tm.get_node("Unassign").pressed.connect(func(): grandma.unassign_from(current_tray); open_tray_menu(current_tray))
 	tm.get_node("Close").pressed.connect(func(): $TrayMenu.visible = false; grandma.can_move = true)
+	
+	tm.get_node("Eat").pressed.connect(func():
+		if current_tray.take(1) == 1:
+			GameState.health = min(GameState.health+10, 100)
+		open_tray_menu(current_tray))
+	tm.get_node("Pack").pressed.connect(func():
+		if current_tray.take(1) ==1:
+			GameState.packed_food +=1 
+		open_tray_menu(current_tray))
 
 func open_tray_menu(t: Tray):
 	current_tray = t
@@ -36,6 +46,10 @@ func open_tray_menu(t: Tray):
 	tm.get_node("Unassign").text = "Remove orphan (%d here)" % t.orphans
 	tm.get_node("Unassign").disabled = t.orphans == 0
 	$TrayMenu.visible = true
+	tm.get_node("Eat").text = "Eat 1 (+10 HP, now %d)" % GameState.health
+	tm.get_node("Eat").disabled = t.stock == 0 or GameState.health >= 100
+	tm.get_node("Pack").text = "Pack for tonight (%d packed)" % GameState.packed_food
+	tm.get_node("Pack").disabled = t.stock == 0
 
 func open_desk():
 	grandma.can_move = false
@@ -60,7 +74,7 @@ func _on_send():
 	GameState.mortage_left -= amt
 	grandma.money_changed.emit(-amt, GameState.money, "mortage")
 	if GameState.mortage_left<= 0:
-		print("ORPHANAGE PURCHASED -- you win!")
+		GameState.win()
 	open_desk()
 	
 func open_menu(b: Building):
@@ -109,4 +123,66 @@ func _process(delta: float) -> void:
 		$Prompt.text = "E: sleep (start night)"
 	elif t.is_in_group("desk"):
 		$Prompt.text = "E: pay mortage ($%d left)" % GameState.mortage_left
+	elif t.is_in_group("stairs"):
+		$Prompt.text = "E: take stairs"
+	elif t.is_in_group("station"):
+		$Prompt.text = "E: use %s" %t.kind
+		
+func open_station(kind):
+	station = kind
+	grandma.can_move = false
+	var list = $StationPanel/List
+	for child in list.get_children():
+		child.queue_free()
 	
+	if kind == "library":
+		for u in GameState.UPGRADES:
+			var owned = GameState.has_upgrade(u.id)
+			var locked = u.needs != "" and not GameState.has_upgrade(u.needs)
+			var b = add_button(list, ("✔" if owned else "") + "%s $%d" % [u.name, u.cost])
+			b.disabled = owned or locked or GameState.money < u.cost
+			b.pressed.connect(func(): buy_upgrade(u))
+	elif kind == "computer":
+		add_label(list, "Equipment: %s (%d/2)" % [", ".join(GameState.equipment), GameState.equipment.size()])
+		for item in GameState.SHOP:
+			var cost = GameState.SHOP[item]
+			var b = add_button(list, "Buy %s $%d" % [item, cost])
+			b.disabled = GameState.equipment.size() >= 2 or GameState.money < cost
+			b.pressed.connect(func(): buy_item(item, cost))
+	elif kind == "crystal":
+		if GameState.next_modifier == "":
+			add_label(list, "The ball is clear. Tonight is safe.")
+		else:
+			add_label(list, "Tonight: %s" % GameState.next_modifier)
+			var b = add_button(list, "Banish it $100")
+			b.disabled = GameState.money < 100
+			b.pressed.connect(func(): pay(100); GameState.next_modifier = ""; open_station("crystal"))
+			
+	var close = add_button(list, "Close")
+	close.pressed.connect(func(): $StationPanel.visible = false; grandma.can_move = true)
+	$StationPanel.visible = true
+
+func add_button(parent, text) -> Button:
+	var b = Button.new()
+	b.text = text
+	parent.add_child(b)
+	return b
+
+func add_label(parent, text):
+	var l = Label.new()
+	l.text = text
+	parent.add_child(l)
+
+func pay(cost):
+	GameState.money -= cost
+	grandma.money_changed.emit(-cost, GameState.money, "shop")
+
+func buy_upgrade(u):
+	pay(u.cost)
+	GameState.owned.append(u.id)
+	open_station("library")
+
+func buy_item(item, cost):
+	pay(cost)
+	GameState.equipment.append(item)
+	open_station("computer")

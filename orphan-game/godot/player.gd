@@ -167,6 +167,13 @@ func _ready():
 	initialize_animations()
 	enter_normal_state()
 	current_stamina=max_stamina
+	
+	current_health = GameState.health
+	max_stamina += GameState.packed_food * 30
+	if GameState.has_upgrade("asthma"): max_stamina += 50
+	current_stamina = max_stamina
+	GameState.packed_food = 0
+	
 
 func _physics_process(delta): # Most things happen here.
 	HEAD.rotation_degrees.x = clampf(HEAD.rotation_degrees.x, -89.0, 89.0)

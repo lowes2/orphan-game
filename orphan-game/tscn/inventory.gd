@@ -22,6 +22,11 @@ var max_items = 3
 signal interact_changed()
 signal money_changed(amount: int, final: int, item_sold: String)
 
+func _ready():
+	for i in GameState.equipment.size():
+		inventory[i] = GameState.equipmenet[i]
+	GameState.equipment.clear()
+	
 func _process(_delta: float):
 	handle_grab()
 	handle_throw()

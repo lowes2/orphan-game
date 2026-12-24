@@ -12,6 +12,5 @@ shape = SubResource("RectangleShape2D_hpple")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1776085157]
 modulate = Color(0.24108556, 0.16326988, 0.0935659, 1)
-position = Vector2(150, -280)
 scale = Vector2(1, 0.625)
 texture = ExtResource("1_tqx5w")

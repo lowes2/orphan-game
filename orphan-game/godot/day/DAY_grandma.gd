@@ -16,7 +16,8 @@ signal money_changed(amount: int, total: int, reason: String)
 func _physics_process(_delta):
 	if not can_move: return
 	var dir = Input.get_vector("left", "right", "forward", "backward")
-	velocity = dir*speed
+	var mult = 1.35 if GameState.has_upgrade("bone_lube") else 1.0
+	velocity = dir*speed*mult
 	move_and_slide()
 	
 	if Input.is_action_just_pressed("interact"):
@@ -73,6 +74,12 @@ func handle_interact(t):
 		return
 	if t.is_in_group("tray"):
 		get_tree().get_first_node_in_group("hud").open_tray_menu(t)
+		return
+	if t.is_in_group("stairs"):
+		global_position = t.target.global_position
+		return
+	if t.is_in_group("station"):
+		get_tree().get_first_node_in_group("hud").open_station(t.kind)
 		return
 
 func get_nearest_target():

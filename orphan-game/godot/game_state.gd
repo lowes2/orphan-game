@@ -12,6 +12,27 @@ var phase := "day"
 var time_left := DAY_LENGTH
 var label : Label
 
+var health := 100
+var packed_food := 0
+var running := true
+
+const UPGRADES := [
+	{"id": "bone_lube", "name": "Bone Lubricant (+35% speed)", "cost": 100, "needs": ""},
+	{"id": "heating_pad", "name": "Heating Pad (stamina regen)", "cost":150, "needs": "bone_lube" },
+	{"id": "asthma", "name": "Asthma Medication (+stamina)", "cost": 200, "needs": "heating_pad" },
+	{"id": "belt", "name": "Utility Belt (+1 item slot)", "cost": 250, "needs": "" },
+]
+var owned := []
+
+const SHOP := {"pills": 20, "wire cutters": 60}
+var equipment := []
+
+const MODIFIERS := ["Tighter Security", "Blast Doors", "Uphill Walk", "Baby Monitor"]
+var next_modifier := ""
+
+func has_upgrade(id): return id in owned
+func roll_modifier():
+	next_modifier = MODIFIERS.pick_random()
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var layer = CanvasLayer.new()
@@ -35,6 +56,8 @@ func detect_phase():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if not running:
+		return
 	time_left -= delta
 	var s = max(int(time_left), 0)
 	label.text = "%s %d 	%d:%02d " % [phase.capitalize(), day, s/60, s%60]
@@ -43,6 +66,7 @@ func _process(delta: float) -> void:
 			start_night()
 		else:
 			start_day()
+			
 
 func start_night():
 	phase = "night"
@@ -53,5 +77,17 @@ func start_day():
 	day+=1
 	phase = "day"
 	time_left = DAY_LENGTH
-	get_tree().change_scene_to_file("res://tscn/DAY_bakery.tscn")
+	roll_modifier()
+	get_tree().change_scene_to_file("res://tscn/day/DAY_bakery.tscn")
 	
+func win():
+	running = false
+	label.visible = false
+	get_tree().change_scene_to_file("res://tscn/day/win.tscn")
+
+func reset():
+	money = 0; orphans = 3; day = 1; mortage_left = 5000
+	owned.clear(); equipment.clear(); packed_food = 0; health = 100;
+	running = true; label.visible = true
+	phase = "day"; time_left = DAY_LENGTH
+	get_tree().change_scene_to_file("res://tscn/day/DAY_bakery.tscn")
