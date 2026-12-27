@@ -1,5 +1,30 @@
-These are Allison's contributions to the group project.
+These are Allison's contributions to the group project. I have been posting corresponding images and videos to each log onto Taiyaki's devlog.
 
+Dec 24, 11:33 PM
++1.2h
+
+added brass knuckles (meant for punching stuff hurrah!)
+
+added brass knuckles to shop & implemented punching hits + brass knuckle upgrades (silver knuckles, gold, etc)
+added green box around currently toggled item
+Dec 24, 12:59 PM
++2.6h
+
+today i added a second floor to the bakery & a winning screen. the second floor contains a lot of the key features for the game narrative:
+
+stairs: the stairs allow for the player to travel between 2 floors of the bakery. the first floor is reserved for running the business while the 2nd is used for handling money and upgrades.
+2nd floor; the new second floor contains a crystal ball (which will later read from a script to move forward a story), a upgrade shop and library (both for purchasing different kinds of tools/upgrades)
+it also contains the desk for paying of mortage & transforming to the night scene
+i also added a game won state, which displays the pink screen and a few stats. it also features a play again button which resets the entire game
+Dec 23, 4:57 PM
++1.2h
+
+today i worked on the tray & mortgage feature:
+
+added desk to pay mortgage---the goal of the game is to pay off the $5000 debt through money earned by the bakery
+added feature to assign orphans to trays, automating stocking the trays
+added feature to customize how many cookies/bread are collected from the oven at a time
+added option to unassign orphans once they have been assigned to a given task
 Dec 19, 5:29 PM
 +2h
 
@@ -52,3 +77,4 @@ Dec 8, 7:49 PM
 +3.4h
 
 This is a team project in collaboration with 4 other students from my school. So far, my contributions to the project have been working on the GUI: I have added a working health bar and player health tracking as well as a stamina bar to control how often the player can enter sprint mode. My next steps will be building out the bakery environment where the main part of the game takes place.
+
