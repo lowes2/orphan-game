@@ -7,6 +7,7 @@ added brass knuckles (meant for punching stuff hurrah!)
 
 added brass knuckles to shop & implemented punching hits + brass knuckle upgrades (silver knuckles, gold, etc)
 added green box around currently toggled item
+
 Dec 24, 12:59 PM
 +2.6h
 
@@ -16,6 +17,7 @@ stairs: the stairs allow for the player to travel between 2 floors of the bakery
 2nd floor; the new second floor contains a crystal ball (which will later read from a script to move forward a story), a upgrade shop and library (both for purchasing different kinds of tools/upgrades)
 it also contains the desk for paying of mortage & transforming to the night scene
 i also added a game won state, which displays the pink screen and a few stats. it also features a play again button which resets the entire game
+
 Dec 23, 4:57 PM
 +1.2h
 
@@ -25,6 +27,7 @@ added desk to pay mortgage---the goal of the game is to pay off the $5000 debt t
 added feature to assign orphans to trays, automating stocking the trays
 added feature to customize how many cookies/bread are collected from the oven at a time
 added option to unassign orphans once they have been assigned to a given task
+
 Dec 19, 5:29 PM
 +2h
 
@@ -45,6 +48,7 @@ lots of progress for the bakery!
 i added a wandering state where customers traverse through predefined waypoints as they wait for their order in the bakery
 i worked on the orphan feature where orphans can be employed to cause appliances to bake faster
 i implemented the primary world transition state, the bed, where, if the player goes to sleep, they then transition to the night scene
+
 Dec 14, 10:22 PM
 +1.3h
 
@@ -54,6 +58,7 @@ I transitioned the game's bakery from 3D to 2D after discussing with my team
 I added characters such as customers, which spawn approximately every 8 seconds, and the grandma, which serves as the player
 I added an oven for baking both bread and cookies, which uses a timer to automatically increase the baked ingredients. It also features level upgrades to bake faster and options to transfer cookies and bread from the oven to the tray
 The attached clip demonstrates a short example of me playing and interacting with the features that I was able to add !
+
 Dec 11, 9:47 PM
 +1.3h
 
@@ -61,6 +66,7 @@ today i added 2 features
 
 FOV: i wanted the camera angle to widen as the player was going faster. i added a smoothing constant as well as a sigmoid-style gradual angle shrinking in order to dynamically adjust angle smoothly based on user state.
 GUI: some of the health, stamina, and label bars were overlayed onto each other or were quite messy to read. I modified some positions as well as fixed some formatting regarding the health bar & label to get it looking a bit neater (though it is still a work in progress)
+
 Dec 10, 7:40 PM
 +1.6h
 
