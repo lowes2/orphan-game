@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://xtbl57w7dtd6"]
 
 [ext_resource type="Script" uid="uid://dgj2l4orwna3w" path="res://godot/brass_knuckles.gd" id="1_yhmwj"]
-[ext_resource type="Texture2D" path="res://Night/Assets/placeholder/brass_knuckles.png" id="2_rpywb"]
+[ext_resource type="Texture2D" uid="uid://w3plts266adm" path="res://icon.svg" id="2_yhmwj"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6usu3"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_rpywb")
+"texture": ExtResource("2_yhmwj")
 }],
 "loop": 1,
 "name": &"default",
